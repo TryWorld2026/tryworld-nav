@@ -254,8 +254,8 @@ export function ToolMiniCard({
         <span
           className={
             price === '付费'
-              ? 'inline-flex items-center rounded border border-gongke-earth/25 bg-gongke-orange/[0.07] px-1.5 py-0.5 font-medium text-gongke-earth'
-              : 'inline-flex items-center rounded border border-gongke-accent/25 bg-gongke-accent/[0.07] px-1.5 py-0.5 font-medium text-gongke-accent'
+              ? 'inline-flex items-center rounded border border-gongke-orange/25 bg-gongke-orange/[0.07] px-1.5 py-0.5 font-medium text-gongke-onInk'
+              : 'inline-flex items-center rounded border border-gongke-orange/25 bg-gongke-orange/[0.07] px-1.5 py-0.5 font-medium text-gongke-orange'
           }
         >
           {price}
@@ -341,12 +341,12 @@ export function ToolMiniCard({
       // 「首屏优先」的取舍：导航站的主要动作是**扫读**，一次读 20 张卡、只点 1
       // 张，为 19 张没被点开的预取付带宽不划算。
       prefetch={false}
-      className={`group flex h-full flex-col rounded-xl border border-foreground/10 bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg hover:shadow-foreground/5 active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-        emphasis ? 'hover:shadow-lg' : 'hover:shadow-md'
+      className={`group flex h-full flex-col rounded-xl border border-border bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/50 hover:shadow-[0_0_24px_rgba(242,105,60,0.12)] active:translate-y-0 active:scale-[0.995] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange ${
+        emphasis ? 'hover:shadow-[0_0_28px_rgba(242,105,60,0.18)]' : 'hover:shadow-[0_0_20px_rgba(242,105,60,0.1)]'
       }`}
     >
       <div className="flex items-start gap-3">
-        <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-foreground/[0.03]">
+        <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-lg bg-foreground/[0.05]">
           {tool.icon ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -369,7 +369,7 @@ export function ToolMiniCard({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-2 text-base font-semibold leading-snug text-foreground transition-colors group-hover:text-gongke-accent">
+          <h3 className="line-clamp-2 text-base font-semibold leading-snug text-foreground transition-colors group-hover:text-gongke-orange">
             {tool.name}
           </h3>
           <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-gongke-muted">
@@ -421,13 +421,12 @@ export function ToolRowCard({ tool }: { tool: CardTool }) {
    *      这两条 rail 是 10 + 10 行，而 2081 条里 83% 是 freemium，于是
    *      「免费额度」在右栏重复 8 次以上 —— 一排实心底块比名字还抢眼。
    *      去掉边框与底色后信息不丢，字号反而从 10px 提到 12px：
-   *      付费 #B54826 on 卡片 4.73:1 → **5.08:1**；免费/开源/免费额度
-   *      text-gongke-muted **5.31:1**（旧绿徽章 7.11:1）。数字见
-   *      `work/_contrast.mjs`。
+   *      付费文字用暖砂 `text-gongke-onInk`，免费/开源/免费额度保持
+   *      `text-gongke-muted`；两档都针对深色卡片底调整，不再沿用浅色主题对比值。
    *
    *   3. **补焦点环**：这个 `<Link>` 原先没有任何 `focus-visible` 样式，
    *      键盘走进右栏 20 行只剩浏览器默认蓝。现在与全站一致用 `ring-ring`
-   *      （深绿，对卡片底 7.94:1、对纸底 7.29:1，远高于 1.4.11 的 3:1）。
+   *      （Task 1 起已映射为品牌橙，键盘焦点与卡片 hover 同一强调色）。
    */
   return (
     // 这个行卡在工具页右栏出现 **两处 × 10 行**（类似工具 / 最新收录），
@@ -461,13 +460,13 @@ export function ToolRowCard({ tool }: { tool: CardTool }) {
             </span>
           )}
         </div>
-        <span className="min-w-0 flex-1 line-clamp-2 text-sm leading-snug text-gongke-muted group-hover:text-gongke-accent transition-colors">
+        <span className="min-w-0 flex-1 line-clamp-2 text-sm leading-snug text-gongke-muted group-hover:text-gongke-orange transition-colors">
           {tool.name}
         </span>
         {price && (
           <span
             className={`ml-2 shrink-0 text-xs ${
-              price === '付费' ? 'font-medium text-gongke-earth' : 'text-gongke-muted'
+              price === '付费' ? 'font-medium text-gongke-onInk' : 'text-gongke-muted'
             }`}
           >
             {price}

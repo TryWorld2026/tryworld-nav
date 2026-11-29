@@ -125,7 +125,7 @@ export function NewsTabs({
                 aria-current={on ? 'page' : undefined}
                 className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 active:scale-95 sm:min-h-0 sm:px-3.5 ${
                   on
-                    ? 'bg-gongke-accent text-white shadow-sm shadow-gongke-accent/20'
+                    ? 'bg-orange text-gongke-dark shadow-sm shadow-gongke-orange/20'
                     : 'text-foreground/70 hover:bg-foreground/5 hover:text-foreground/85'
                 }`}
               >
@@ -226,7 +226,7 @@ function PagerSide({
   return (
     <Link prefetch={false}
       href={href}
-      className={`${base} border-foreground/10 bg-card hover:-translate-y-0.5 hover:border-gongke-accent/30 hover:shadow-md active:translate-y-0 active:scale-[0.99] ${
+      className={`${base} border-foreground/10 bg-card hover:-translate-y-0.5 hover:border-gongke-orange/30 hover:shadow-md active:translate-y-0 active:scale-[0.99] ${
         dir === 'next' ? 'text-right' : ''
       }`}
     >

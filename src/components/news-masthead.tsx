@@ -126,7 +126,7 @@ export function NewsMasthead({
               {daily && (
                 <Link prefetch={false}
                   href={`/news/daily/${daily.date}`}
-                  className="group flex items-start gap-2.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] active:translate-y-0"
+                  className="group flex items-start gap-2.5 rounded-lg border border-orange/20 bg-white/[0.04] px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-orange/50 hover:bg-white/[0.07] active:translate-y-0"
                 >
                   <Newspaper
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gongke-onInk"
@@ -136,7 +136,7 @@ export function NewsMasthead({
                     <span className="block text-2xs font-semibold uppercase tracking-[0.14em] text-gongke-paper/55">
                       最新日报 · {formatDateFull(daily.date)} {weekdayZh(daily.date)}
                     </span>
-                    <span className="mt-0.5 line-clamp-1 text-sm text-gongke-paper/85 transition-colors group-hover:text-white">
+                    <span className="mt-0.5 line-clamp-1 text-sm text-gongke-paper/85 transition-colors group-hover:text-gongke-orange">
                       {daily.lead?.title ?? '今日无大事发生'}
                     </span>
                   </span>
@@ -145,7 +145,7 @@ export function NewsMasthead({
               {hot && (
                 <Link prefetch={false}
                   href="/news/hot"
-                  className="group flex items-start gap-2.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.07] active:translate-y-0"
+                  className="group flex items-start gap-2.5 rounded-lg border border-orange/20 bg-white/[0.04] px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-orange/50 hover:bg-white/[0.07] active:translate-y-0"
                 >
                   <Flame
                     className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gongke-onInk"
@@ -155,7 +155,7 @@ export function NewsMasthead({
                     <span className="block text-2xs font-semibold uppercase tracking-[0.14em] text-gongke-paper/55">
                       此刻最热 · {hotCount} 条
                     </span>
-                    <span className="mt-0.5 line-clamp-1 text-sm text-gongke-paper/85 transition-colors group-hover:text-white">
+                    <span className="mt-0.5 line-clamp-1 text-sm text-gongke-paper/85 transition-colors group-hover:text-gongke-orange">
                       {hot.title}
                     </span>
                   </span>
@@ -186,7 +186,7 @@ export function MastheadLink({ href, children }: { href: string; children: React
   return (
     <Link prefetch={false}
       href={href}
-      className="group inline-flex min-h-6 items-center gap-1 font-medium text-gongke-paper/80 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white/60"
+      className="group inline-flex min-h-6 items-center gap-1 font-medium text-gongke-paper/80 underline decoration-white/25 underline-offset-4 transition-colors hover:text-gongke-orange hover:decoration-gongke-orange/60"
     >
       {children}
       <ArrowUpRight

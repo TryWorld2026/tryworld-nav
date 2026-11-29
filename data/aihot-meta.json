@@ -1,8 +1,8 @@
 {
   "source": "AIHOT",
   "api": "https://aihot.news/api/v1",
-  "fetchedAt": "2026-10-27T06:15:17.047Z",
-  "etag": "W/\"v1-items-ace5a76f53da0974\"",
-  "count": 110,
+  "fetchedAt": "2026-11-29T10:42:41.023Z",
+  "etag": "W/\"v1-items-9350147e58b18099\"",
+  "count": 68,
   "window": "7d"
 }

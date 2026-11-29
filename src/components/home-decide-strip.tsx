@@ -39,7 +39,7 @@ export function HomeDecideStrip() {
           id="home-decide-strip"
           className="flex shrink-0 items-center gap-1.5 text-2xs font-medium uppercase tracking-[0.18em] text-muted-foreground"
         >
-          <Compass className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
+          <Compass className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
           决策台
         </h2>
         <p className="order-3 min-w-0 flex-1 basis-full text-sm leading-relaxed text-foreground/75 md:order-none md:basis-auto">
@@ -52,7 +52,7 @@ export function HomeDecideStrip() {
           prefetch={false}
           href="/decide"
           data-testid="decide-home-strip"
-          className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gongke-accent/30 bg-card px-3.5 py-2 text-sm font-medium text-gongke-accent transition-all duration-200 hover:-translate-y-px hover:border-gongke-accent/50 hover:bg-gongke-accent/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gongke-orange/30 bg-card px-3.5 py-2 text-sm font-medium text-gongke-orange transition-all duration-200 hover:-translate-y-px hover:border-gongke-orange/50 hover:bg-gongke-orange/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
           帮我选
           <ArrowRight

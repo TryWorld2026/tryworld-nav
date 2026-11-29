@@ -12,9 +12,10 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { brotliCompressSync } from 'node:zlib';
+import './community-page.test.mjs';
 
 const OUT = join(process.cwd(), 'out');
 
@@ -55,21 +56,87 @@ test('首页：底部 Tab 栏与安全区下边距存在', (t) => {
   assert.match(html, /tab-search/, 'Tab 栏缺少搜索圆钮');
 });
 
-test('首页与各频道页都有 AI 资讯入口', (t) => {
+test('首页保留资讯入口，但不重复到侧栏', (t) => {
   if (skipIfNoBuild(t)) return;
-  // 侧栏与顶部导航是每页都有的，所以检查首页即可覆盖「界面上看得到入口」。
   const html = page('index.html');
   assert.ok(html);
   assert.match(html, /href="\/news"/, '首页缺少 /news 入口');
-  // 上一轮加的四处入口至少有一个 testid 命中（hero / sidebar / header / footer）
-  const hits = [
-    'news-hero-cta',
-    'news-sidebar-link',
-    'news-nav-link',
-    'news-footer-link',
-    'home-news-heading',
-  ].filter((id) => html.includes(id));
-  assert.ok(hits.length >= 4, `资讯入口只找到 ${hits.length} 处：${hits.join(',')}`);
+  const hits = ['news-hero-cta', 'news-nav-link', 'news-footer-link', 'home-news-heading']
+    .filter((id) => html.includes(id));
+  assert.equal(hits.length, 4, `资讯入口应恰好在 hero / 页眉 / 页脚 / 首页区块各一处：${hits.join(',')}`);
+  assert.ok(!html.includes('news-sidebar-link'), '侧栏不应再重复资讯一级入口');
+});
+
+test('社区入口只出现在页眉/页脚/Tab，侧栏不再重复', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const html = page('index.html');
+  assert.ok(html);
+  for (const id of ['community-nav-link', 'community-footer-link', 'tab-community']) {
+    assert.ok(html.includes(id), `首页缺少 ${id}`);
+  }
+  assert.ok(!html.includes('community-sidebar-link'), '侧栏不应再重复社区一级入口');
+  assert.match(html, /href="\/community"/);
+});
+
+test('页脚关于页、六列移动 Tab 与侧栏上下文都有明确守卫', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const html = page('index.html');
+  assert.ok(html);
+  const footer = html.match(/<footer\b[\s\S]*?<\/footer>/)?.[0] ?? '';
+  assert.match(footer, /href="\/about"/, '页脚缺少关于页入口');
+
+  const tabBar = html.match(/<nav[^>]*data-testid="mobile-tab-bar"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  assert.match(tabBar, /grid-cols-6/, '移动 Tab 必须是六列');
+  for (const id of ['tab-home', 'tab-tools', 'tab-search', 'tab-community', 'tab-decide', 'tab-news']) {
+    assert.ok(tabBar.includes(`data-testid="${id}"`), `移动 Tab 缺少 ${id}`);
+  }
+
+  assert.ok(html.includes('data-testid="sidebar-all-categories"'), '侧栏应保留分类总览出口');
+  for (const id of ['news-sidebar-link', 'decide-sidebar-link', 'community-sidebar-link']) {
+    assert.ok(!html.includes(id), `侧栏不应再重复一级入口：${id}`);
+  }
+});
+
+test('页眉只有四个一级目的地，工具下拉承接分类与集合', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const html = page('index.html');
+  assert.ok(html);
+  for (const id of ['tools-nav-trigger', 'decide-nav-link', 'news-nav-link', 'community-nav-link']) {
+    assert.ok(html.includes(id), `页眉缺少一级入口 ${id}`);
+  }
+  assert.ok(!html.includes('community-sidebar-link'), '侧栏不应重复社区入口');
+  assert.ok(!html.includes('news-sidebar-link'), '侧栏不应重复资讯入口');
+  assert.ok(!html.includes('decide-sidebar-link'), '侧栏不应重复帮我选入口');
+});
+
+test('首页 hero 对齐社区座右铭并保留工具入口', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const html = page('index.html');
+  assert.ok(html);
+  assert.match(html, /尝试，即世界/);
+  assert.match(html, /EXPLORE BY TRYING/i);
+
+  // 只检查 hero 自己的三个锚点：全页导航与侧栏也有 /tools、/community，
+  // 用全局 href 断言会把「hero CTA 缺失」误判成通过。
+  const ctas = [
+    { testId: 'hero-tools-cta', href: '/tools' },
+    { testId: 'hero-community-cta', href: '/community' },
+    { testId: 'news-hero-cta', href: '/news' },
+  ];
+  const positions = ctas.map(({ testId, href }) => {
+    const marker = `data-testid="${testId}"`;
+    const at = html.indexOf(marker);
+    assert.ok(at > 0, `首页 hero 缺少 ${testId}`);
+    const tagStart = html.lastIndexOf('<a', at);
+    const tagEnd = html.indexOf('>', at);
+    const tag = html.slice(tagStart, tagEnd + 1);
+    assert.match(tag, new RegExp(`href="${href}"`), `${testId} 应指向 ${href}`);
+    return at;
+  });
+  assert.ok(
+    positions[0] < positions[1] && positions[1] < positions[2],
+    'hero CTA 的 DOM 顺序应为工具 → 社区 → 资讯',
+  );
 });
 
 test('资讯频道五个分区页面都生成，并且都带频道栏', (t) => {
@@ -109,12 +176,18 @@ test('日报：生成 179 期独立页面，含期号与统计', (t) => {
   assert.match(html, /（本期完）/, '日报页缺少收尾标记');
 });
 
-test('日报归档页列出全部月份', (t) => {
+test('日报归档页列出数据源中的全部月份', (t) => {
   if (skipIfNoBuild(t)) return;
   const html = page('news/daily/archive/index.html');
   assert.ok(html);
-  for (const m of ['2026 年 10 月', '2026 年 9 月', '2026 年 4 月']) {
-    assert.match(html, new RegExp(m), `归档页缺少 ${m}`);
+  const daily = JSON.parse(readFileSync('data/aihot-daily.json', 'utf8'));
+  const months = [...new Set(daily.archive.map((item) => {
+    const [year, month] = item.date.split('-');
+    return `${year} 年 ${Number(month)} 月`;
+  }))];
+  assert.ok(months.length > 0, '日报数据源应至少有一个归档月份');
+  for (const month of months) {
+    assert.match(html, new RegExp(month), `归档页缺少 ${month}`);
   }
 });
 
@@ -135,6 +208,18 @@ test('热点榜：十条带热度与来源', (t) => {
   assert.match(html, /个信号|家来源/, '热点榜缺少热度指标');
 });
 
+test('构建 CSS 真正生成品牌橙背景工具类', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const cssDir = join(OUT, '_next', 'static', 'css');
+  assert.ok(existsSync(cssDir), 'CSS 产物目录应存在');
+  const css = readdirSync(cssDir)
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => readFileSync(join(cssDir, file), 'utf8'))
+    .join('\n');
+  assert.match(css, /\.bg-orange\\+\/10/, 'bg-orange/10 没有生成 CSS');
+  assert.match(css, /242 105 60/, 'bg-orange 未映射到品牌橙');
+});
+
 test('manifest 与 PWA 元数据', (t) => {
   if (skipIfNoBuild(t)) return;
   const mf = page('manifest.webmanifest') ?? page('manifest.json');
@@ -142,6 +227,8 @@ test('manifest 与 PWA 元数据', (t) => {
   const json = JSON.parse(mf);
   assert.equal(json.display, 'standalone');
   assert.equal(json.lang, 'zh-CN');
+  assert.equal(json.theme_color, '#161D1B');
+  assert.equal(json.background_color, '#161D1B');
   assert.ok(Array.isArray(json.icons) && json.icons.length > 0, 'manifest 缺少图标');
   const html = page('index.html');
   // Next 15 输出的是标准化的 `mobile-web-app-capable`；老版 iOS 还认
@@ -222,10 +309,10 @@ test('首页有「编辑精选」集合入口（原先 9 个集合全站 0 内�
   assert.ok(deep >= 3, `首页应直链至少 3 个集合，实际 ${deep}`);
 });
 
-test('页脚与侧栏都有「我的收藏」「精选集合」，且不再有「即将开放」死文案', (t) => {
+test('页眉与页脚都有「我的收藏」，且不再有「即将开放」死文案', (t) => {
   if (skipIfNoBuild(t)) return;
   const html = page('index.html');
-  assert.match(html, /href="\/favorites"/, '页脚/侧栏缺少收藏入口');
+  assert.match(html, /href="\/favorites"/, '页眉/页脚缺少收藏入口');
   assert.match(html, /href="\/collections"/, '缺少集合入口');
   assert.ok(!html.includes('即将开放'), '页脚不应再有「提交工具（即将开放）」的死文案');
 });
@@ -245,21 +332,22 @@ test('404 页给出搜索与分类出口，且标题不是首页标题', (t) => 
   );
 });
 
-test('页眉不再有「登录/注册」按钮，也不再出现「复刻」字样', (t) => {
+test('页眉不再有「登录/注册」按钮，也不再出现复刻品牌措辞', (t) => {
   if (skipIfNoBuild(t)) return;
   const html = page('index.html');
   assert.ok(!html.includes('登录/注册'), '页眉不应再有假的登录按钮');
-  assert.ok(!html.includes('复刻'), '页面不应出现「复刻版本」这类措辞');
+  // 新闻正文里的「功能复刻」是合法内容；这里只守品牌/页眉遗留措辞。
+  assert.doesNotMatch(html, /复刻版本|原站复刻|复刻自/, '页面不应出现复刻品牌措辞');
   assert.match(html, /href="\/favorites"/, '右上角应换成「我的收藏」');
 });
 
 test('首页主 CTA 是工具而不是资讯', (t) => {
   if (skipIfNoBuild(t)) return;
   const html = page('index.html');
-  // hero 里「浏览全部工具」出现在「看今天的 AI 资讯」之前（DOM 顺序即视觉顺序）
-  const toolsAt = html.indexOf('浏览全部工具');
+  // hero 里「开始尝试」出现在「AI 资讯」之前（DOM 顺序即视觉顺序）
+  const toolsAt = html.indexOf('开始尝试');
   const newsAt = html.indexOf('news-hero-cta');
-  assert.ok(toolsAt > 0, '首页应有「浏览全部工具」');
+  assert.ok(toolsAt > 0, '首页应有「开始尝试」');
   assert.ok(newsAt > 0, '资讯入口仍应保留（只是降为次按钮）');
   assert.ok(toolsAt < newsAt, 'DOM 顺序上工具主按钮应排在资讯之前');
 });

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ProsePage } from '@/components/prose-page';
 import { allCategories, SITE, tools } from '@/lib/data';
 import { canonical } from '@/lib/canonical';
@@ -30,6 +31,18 @@ export default function AboutPage() {
         覆盖 <strong>{allCategories.length}</strong> 个分类，包括 AI 智能体、
         聊天助手、写作、图像设计、视频动画、代码编程、音频音乐、PPT 制作、
         搜索引擎、数据分析、学术研究等方向。
+      </p>
+
+      <h2>试界 TryWorld 社区</h2>
+      <p>
+        试界导航是试界 TryWorld 社区的工具底座。TryWorld 是一个宁夏青年 AI 共创社区，
+        座右铭是「尝试，即世界。Explore by Trying.」。我们从高校 AI 黑客松、项目组队和活动共创开始，
+        让更多本地青年有机会接触 AI、上手实践，在共创中积累能力、作品和伙伴。
+      </p>
+      <p>
+        <Link prefetch={false} href="/community" className="text-gongke-accent underline underline-offset-4">
+          了解试界 TryWorld 社区
+        </Link>
       </p>
 
       <h2>我们做什么</h2>

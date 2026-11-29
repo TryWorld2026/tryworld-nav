@@ -61,7 +61,7 @@ export function HomeCollections() {
             <Link prefetch={false}
               key={c.slug}
               href={`/collections/${c.slug}`}
-              className={`group flex w-[240px] shrink-0 flex-col rounded-xl border border-foreground/10 bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md md:w-auto${
+              className={`group flex w-[240px] shrink-0 flex-col rounded-xl border border-foreground/10 bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md hover:shadow-gongke-orange md:w-auto${
                 i === 5 ? ' xl:hidden' : ''
               }`}
             >

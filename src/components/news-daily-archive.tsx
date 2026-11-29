@@ -61,13 +61,13 @@ export function DailyArchive({
                     aria-current={on ? 'page' : undefined}
                     className={`flex items-start gap-2 rounded-lg px-2 py-1.5 transition-colors ${
                       on
-                        ? 'bg-gongke-accent/10 text-gongke-accent'
+                        ? 'bg-orange/10 text-gongke-orange'
                         : 'text-foreground/70 hover:bg-foreground/5 hover:text-foreground'
                     }`}
                   >
                     <span
                       className={`mt-0.5 w-5 shrink-0 text-right text-sm font-semibold tabular-nums ${
-                        on ? 'text-gongke-accent' : 'text-foreground/70'
+                        on ? 'text-gongke-orange' : 'text-foreground/70'
                       }`}
                     >
                       {num}
@@ -168,9 +168,8 @@ export function DailyMiniCalendar({
           if (!c) return <span key={`x${i}`} aria-hidden="true" />;
           const on = c.date === current;
           if (!c.hasIssue) {
-            // `/35` 在纸底上的对比度只有 1.58:1 —— 等于「看不见但还在读屏树
-            // 里」，比不渲染更糟。升到 `/70`（2.74:1）保住「这月没有日报」的
-            // 层级差别，同时真的能读出来。
+            // `/35` 在深底上对比不足，等于「看不见但还在读屏树里」，比不渲染
+            // 更糟。升到 `/70` 保住「这月没有日报」的层级差别，同时真的能读出来。
             return (
               <span key={c.date} className="rounded-md py-1 text-muted-foreground/70 tabular-nums">
                 {c.day}
@@ -184,8 +183,8 @@ export function DailyMiniCalendar({
               aria-current={on ? 'page' : undefined}
               className={`flex min-h-6 items-center justify-center rounded-md py-1 tabular-nums transition-colors ${
                 on
-                  ? 'bg-gongke-accent font-semibold text-white'
-                  : 'text-foreground/70 hover:bg-gongke-accent/10 hover:text-gongke-accent'
+                  ? 'bg-orange font-semibold text-gongke-dark'
+                  : 'text-foreground/70 hover:bg-orange/10 hover:text-gongke-orange'
               }`}
             >
               {c.day}

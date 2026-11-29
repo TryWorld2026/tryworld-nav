@@ -116,7 +116,7 @@ export function FilterSheet({
         aria-modal="true"
         aria-label="筛选"
         onKeyDown={onPanelKeyDown}
-        className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col rounded-t-2xl border-t border-border bg-background shadow-2xl animate-[sheet-up_0.28s_cubic-bezier(0.22,1,0.36,1)] lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col rounded-t-2xl border-t border-border bg-popover text-popover-foreground shadow-2xl animate-[sheet-up_0.28s_cubic-bezier(0.22,1,0.36,1)] lg:hidden"
       >
         {/* 拖拽条：纯视觉，但它是「这个面板可以往下甩」的唯一暗示。 */}
         <div className="mx-auto mt-2 h-1 w-10 shrink-0 rounded-full bg-foreground/15" aria-hidden="true" />
@@ -135,7 +135,7 @@ export function FilterSheet({
             type="button"
             onClick={onClose}
             aria-label="关闭筛选"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground/80 transition-colors duration-200 hover:bg-foreground/5"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground/80 transition-colors duration-200 hover:bg-gongke-orange/10 hover:text-gongke-orange"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -151,7 +151,7 @@ export function FilterSheet({
           <Button variant="outline" onClick={onClear} className="min-h-11 border-border">
             清除全部
           </Button>
-          <Button onClick={onClose} className="min-h-11">
+          <Button onClick={onClose} className="min-h-11 bg-gongke-orange text-gongke-dark hover:bg-gongke-orange">
             查看 {resultCount} 个结果
           </Button>
         </div>

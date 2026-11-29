@@ -98,7 +98,7 @@ export function CategoryGrid({
                 aria-pressed={sort === s.value}
                 className={
                   sort === s.value
-                    ? 'rounded px-1.5 py-0.5 text-xs font-medium text-foreground'
+                    ? 'rounded bg-orange/10 px-1.5 py-0.5 text-xs font-medium text-gongke-orange'
                     : 'rounded px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground'
                 }
               >

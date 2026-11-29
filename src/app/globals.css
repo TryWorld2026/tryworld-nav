@@ -27,28 +27,36 @@
        · 变量名 `--font-inter` 本身也是历史遗留：它从来没有指向 Inter。 */
     --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 
-    /* 色板映射自试界品牌 token（assets/tokens/brand.json），HSL 三元组格式：
-       paper #F2EEE6 / ink #1B2523 / green #24564E / orange #F2693C
-       muted #616A63 / line #D3D5CB / surface #FBF9F4 / smallAccent #B54826 */
-    --background: 39 35% 93%;
-    --foreground: 168 14% 13%;
-    --card: 47 41% 97%;
-    --card-foreground: 168 14% 13%;
-    --popover: 47 41% 97%;
-    --popover-foreground: 168 14% 13%;
-    --primary: 168 41% 24%;
-    --primary-foreground: 39 35% 93%;
-    --secondary: 47 41% 97%;
-    --secondary-foreground: 168 14% 13%;
-    --muted: 47 41% 97%;
-    --muted-foreground: 138 6% 40%;
-    --accent: 168 41% 24%;
-    --accent-foreground: 39 35% 93%;
+    /* 深色主题（黑客松能量风）。HSL 三元组格式，色值仍取自试界品牌 token
+       （assets/tokens/brand.json），只是明度关系整体倒过来：
+       画布 #161D1B（墨绿黑）· 卡片 #1B2523（品牌墨）· 文字 #F2EEE6（纸白）
+       · 主强调 #F2693C（品牌橙）。语义 --accent 是暗底提亮绿 #3E9B7A，用于链接/次强调；tailwind 的 gongke.accent 映射为品牌橙 #F2693C。
+       两者名字相似但语义不同，不要互换。品牌绿 #24564E 压在深底上只有约 1.5:1，不再承担主按钮 / 链接。
+
+       对比度基线（深底 #161D1B 上）：
+       · --foreground 纸白 ≈ 14.9:1
+       · --muted-foreground 灰绿 ≈ 6.4:1（正文辅助文字仍过 AA）
+       · 橙底 #F2693C 上的墨字 #1B2523 ≈ 5.1:1 —— **所有实心橙按钮必须配
+         `text-gongke-dark`，不能再用 `text-white`**（白字在橙上只有 2.4:1）。 */
+    --background: 163 14% 10%;
+    --foreground: 40 32% 93%;
+    --card: 168 16% 13%;
+    --card-foreground: 40 32% 93%;
+    --popover: 168 16% 13%;
+    --popover-foreground: 40 32% 93%;
+    --primary: 15 87% 59%;
+    --primary-foreground: 168 16% 13%;
+    --secondary: 171 15% 17%;
+    --secondary-foreground: 40 32% 93%;
+    --muted: 168 14% 14%;
+    --muted-foreground: 147 10% 60%;
+    --accent: 159 43% 43%;
+    --accent-foreground: 168 16% 13%;
     --destructive: 12 89% 59%;
-    --destructive-foreground: 39 35% 93%;
-    --border: 70 11% 81%;
-    --input: 70 11% 81%;
-    --ring: 168 41% 24%;
+    --destructive-foreground: 40 32% 93%;
+    --border: 166 10% 25%;
+    --input: 166 10% 25%;
+    --ring: 15 87% 59%;
     --radius: 0.5rem;
     /* 2026-10-27 删掉的三组空转变量 —— 它们定义了但全站 0 处 `var()` 消费：
        · `--magicborder`（shadcn 脚手架残留，`bg-magicborder` 使用 0 次）
@@ -71,15 +79,9 @@
        在 14–16px 下会显得松；-0.006em 是把整站正文收紧半档、又不破坏标点的
        最小改动。标题另有 `tracking-tight`。 */
     letter-spacing: -0.006em;
-    /* 骨白纸面：加一层极淡的暖色噪点，让大面积的 #F2EEE6 不显得像纯色色块。
-       用 SVG feTurbulence 内联，约 300 字节，不发请求；`background-attachment:
-       fixed` 让纹理相对视口而不是文档，长页面滚动时不会看到纹理跟着跑。 */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
-    background-attachment: fixed;
   }
-  /* 标题的默认字距与字重层级。Noto Sans SC 的 700 在 32px 以上会显得过实，
-     标题统一收到 -0.02em，并用 650 的可变字重（字体是 100–900 可变字体，
-     650 是可用的，且比 700 更接近印刷品的「重但不糊」）。 */
+  /* 标题的默认字距与字重层级。Noto Sans SC 是 100–900 可变字体，
+     标题统一收到 -0.02em；h1/h2 在下方使用 750，兼顾深底重量与印刷感。 */
   :is(h1, h2, h3) {
     letter-spacing: -0.02em;
   }
@@ -96,12 +98,13 @@
   h6 {
     font-weight: 700;
   }
-  /* 可选字重：Noto Sans SC 是 100–900 的可变字体（见 public/fonts/fonts.css），
-     650 在标题上比 700 少一点「糊」，在 28–40px 这一档尤其明显。 */
+  /* 可选字重：Noto Sans SC 是 100–900 的可变字体（见 public/fonts/fonts.css）。
+     深色底下 650 会显得发灰（亮字压在暗底上视觉重量衰减），所以 h1/h2 提到
+     750 —— 比 700 更实，但仍是可变字重、不是假的 bold。 */
   h1,
   h2 {
     font-variation-settings: 'opsz' 32;
-    font-weight: 650;
+    font-weight: 750;
   }
 
   /*
@@ -119,9 +122,10 @@
    * 这条规则放在 `@layer base` 里，所以：
    *   - 已经写了 `focus-visible:outline-none` 的元素**不受影响**（utilities 层
    *     优先级更高，它仍然走自己那套 ring）；
-   *   - 没写的元素从「UA 黑框」变成「品牌墨绿框」，与全站 ring 同色系。
+   *   - 没写的元素从「UA 黑框」变成「品牌橙框」，与全站 ring 同色系。
    *
-   * 环色用 `--ring`（= `168 41% 24%`，品牌绿 #24564E）。纸色底上 7.94:1。
+   * 环色用 `--ring`（= `15 87% 59%`，品牌橙 #F2693C）。深色画布 #161D1B 上
+   * 5.6:1，远超非文本 3:1 的门槛，也是全站唯一「可交互」的强调色。
    */
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
@@ -129,13 +133,13 @@
   }
 
   /*
-   * 深色面上的环必须反色：`#24564E` 压在 `.ink-band` 的 `#1B2523` 上只有
-   * 1.5:1，等于没有。这里用纸色，与 hero CTA / hero-search 里手写的那套
-   * `ring-[#F2EEE6]` 保持同一视觉结果，但不再需要每个组件各写一遍。
+   * `.ink-band` 现在也是深底（能量舞台），与画布同色系，所以环色不再需要
+   * 「反色成纸白」—— 直接用 `--ring`（橙），在墨底上亮度差比纸白更清楚，
+   * 也与全站其余焦点环保持同一套语言。
    */
   .ink-band :focus-visible,
   .ink-band:focus-visible {
-    outline-color: hsl(var(--background));
+    outline-color: hsl(var(--ring));
   }
 }
 
@@ -158,22 +162,68 @@
 }
 
 @layer utilities {
-  /* 墨色横幅（首页 hero、日报头条、期报报头）。深墨绿底 + 极淡的网格与光晕，
-     与骨白纸面形成整页唯一的强对比区域 —— 没有它，整站从顶到底都是浅底浅字，
-     视觉上没有一个「落点」。 */
+  /* 能量舞台（首页 hero、日报头条、期报报头、资讯报头）。2026-11-28 起这是
+     深色主题里的能量舞台：墨绿底 + 橙色光晕 + 36px 网格 + 一条橙色下沿，
+     与深色画布形成「同一色系、更饱和」的层次，而不是原先「浅纸 vs 深墨」的
+     反转对比。设计稿裁定：ink-band 保持深底（不是把纸色搬上来）。 */
   .ink-band {
     background-color: #1b2523;
     background-image:
-      radial-gradient(120% 120% at 85% -20%, rgba(242, 105, 60, 0.16), transparent 55%),
-      radial-gradient(90% 90% at 0% 110%, rgba(74, 122, 111, 0.22), transparent 60%),
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size:
-      auto,
-      auto,
-      36px 36px,
-      36px 36px;
+      radial-gradient(120% 120% at 85% -20%, rgba(242, 105, 60, 0.2), transparent 55%),
+      radial-gradient(90% 90% at 0% 110%, rgba(62, 155, 122, 0.2), transparent 60%),
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: auto, auto, 36px 36px, 36px 36px;
+    border-bottom: 1px solid rgba(242, 105, 60, 0.35);
     color: #f2eee6;
+  }
+
+  /* 黑客松工具类（2026-11-28 新增，后续任务共用）：
+     · `.grid-texture` 淡网格底 —— 给深色区块一点「工程图纸」的肌理，
+       与 `.ink-band` 里的网格同一 36px 模数，但更淡（0.035 白）。
+     · `.glow-text` / `.glow-box` 橙色辉光 —— 只用在「这一刻的落点」上
+       （hero 数字、焦点卡），不要铺到整页。
+     · `.sticker` 硬边框 + 3px 硬阴影贴纸 —— 眉标/徽章，hover 时「抬起来」。
+     · `.mono-caption` 等宽大写小字 —— 技术性注脚、章节编号。 */
+  .grid-texture {
+    background-image:
+      linear-gradient(rgba(242, 238, 230, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(242, 238, 230, 0.035) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .glow-text {
+    text-shadow: 0 0 24px rgba(242, 105, 60, 0.35);
+  }
+
+  .glow-box {
+    box-shadow: 0 0 24px rgba(242, 105, 60, 0.22);
+  }
+
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid currentColor;
+    box-shadow: 3px 3px 0 hsl(var(--primary));
+    padding: 0.1rem 0.65rem;
+    font-weight: 700;
+    line-height: 1.2;
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .sticker:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 hsl(var(--primary));
+  }
+
+  .mono-caption {
+    font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   /* 滚动进入视口的一次性淡入。初始态就在这里，`data-in="true"` 时回到原位。
@@ -290,7 +340,7 @@
  * `prose prose-stone`, then overrides a handful of slots with `prose-*`
  * variants. This block is a hand-rolled equivalent of exactly that stack —
  * the plugin is not a dependency here — so the copy keeps the origin's
- * rhythm: 1rem/1.75 body, `1.5em` h2, disc bullets, underlined violet links.
+ * rhythm: 1rem/1.75 body, `1.5em` h2, disc bullets, underlined links.
  *
  * The origin's own classes on the container were:
  *   prose prose-stone max-w-none px-4 text-foreground/80
@@ -357,7 +407,7 @@
    * 新内容」，不是「推荐」，只是装饰。把同一个装饰重复几千次，是审计报告
    * 「AI Slop 自检」第一条要抓的东西（无意义的 sparkles 线）。
    *
-   * 现在换成一道 3px 的品牌绿竖杠：它读作「小节起点」，是印刷品里最常见的
+   * 现在换成一道 3px 的品牌橙竖杠：它读作「小节起点」，是印刷品里最常见的
    * 分节记号，不需要读者去猜它代表什么。宽度和字号无关，所以 h2 在移动端
    * 缩小时竖杠不会跟着变成一个点。
    */
@@ -401,10 +451,10 @@
     padding-inline-start: 0.375em;
   }
   :is(.tool-details, .article-content) ul > li::marker {
-    color: #d6d3d1;
+    color: #8fa398;
   }
   :is(.tool-details, .article-content) ol > li::marker {
-    color: #78716c;
+    color: #f2a07f;
     font-weight: 400;
   }
   :is(.tool-details, .article-content) :is(ul ul, ul ol, ol ul, ol ol) {
@@ -427,19 +477,17 @@
     color: hsl(var(--foreground));
     font-weight: 600;
   }
-  /* 原站这里用紫罗兰 #8b5cf6 / #a78bfa。试界品牌无紫（见 `lib/news.ts` 的
-     同一条约束），改成品牌深绿，`:hover` 用橙 —— 正文里的链接本来就是「可去
-     的下一步」，橙色在这一页只出现在这一处，指向性更强。 */
+  /* 暗底正文链接用提亮绿，hover 才转品牌橙；下划线保持低对比但可辨认。 */
   :is(.tool-details, .article-content) a {
-    color: #24564e;
+    color: #3e9b7a;
     font-weight: 500;
     text-decoration: underline;
     text-underline-offset: 2px;
-    text-decoration-color: rgb(36 86 78 / 0.3);
+    text-decoration-color: rgb(62 155 122 / 0.35);
   }
   :is(.tool-details, .article-content) a:hover {
-    color: #b54826;
-    text-decoration-color: rgb(181 72 38 / 0.4);
+    color: #f2693c;
+    text-decoration-color: rgb(242 105 60 / 0.45);
   }
   :is(.tool-details, .article-content) a :is(strong, code) {
     color: inherit;
@@ -455,7 +503,7 @@
   }
 
   :is(.tool-details, .article-content) hr {
-    border-color: #e7e5e4;
+    border-color: #3a4744;
     border-top-width: 1px;
     margin-top: 3em;
     margin-bottom: 3em;
@@ -463,8 +511,8 @@
 
   :is(.tool-details, .article-content) blockquote {
     border-inline-start-width: 0.25rem;
-    border-inline-start-color: #e7e5e4;
-    color: #1c1917;
+    border-inline-start-color: #f2693c;
+    color: hsl(var(--foreground) / 0.8);
     font-style: italic;
     font-weight: 500;
     margin-top: 1.6em;
@@ -489,10 +537,10 @@
   }
   :is(.tool-details, .article-content) thead {
     border-bottom-width: 1px;
-    border-bottom-color: #d6d3d1;
+    border-bottom-color: #3a4744;
   }
   :is(.tool-details, .article-content) thead th {
-    color: #1c1917;
+    color: hsl(var(--foreground));
     font-weight: 600;
     vertical-align: bottom;
     padding-inline: 0.5714286em;
@@ -500,7 +548,7 @@
   }
   :is(.tool-details, .article-content) tbody tr {
     border-bottom-width: 1px;
-    border-bottom-color: #e7e5e4;
+    border-bottom-color: #3a4744;
   }
   :is(.tool-details, .article-content) tbody tr:last-child {
     border-bottom-width: 0;
@@ -513,9 +561,9 @@
   }
 
   :is(.tool-details, .article-content) pre {
-    background-color: #292524;
+    background-color: #0f1413;
     border-radius: 0.375rem;
-    color: #e7e5e4;
+    color: #f2eee6;
     font-size: 0.875em;
     font-weight: 400;
     line-height: 1.7142857;
@@ -526,9 +574,9 @@
   }
   /* prose-code:* — a chip behind inline code, with the backticks stripped. */
   :is(.tool-details, .article-content) code {
-    background-color: rgb(201 203 205 / 0.2);
+    background-color: rgb(242 105 60 / 0.12);
     border-radius: 0.25rem;
-    color: #1c1917;
+    color: #f2a07f;
     font-size: 0.875em;
     font-weight: 600;
     padding-block: 0.125rem;
@@ -559,7 +607,7 @@
     margin-bottom: 0;
   }
   :is(.tool-details, .article-content) figcaption {
-    color: #78716c;
+    color: #8fa398;
     font-size: 0.875em;
     line-height: 1.4285714;
     margin-top: 0.8571429em;

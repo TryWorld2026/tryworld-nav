@@ -3,27 +3,13 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronRight, Compass, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { CategoryIcon } from './category-icon';
 import { navFeatured as featured, navHotCategories as hotCategories } from '@/lib/nav';
 import { SITE } from '@/lib/site';
 import { rgb, rgbAlpha } from '@/lib/utils';
 import { useBodyScrollLock } from '@/lib/use-body-scroll-lock';
 
-const LINKS = [
-  { href: '/tools', label: '查看全部' },
-  { href: '/categories', label: '所有分类' },
-  { href: '/news', label: 'AI 资讯' },
-  { href: '/about', label: '关于我们' },
-];
-
-/**
- * 原站的这个网格是 `grid-cols-3` 三项。加「AI 资讯」变成四项后改成了四列 ——
- * 三列会让第四项自己换行占满一行，四个按钮变成 3+1 的跛脚布局。
- * `grid-cols-2`（两行两列）在 320px 宽的屏幕上按钮太矮，点击区不够 APP 感，
- * 所以选四列单行：每个按钮约 70px 宽，仍然是舒适的点按尺寸。
- */
-const LINKS_GRID_CLASS = 'mb-6 grid grid-cols-4 gap-2';
 
 /**
  * The drawer the header's `lg:hidden` menu button opens.
@@ -161,43 +147,23 @@ export function MobileNav({ open, onClose }: { open: boolean; onClose: () => voi
             type="button"
             onClick={onClose}
             aria-label="关闭菜单"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md text-foreground/80 transition-colors hover:bg-foreground/5"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground/80 transition-colors hover:bg-foreground/5"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        {/* 决策入口：抽屉里唯一的高对比块。
-            手机上没有左侧栏、页眉导航也是隐藏的，`/decide` 若只藏在「查看全部」
-            的次级页面里等于没有入口 —— 而它正是这站最该被用起来的能力。 */}
-        <Link
-          prefetch={false}
-          href="/decide"
-          onClick={onClose}
-          data-testid="decide-drawer-link"
-          className="mb-3 flex items-center gap-3 rounded-xl bg-gongke-dark px-4 py-3 text-white shadow-sm transition-colors hover:bg-gongke-dark/90"
-        >
-          <Compass className="h-5 w-5 shrink-0" aria-hidden="true" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-semibold">帮我选</span>
-            <span className="mt-0.5 block text-xs leading-snug text-white/70">
-              三个问题，从 363 条人工判断里缩到 3 个
-            </span>
-          </span>
-          <ChevronRight className="h-4 w-4 shrink-0 text-white/60" aria-hidden="true" />
-        </Link>
-
-        <nav className={LINKS_GRID_CLASS}>
-          {LINKS.map((l) => (
-            <Link prefetch={false}
-              key={l.href}
-              href={l.href}
-              className="rounded-md border border-border px-3 py-2 text-center text-sm text-foreground/80 transition-colors hover:bg-foreground/5"
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="mb-6 grid grid-cols-3 gap-2">
+          <Link prefetch={false} href="/categories" onClick={onClose} data-testid="drawer-categories-link" className="rounded-md border border-border px-2 py-2 text-center text-xs text-foreground/75 transition-colors hover:bg-foreground/5 hover:text-foreground">
+            分类总览
+          </Link>
+          <Link prefetch={false} href="/collections" onClick={onClose} data-testid="drawer-collections-link" className="rounded-md border border-border px-2 py-2 text-center text-xs text-foreground/75 transition-colors hover:bg-foreground/5 hover:text-foreground">
+            精选集合
+          </Link>
+          <Link prefetch={false} href="/compare" onClick={onClose} data-testid="drawer-compare-link" className="rounded-md border border-border px-2 py-2 text-center text-xs text-foreground/75 transition-colors hover:bg-foreground/5 hover:text-foreground">
+            二选一对比
+          </Link>
+        </div>
 
         <h2 className="mb-3 px-1 text-sm font-semibold text-foreground">常用推荐</h2>
         <nav className="mb-7 space-y-1">

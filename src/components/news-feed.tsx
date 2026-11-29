@@ -317,10 +317,10 @@ export function NewsFeed({
                 // `md:`(768)。640–767 正好是 iPad 竖屏与横屏，iOS 在平板上
                 // 同样会缩放 —— 旧写法在这两个宽度上仍是 14px，等于漏了。
                 //
-                // 焦点环：原来只有 `focus:ring-2 focus:ring-gongke-accent/15`
+                // 焦点环：原来只有 `focus:ring-2 focus:ring-gongke-orange/15`
                 // （15% 透明度绿，对卡片底约 1.1:1，1.4.11 要求 3:1），
                 // 换成 `focus-visible:ring-2 ring-ring`（深绿，7.94:1）。
-                className="h-11 w-full rounded-full border border-foreground/10 bg-card pl-10 pr-20 text-base outline-none transition-all duration-200 placeholder:text-muted-foreground focus:border-gongke-accent/40 focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+                className="h-11 w-full rounded-full border border-foreground/10 bg-card pl-10 pr-20 text-base outline-none transition-all duration-200 placeholder:text-muted-foreground focus:border-gongke-orange/40 focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
               />
               <div className="absolute right-2 top-1/2 flex -translate-y-1/2 items-center gap-1">
                 {query && (
@@ -349,14 +349,14 @@ export function NewsFeed({
               aria-label="筛选资讯"
               className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 filtersOpen || cats.length || source || range !== 'all'
-                  ? 'border-gongke-accent/30 bg-gongke-accent/10 text-gongke-accent'
+                  ? 'border-gongke-orange/30 bg-orange/10 text-gongke-orange'
                   : 'border-foreground/10 bg-card text-foreground/70 hover:border-foreground/20'
               }`}
             >
               <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">筛选</span>
               {(cats.length > 0 || source) && (
-                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-gongke-accent px-1 text-2xs font-bold text-white">
+                <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-orange px-1 text-2xs font-bold text-gongke-dark">
                   {cats.length + (source ? 1 : 0)}
                 </span>
               )}
@@ -486,15 +486,14 @@ export function NewsFeed({
                         // （5.21:1），未选中文字 `/65` → `/70`，并补焦点环。
                         className={`max-w-full truncate rounded-full border px-2.5 py-1 max-sm:py-2 text-xs transition-all duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                           on
-                            ? 'border-gongke-accent bg-gongke-accent text-white'
+                            ? 'border-gongke-orange bg-orange text-gongke-dark'
                             : 'border-foreground/10 text-foreground/70 hover:border-foreground/20'
                         }`}
                       >
                         {s.name}
-                        {/* 选中态底是实心品牌绿 → 计数必须走白字（`text-white/80`
-                            约 5.4:1）；未选中才用 muted（5.21:1）。 */}
+                        {/* 选中态底是实心品牌橙 → 计数走墨色；未选中才用 muted。 */}
                         <span
-                          className={`ml-1 tabular-nums ${on ? 'text-white/80' : 'text-muted-foreground'}`}
+                          className={`ml-1 tabular-nums ${on ? 'text-gongke-dark' : 'text-muted-foreground'}`}
                         >
                           {s.count}
                         </span>
@@ -534,7 +533,7 @@ export function NewsFeed({
             {hasFilter && (
               <button
                 onClick={reset}
-                className="mt-4 rounded-full bg-gongke-accent px-4 py-1.5 text-xs font-medium text-white transition-all duration-200 hover:bg-gongke-accent/90 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="mt-4 rounded-full bg-orange px-4 py-1.5 text-xs font-medium text-gongke-dark transition-all duration-200 hover:bg-orange active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 清除全部筛选
               </button>
@@ -594,7 +593,7 @@ export function NewsFeed({
           <div className="mt-8 flex justify-center">
             <button
               onClick={() => setLimit((l) => l + PAGE)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-card px-5 py-2.5 text-sm font-medium text-foreground/75 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-accent/30 hover:text-foreground hover:shadow-md active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-card px-5 py-2.5 text-sm font-medium text-foreground/75 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/30 hover:text-foreground hover:shadow-md active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <ChevronDown className="h-4 w-4" aria-hidden="true" />
               加载更多（还有 {filtered.length - visibleCount} 条）
@@ -673,7 +672,7 @@ function NewsCard({
             31px 的「自由」）。实测 390/768/1440/2560 四档孤行数 2/0/2/4 → 0，
             并且 `truncated` 数不变（`line-clamp-2` 真的截断时仍是两条线，
             不会被均衡换行挤掉可见文字）。 */}
-        <h3 className="text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-accent md:text-base">
+        <h3 className="text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-orange md:text-base">
           <a
             href={item.originalUrl}
             target="_blank"
@@ -707,7 +706,7 @@ function NewsCard({
               <Link prefetch={false}
                 key={t.slug}
                 href={`/tools/${t.slug}`}
-                className="inline-flex items-center gap-1 rounded-md border border-foreground/10 bg-foreground/[0.02] px-1.5 py-0.5 text-2xs text-foreground/70 transition-colors hover:border-gongke-accent/30 hover:text-gongke-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex items-center gap-1 rounded-md border border-foreground/10 bg-foreground/[0.02] px-1.5 py-0.5 text-2xs text-foreground/70 transition-colors hover:border-gongke-orange/30 hover:text-gongke-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -743,7 +742,7 @@ function NewsCard({
           {item.reason && (
             <details className="relative z-10 w-full">
               {/* `-my-1 py-2` 让行高不变但命中区有 24px，满足移动端最小触控目标。 */}
-              <summary className="-my-1 inline-flex min-h-6 cursor-pointer list-none items-center gap-1 py-2 text-2xs text-gongke-accent/80 transition-colors hover:text-gongke-accent [&::-webkit-details-marker]:hidden">
+              <summary className="-my-1 inline-flex min-h-6 cursor-pointer list-none items-center gap-1 py-2 text-2xs text-gongke-orange/80 transition-colors hover:text-gongke-orange [&::-webkit-details-marker]:hidden">
                 <Flame className="h-3 w-3" aria-hidden="true" />
                 入选理由
                 <ChevronDown className="h-3 w-3 transition-transform" />

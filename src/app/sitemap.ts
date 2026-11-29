@@ -22,6 +22,7 @@ const STATIC_ROUTES = [
   '/news/weekly',
   '/news/monthly',
   '/news/hot',
+  '/community',
   '/about',
   '/terms-conditions',
   '/privacy-policy',

@@ -138,7 +138,7 @@ export default function MonthlyIndexPage() {
                       <Reveal key={m.month} delay={Math.min(i, 6)} as="section" className="min-w-0">
                         <Link prefetch={false}
                           href={`/news/monthly/${m.month}`}
-                          className="group flex h-full flex-col rounded-xl border border-foreground/10 bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-accent/30 hover:shadow-md active:translate-y-0"
+                          className="group flex h-full flex-col rounded-xl border border-foreground/10 bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/30 hover:shadow-md active:translate-y-0"
                         >
                           <span className="font-display text-xl leading-none text-foreground">
                             {formatMonth(m.month)}
@@ -151,7 +151,7 @@ export default function MonthlyIndexPage() {
                               {stats.items} 条 · {stats.sections} 栏
                             </span>
                             <ArrowRight
-                              className="h-3.5 w-3.5 text-gongke-accent transition-transform duration-200 group-hover:translate-x-0.5"
+                              className="h-3.5 w-3.5 text-gongke-orange transition-transform duration-200 group-hover:translate-x-0.5"
                               aria-hidden="true"
                             />
                           </span>

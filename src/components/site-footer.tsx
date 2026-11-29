@@ -31,7 +31,7 @@ export function SiteFooter() {
           <div className="md:w-1/3 mb-6 md:mb-0">
             <Link prefetch={false} href="/" className="flex items-center mb-2">
               {/* 导航站子品牌标志（罗盘）—— 母品牌 tw 主标已用在作者个人网站。 */}
-              <NavMark className="mr-2 h-8 w-8 text-gongke-dark" />
+              <NavMark className="mr-2 h-8 w-8 text-gongke-orange" />
               <div className="text-xl text-foreground font-bold font-display">{SITE.name}</div>
             </Link>
             <p className="text-sm text-gongke-muted">
@@ -63,6 +63,15 @@ export function SiteFooter() {
                     href="/about"
                   >
                     关于我们
+                  </Link>
+                </li>
+                <li>
+                  <Link prefetch={false}
+                    className="inline-flex min-h-6 items-center text-sm text-foreground hover:text-gongke-accent"
+                    href="/community"
+                    data-testid="community-footer-link"
+                  >
+                    试界社区
                   </Link>
                 </li>
                 <li>

@@ -34,16 +34,16 @@ export function StackCompareTable({
 
   return (
     <>
-      <div className="hidden overflow-x-auto rounded-2xl border border-foreground/10 bg-card lg:block">
+      <div className="hidden overflow-x-auto rounded-2xl border border-border bg-card lg:block">
         <table className="w-full min-w-[36rem] table-fixed border-collapse text-xs">
           <caption className="sr-only">
             {caption ?? `${tools.map((t) => t.name).join('、')} 的可比较事实与编辑判断`}
           </caption>
-          <thead>
+          <thead className="bg-foreground/[0.03]">
             <tr>
               <th
                 scope="col"
-                className="w-[7.5rem] border-b border-foreground/10 px-3 py-2.5 text-left font-medium text-muted-foreground"
+                className="w-[7.5rem] border-b border-border px-3 py-2.5 text-left font-medium text-muted-foreground"
               >
                 项目
               </th>
@@ -51,12 +51,12 @@ export function StackCompareTable({
                 <th
                   key={t.slug}
                   scope="col"
-                  className="border-b border-l border-foreground/10 px-3 py-2.5 text-left align-bottom"
+                  className="border-b border-l border-border px-3 py-2.5 text-left align-bottom"
                 >
                   <Link
                     prefetch={false}
                     href={`/tools/${t.slug}`}
-                    className="block text-sm font-semibold leading-snug text-foreground hover:text-gongke-accent"
+                    className="block text-sm font-semibold leading-snug text-foreground hover:text-gongke-orange"
                   >
                     {t.name}
                   </Link>
@@ -67,13 +67,13 @@ export function StackCompareTable({
           <tbody>
             {rows.map((row) => (
               <tr key={row.key} className="align-top">
-                <th scope="row" className="px-3 py-2.5 text-left font-normal text-muted-foreground">
+                <th scope="row" className="bg-foreground/[0.03] px-3 py-2.5 text-left font-normal text-muted-foreground">
                   {row.label}
                 </th>
                 {row.cells.map((cell, i) => (
                   <td
                     key={tools[i]?.slug ?? i}
-                    className="border-l border-foreground/[0.07] px-3 py-2.5 leading-relaxed text-foreground/80"
+                    className="border-l border-border px-3 py-2.5 leading-relaxed text-foreground/80"
                   >
                     {MULTI_VALUE_ROWS.has(row.key) && cell.includes(LIST_SEP) ? (
                       <ul className="space-y-0.5">
@@ -100,14 +100,14 @@ export function StackCompareTable({
         {tools.map((t) => (
           <section
             key={t.slug}
-            className="rounded-2xl border border-foreground/10 bg-card p-4"
+            className="rounded-2xl border border-border bg-card p-4"
             aria-label={t.name}
           >
-            <h3 className="mb-2 flex items-baseline gap-2 border-b border-foreground/[0.07] pb-2">
+            <h3 className="mb-2 flex items-baseline gap-2 border-b border-border pb-2">
               <Link
                 prefetch={false}
                 href={`/tools/${t.slug}`}
-                className="text-sm font-semibold text-foreground hover:text-gongke-accent"
+                className="text-sm font-semibold text-foreground hover:text-gongke-orange"
               >
                 {t.name}
               </Link>

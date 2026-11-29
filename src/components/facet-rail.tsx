@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { CategoryIcon } from './category-icon';
-import { cn, rgb, rgbAlpha } from '@/lib/utils';
+import { cn, rgb } from '@/lib/utils';
 import type { Category, Tag } from '@/lib/types';
 
 /**
@@ -49,22 +49,13 @@ export type FacetPanelProps = {
 };
 
 /**
- * 分类列表折叠时的高度上限。
- *
- * 26 个分类 × 32px = 832px，比 900 高的视口扣掉页眉（约 60px）之后剩下的
- * 还多 —— 整条左栏会被顶出屏幕，价格与平台两组直接看不到。20rem = 320px
- * 露出 10 行，底部渐隐 + 「显示全部」给出路。
- */
-const CAT_LIST_MAX = 'max-h-[20rem]';
-
-/**
  * 平台先露几个。8 行 × 32px = 256px：一屏里「分类（折叠）+ 标签 + 价格 +
  * 平台」四组的标题都能落在首屏，而不是滚到一半才看见「平台」两个字。
  */
 const PLATFORM_PREVIEW = 8;
 
-/** 分类列表折叠时显示的行数上限，与 `CAT_LIST_MAX` 是同一个量的两种写法。 */
-const CAT_PREVIEW = 10;
+/** 分类折叠时只渲染前 8 个；展开后随页面滚动，不做内层滚动。 */
+const CAT_PREVIEW = 8;
 
 const ROW_BASE =
   'flex w-full items-center gap-2 rounded-md px-2 text-left text-sm leading-none transition-colors duration-200 h-8 max-lg:min-h-11';
@@ -73,8 +64,8 @@ function rowClass(on: boolean, zero: boolean) {
   return cn(
     ROW_BASE,
     on
-      ? // 价格/平台/标签用品牌绿；分类行另有内联的分类色（内联样式压过它）。
-        'bg-gongke-accent/10 font-medium text-gongke-accent'
+      ? // 价格/平台/标签统一用品牌橙；分类身份只保留在图标上。
+        'bg-orange/10 font-medium text-gongke-orange'
       : 'text-foreground/80 hover:bg-foreground/5 hover:text-foreground',
     // 0 命中不是「禁用」：仍然是按钮、仍然可点，只是视觉上退后一档。
     // 0 命中不是「禁用」，但也不能淡到读不出来：opacity-40 实测只有 1.7–1.9:1，
@@ -93,7 +84,7 @@ function GroupHeading({ children }: { children: ReactNode }) {
 
 /** 「显示全部 / 收起」这类次级动作：桌面上 36px 足够，手机上必须 ≥44px。 */
 const TOGGLE_CLASS =
-  'inline-flex items-center gap-1 rounded-md px-2 text-xs text-gongke-accent transition-colors duration-200 hover:underline h-9 max-lg:min-h-11';
+  'inline-flex items-center gap-1 rounded-md px-2 text-xs text-gongke-orange transition-colors duration-200 hover:underline h-9 max-lg:min-h-11';
 
 function Count({ n, className }: { n: number; className?: string }) {
   return (
@@ -126,6 +117,7 @@ export function FacetPanel({
 
   const catListFoldable = categories.length > CAT_PREVIEW;
   const platFoldable = platformOptions.length > PLATFORM_PREVIEW;
+  const visibleCategories = catsOpen ? categories : categories.slice(0, CAT_PREVIEW);
   const visiblePlatforms = platsOpen
     ? platformOptions
     : platformOptions.slice(0, PLATFORM_PREVIEW);
@@ -136,15 +128,8 @@ export function FacetPanel({
           四行半的墙，单列列表才能同时给出「层级」与「读数」。 */}
       <section>
         <GroupHeading>分类</GroupHeading>
-        <div className="relative">
-          <div
-            className={cn(
-              // 呼吸留 2px，读起来不糊成一片；滚动条窄，避免在 248px 里再抢 15px。
-              'space-y-0.5',
-              !catsOpen && catListFoldable && `${CAT_LIST_MAX} overflow-y-auto scrollbar-thin`,
-            )}
-          >
-            {categories.map((c) => {
+        <div className="space-y-0.5">
+            {visibleCategories.map((c) => {
               const on = selected.cats.includes(c.slug);
               const n = catCounts.get(c.slug) ?? 0;
               return (
@@ -156,28 +141,18 @@ export function FacetPanel({
                   // 可见文案必须仍是分类名原文，且必须保留 aria-pressed。
                   aria-pressed={on}
                   className={rowClass(on, n === 0)}
-                  // 选中态保留分类色底，但**文字用墨色**：分类色里偏亮的几个（红 2.82:1、
-                  // 黄更低）当正文色不合格。分类身份改由图标承担，保住对比度。
-                  style={on ? { background: rgbAlpha(c.color, 0.12) } : undefined}
+                  // 选中态统一品牌橙；图标继续用分类色，保住「它属于哪一组」的身份。
                 >
                   <span className="shrink-0" style={on ? { color: rgb(c.color) } : undefined}>
                     <CategoryIcon name={c.icon} className="h-4 w-4" />
                   </span>
-                  <span className={cn('min-w-0 flex-1 truncate', on && 'font-medium text-foreground')}>
+                  <span className={cn('min-w-0 flex-1 truncate', on && 'font-medium text-gongke-orange')}>
                     {c.name}
                   </span>
-                  <Count n={n} className={on ? 'text-foreground/70' : 'text-muted-foreground'} />
+                  <Count n={n} className={on ? 'text-gongke-orange' : 'text-muted-foreground'} />
                 </button>
               );
             })}
-          </div>
-          {!catsOpen && catListFoldable && (
-            // 底部渐隐：直接切掉半行看起来像溢出，渐隐才读作「下面还有」。
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-background to-transparent"
-            />
-          )}
         </div>
         {catListFoldable && (
           <button
@@ -211,7 +186,7 @@ export function FacetPanel({
                   className={cn(
                     'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs transition-colors duration-200 h-7 max-lg:min-h-11 max-lg:px-3',
                     on
-                      ? 'border-gongke-accent/40 bg-gongke-accent/10 font-medium text-gongke-accent'
+                      ? 'border-gongke-orange/40 bg-orange/10 font-medium text-gongke-orange'
                       : 'border-border bg-background text-muted-foreground hover:text-foreground',
                     // 同 rowClass：0 命中不再用 opacity-40（实测 1.7:1），改次级文字色。
                     n === 0 && 'text-muted-foreground',
@@ -243,13 +218,13 @@ export function FacetPanel({
                   aria-hidden="true"
                   className={cn(
                     'h-1.5 w-1.5 shrink-0 rounded-full',
-                    on ? 'bg-gongke-accent' : 'bg-foreground/25',
+                    on ? 'bg-gongke-orange' : 'bg-foreground/25',
                   )}
                 />
-                <span className={cn('min-w-0 flex-1 truncate', on && 'text-gongke-accent')}>
+                <span className={cn('min-w-0 flex-1 truncate', on && 'text-gongke-orange')}>
                   {o.label}
                 </span>
-                <Count n={o.count} className={on ? 'text-gongke-accent' : 'text-muted-foreground'} />
+                <Count n={o.count} className={on ? 'text-gongke-orange' : 'text-muted-foreground'} />
               </button>
             );
           })}
@@ -297,19 +272,11 @@ export function FacetPanel({
 }
 
 /**
- * ≥1024px 的粘性筛选栏。
+ * ≥1024px 的筛选栏。
  *
- * 三个边界条件，改之前先看：
- *
- *   1. **`top` 用页眉自己量出来的 `--site-header-h`**，不是写死的 `top-20`。
- *      页眉在向下滚动时会整条收起（`--site-header-h` 置 0），写死 80px 的话
- *      左栏会悬在一条 80px 的空白下面、和右侧滚走的卡片对不上。回退值 80px
- *      覆盖水合前的那一帧。
- *   2. **`self-start`**：grid 子项默认拉伸到整行高，拉伸之后 `sticky` 没有可
- *      移动的空间 —— 表现是「粘性完全不生效」，而且不报任何错。
- *   3. **`max-h` + 内部滚动**：26 个分类展开 + 9 个标签 + 3 档价格 + 18 个平台
- *      合起来超过一屏。让左栏自己滚，比让整页为了够到「平台」而多滚 800px 好。
- *      滚动用 `overscroll-contain`：滚到底不会把滚动传给正文。
+ * 不再 sticky、不再内层滚动：分类默认只渲染前 8 个，展开后随页面一起滚，
+ * 保持整页只有一个纵向滚动条。手机上的筛选仍由 filter-sheet 的模态抽屉承载，
+ * 那是弹层，页面滚动已被锁定，不属于同一类嵌套滚动。
  */
 export function FacetRail({
   activeCount,
@@ -326,12 +293,11 @@ export function FacetRail({
       aria-label="筛选"
       className={cn(
         // <1024 不渲染（不是视觉隐藏）：手机上同一份内容在底部抽屉里。
-        'hidden lg:block lg:sticky lg:self-start',
-        'lg:top-[calc(var(--site-header-h,80px)_+_1rem)]',
-        'lg:max-h-[calc(100dvh-var(--site-header-h,80px)_-_2rem)]',
-        'lg:overflow-y-auto lg:overscroll-contain scrollbar-thin',
-        // 一条发丝线分出两栏；不铺底色 —— 纸面本身已经是「密度很低」的底，
-        // 再加一层卡片色只是噪声（bg-card 与 bg-background 只差 4% 亮度）。
+        // 桌面端也不做 sticky / 内层滚动：筛选随页面一起滚，保持全页只有一个
+        // 纵向滚动条；分类折叠成 8 个，展开后由页面自然撑高。
+        'hidden lg:block',
+        // 一条发丝线分出两栏；不铺底色 —— 深色画布本身已经是低密度底，
+        // 再加一层卡片色只是噪声（bg-card 与 bg-background 只差一档明度）。
         'lg:border-r lg:border-border lg:pb-4 lg:pr-5',
       )}
     >
@@ -345,7 +311,7 @@ export function FacetRail({
             <button
               type="button"
               onClick={onClear}
-              className="rounded text-xs text-gongke-accent transition-colors duration-200 hover:underline"
+              className="rounded text-xs text-gongke-orange transition-colors duration-200 hover:underline"
             >
               清除全部
             </button>

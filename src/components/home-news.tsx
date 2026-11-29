@@ -111,7 +111,7 @@ export function HomeNews() {
                   href={it.originalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-foreground/10 bg-card p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/15 hover:shadow-md active:translate-y-0 active:scale-[0.995]"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-foreground/10 bg-card p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/30 hover:shadow-md active:translate-y-0 active:scale-[0.995]"
                 >
                   <span
                     className="absolute inset-y-0 left-0 w-[2.5px]"
@@ -149,7 +149,7 @@ export function HomeNews() {
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Link prefetch={false}
             href="/news/hot"
-            className="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-foreground/10 bg-card px-3 py-1.5 text-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-accent/30 hover:shadow-sm active:translate-y-0"
+            className="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-foreground/10 bg-card px-3 py-1.5 text-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/30 hover:shadow-sm active:translate-y-0"
           >
             <Flame className="h-3 w-3 shrink-0 text-gongke-earth" aria-hidden="true" />
             <span className="font-medium text-gongke-earth">此刻最热</span>
@@ -157,13 +157,13 @@ export function HomeNews() {
           </Link>
           <Link prefetch={false}
             href="/news/weekly"
-            className="rounded-full border border-foreground/10 bg-card px-3 py-1.5 text-xs text-foreground/65 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-accent/30 hover:shadow-sm active:translate-y-0"
+            className="rounded-full border border-foreground/10 bg-card px-3 py-1.5 text-xs text-foreground/65 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/30 hover:shadow-sm active:translate-y-0"
           >
             本周回顾
           </Link>
           <Link prefetch={false}
             href="/news/daily/archive"
-            className="rounded-full border border-foreground/10 bg-card px-3 py-1.5 text-xs text-foreground/65 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-accent/30 hover:shadow-sm active:translate-y-0"
+            className="rounded-full border border-foreground/10 bg-card px-3 py-1.5 text-xs text-foreground/65 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/30 hover:shadow-sm active:translate-y-0"
           >
             全部往期
           </Link>

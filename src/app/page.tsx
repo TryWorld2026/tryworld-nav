@@ -106,9 +106,9 @@ const CATEGORY_GROUPS: { id: string; title: string; note: string; slugs: string[
   },
 ];
 
-/** The origin's phone-only "browse everything" button, verbatim (chunk `62:`). */
+/** 首页「浏览全部」主操作：品牌橙实底 + 墨字，hover 保持不透明以满足 AA。 */
 const BROWSE_ALL_CLASS =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 shadow h-9 px-4 py-2 bg-gongke-dark text-white hover:bg-gongke-dark/90 w-full sm:w-auto';
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 shadow h-9 px-4 py-2 bg-gongke-orange text-gongke-dark hover:bg-gongke-orange w-full sm:w-auto';
 
 /**
  * The origin's mini card, which is what every grid on this page uses. `emphasis`
@@ -161,9 +161,9 @@ export default function HomePage() {
           入口，值得在首屏之后立刻出现一次。它刻意做得很薄，不是第二个 hero。 */}
       <HomeDecideStrip />
 
-      {/* hero 与第一段内容之间不留 4px 的缝：墨块结束就是纸面，工具网格直接
-          接上，中间的 48px 由网格自己的 `pt-10` 给。 */}
-      <section className="bg-background pb-4 pt-10">
+      {/* hero 与第一段内容之间在手机端只留 4px：墨块结束就是纸面，工具网格直接
+          接上；`sm` 起恢复 40px，保留宽屏呼吸感。 */}
+      <section className="bg-background pb-4 pt-1 sm:pt-10">
         <div className="content-container">
           <div className="mb-12">
             <SectionHeader
@@ -222,7 +222,7 @@ export default function HomePage() {
           <header className="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
             <div className="min-w-0">
               <p className="mb-2 flex items-center gap-2 text-2xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-                <LayoutGrid className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
+                <LayoutGrid className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
                 按场景浏览
               </p>
               <h2 className="font-display text-3xl leading-tight text-foreground md:text-3xl">
@@ -288,7 +288,7 @@ export default function HomePage() {
                         <CategoryIcon name={s.icon} className="h-[18px] w-[18px]" />
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-gongke-accent">
+                        <span className="block truncate text-sm font-semibold leading-snug text-foreground transition-colors group-hover:text-gongke-orange">
                           {s.name}
                         </span>
                         <span className="mt-0.5 block text-2xs tabular-nums text-muted-foreground">
@@ -296,7 +296,7 @@ export default function HomePage() {
                         </span>
                       </span>
                       <ArrowUpRight
-                        className="h-3.5 w-3.5 shrink-0 text-foreground/20 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gongke-accent"
+                        className="h-3.5 w-3.5 shrink-0 text-foreground/20 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gongke-orange"
                         aria-hidden="true"
                       />
                     </Link>

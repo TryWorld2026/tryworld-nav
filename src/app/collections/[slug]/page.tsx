@@ -199,7 +199,7 @@ export default async function CollectionDetailPage({
             <div className="mt-8 text-center">
               <Link prefetch={false}
                 href="/collections"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-gongke-dark px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-gongke-dark/90 hover:shadow-md active:translate-y-0 active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gongke-orange px-5 py-2.5 text-sm font-medium text-gongke-dark shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-gongke-orange hover:shadow-md active:translate-y-0 active:scale-[0.98]"
               >
                 查看所有集合
               </Link>

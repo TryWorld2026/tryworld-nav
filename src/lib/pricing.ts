@@ -36,8 +36,8 @@ const TONES = {
    * 干脆是一枚蓝胶囊，蓝在品牌里根本没有定义。
    *
    * 现在只留三段语义，按「有多免费」递降，不再按色相区分：
-   *   免费     品牌绿实底（最强）
-   *   免费开源 品牌绿描边（弱一档，不开底色）
+   *   免费     品牌橙描边（最强）
+   *   免费开源 品牌橙文字（弱一档，不开底色）
    *   免费增值 墨色中性（声明的是「有额度」，不是「免费」）
    *   付费     品牌橙
    * 未知退回中性，与免费增值同色 —— 它是缺数据，不该被涂成第四种颜色。
@@ -45,7 +45,7 @@ const TONES = {
   free: {
     label: '免费',
     className:
-      'bg-gongke-accent/[0.12] bg-opacity-50 text-gongke-accent ring-gongke-accent/25',
+      'bg-orange/10 bg-opacity-50 text-gongke-orange ring-gongke-orange/25',
   },
   /*
    * 原站的四档用的是 Tailwind 的 purple / yellow 色相。免费增值是**最常见**
@@ -60,15 +60,13 @@ const TONES = {
   paid: {
     label: '付费',
     className:
-      // 付费：文字用 #B54826 的加深版（#9C3D1F）。原色叠在 10% 品牌橙底上实测
-      // 4.25:1，低于 AA 的 4.5（2026-10-23 全站巡检抓到）；加深后约 5.3:1，
-      // 色相不变，扫读时仍是「暖色 = 要花钱」那一档。
-      'bg-gongke-orange/10 bg-opacity-50 text-[#9C3D1F] ring-gongke-earth/20',
+      // 付费：暖砂色是深墨底上的可读档，不再引用旧浅底对比度。
+      'bg-orange/10 bg-opacity-50 text-gongke-onInk ring-gongke-orange/25',
   },
   open: {
     label: '免费开源',
     className:
-      'text-gongke-accent ring-gongke-accent/30',
+      'text-gongke-orange ring-gongke-orange/30',
   },
   unknown: {
     label: '',

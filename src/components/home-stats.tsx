@@ -49,7 +49,7 @@ export function InlineStats() {
     <dl className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
       {homeStats().map((s) => (
         <div key={s.label} className="flex items-baseline gap-0.5">
-          <dd className="tabular-nums font-medium text-foreground/80">{s.value}</dd>
+          <dd className="tabular-nums font-medium text-gongke-orange">{s.value}</dd>
           <dt className="text-2xs">
             {s.unit}
             {s.label.replace(/^(收录|此刻)/, '')}

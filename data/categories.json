@@ -5,7 +5,7 @@
     "name": "AI智能体",
     "rawName": "AI智能体",
     "icon": "brain-circuit",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": true,
     "order": 0
@@ -16,7 +16,7 @@
     "name": "AI聊天助手",
     "rawName": "AI聊天助手",
     "icon": "bot-message-square",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": true,
     "order": 1
@@ -60,7 +60,7 @@
     "name": "AI代码编程",
     "rawName": "AI代码编程",
     "icon": "square-terminal",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": true,
     "order": 5
@@ -93,7 +93,7 @@
     "name": "AI搜索引擎",
     "rawName": "AI搜索引擎",
     "icon": "binoculars",
-    "color": "36 86 78",
+    "color": "62 155 122",
     "tailwind": "text-category-research",
     "hot": true,
     "order": 8
@@ -104,7 +104,7 @@
     "name": "AI数据分析",
     "rawName": "AI数据分析",
     "icon": "chart-area",
-    "color": "36 86 78",
+    "color": "62 155 122",
     "tailwind": "text-category-research",
     "hot": true,
     "order": 9
@@ -115,7 +115,7 @@
     "name": "AI浏览器",
     "rawName": "AI浏览器",
     "icon": "compass",
-    "color": "36 86 78",
+    "color": "62 155 122",
     "tailwind": "text-category-research",
     "hot": true,
     "order": 10
@@ -126,7 +126,7 @@
     "name": "AI网站制作",
     "rawName": "AI网站制作",
     "icon": "globe",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": false,
     "order": 11
@@ -148,7 +148,7 @@
     "name": "AI记录摘要",
     "rawName": "AI记录摘要",
     "icon": "notebook-pen",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": false,
     "order": 13
@@ -159,7 +159,7 @@
     "name": "AI内容检测",
     "rawName": "AI内容检测",
     "icon": "radar",
-    "color": "36 86 78",
+    "color": "62 155 122",
     "tailwind": "text-category-research",
     "hot": true,
     "order": 14
@@ -170,7 +170,7 @@
     "name": "AI文档办公",
     "rawName": "AI文档办公",
     "icon": "scroll-text",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": false,
     "order": 15
@@ -181,7 +181,7 @@
     "name": "AI学习教育",
     "rawName": "AI学习教育",
     "icon": "pyramid",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": false,
     "order": 16
@@ -192,7 +192,7 @@
     "name": "AI学术研究",
     "rawName": "AI学术研究",
     "icon": "graduation-cap",
-    "color": "36 86 78",
+    "color": "62 155 122",
     "tailwind": "text-category-research",
     "hot": true,
     "order": 17
@@ -203,7 +203,7 @@
     "name": "AI算力平台",
     "rawName": "AI算力平台",
     "icon": "cpu",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": true,
     "order": 18
@@ -214,7 +214,7 @@
     "name": "AI提示词",
     "rawName": "AI提示词",
     "icon": "text-cursor-input",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": true,
     "order": 19
@@ -225,7 +225,7 @@
     "name": "AI营销推广",
     "rawName": "AI营销推广",
     "icon": "megaphone",
-    "color": "181 72 38",
+    "color": "242 160 127",
     "tailwind": "text-category-business",
     "hot": false,
     "order": 20
@@ -236,7 +236,7 @@
     "name": "AI翻译",
     "rawName": "AI翻译",
     "icon": "languages",
-    "color": "27 37 35",
+    "color": "242 238 230",
     "tailwind": "text-category-work",
     "hot": false,
     "order": 21
@@ -247,7 +247,7 @@
     "name": "AI求职招聘",
     "rawName": "AI求职招聘",
     "icon": "briefcase-business",
-    "color": "181 72 38",
+    "color": "242 160 127",
     "tailwind": "text-category-business",
     "hot": true,
     "order": 22
@@ -258,7 +258,7 @@
     "name": "AI金融投资",
     "rawName": "AI金融投资",
     "icon": "badge-japanese-yen",
-    "color": "181 72 38",
+    "color": "242 160 127",
     "tailwind": "text-category-business",
     "hot": false,
     "order": 23
@@ -269,7 +269,7 @@
     "name": "AI法律助手",
     "rawName": "AI法律助手",
     "icon": "scale",
-    "color": "181 72 38",
+    "color": "242 160 127",
     "tailwind": "text-category-business",
     "hot": true,
     "order": 24
@@ -280,7 +280,7 @@
     "name": "AI客服系统",
     "rawName": "AI客服系统",
     "icon": "headset",
-    "color": "181 72 38",
+    "color": "242 160 127",
     "tailwind": "text-category-business",
     "hot": false,
     "order": 25

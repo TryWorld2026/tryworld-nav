@@ -128,34 +128,27 @@ function shanghaiParts(input: string | Date | null | undefined) {
 const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'] as const;
 
 /**
- * 分类 -> 品牌取色。AIHOT v1 只有六个分类，全部落在试界色板内：
+ * 分类 -> 深墨卡片上的可读色档。AIHOT v1 只有六个分类，全部落在试界色板内：
  *
- *   AI 产品   #24564E  brand green       AI 模型   #1B2523  brand ink
- *   行业动态  #B54826  brand smallAccent 教程      #F2693C  brand orange
- *   论文      #616A63  brand muted       观点      #4A7A6F  green 的浅一档
+ *   AI 产品   #3E9B7A  暗底提亮绿     AI 模型   #F2EEE6  纸白
+ *   行业动态  #B54826  色条 / #F2A07F 暖砂文字
+ *   教程      #F2693C  色条 / #F2A07F 暖砂文字
+ *   论文      #8FA398  次级文字       观点      #3E9B7A  暗底提亮绿
  *
- * 「观点」刻意用品牌绿的浅档而不是引入第七个色相：色板只有五个色，六个分类
- * 必然有一档是派生色，而同色相的深浅差在扫读时仍然可分，也不会像第七个色相
- * 那样把页面拉向彩虹。**禁紫色**（试界品牌无紫，原站 prose 里的 #8b5cf6 是
- * 历史遗留，新 UI 不再使用）。
- *
+ * 这些值按深墨底重新计算，不再沿用纸色底的对比度。禁紫色纪律不变。
  * `bar` 是卡片左侧 2px 色条，`text` 是徽章文字，`wash` 是徽章底色。
  */
 const NEWS_TONES: Record<string, { bar: string; text: string; wash: string }> = {
-  'ai-products': { bar: '#24564E', text: '#24564E', wash: 'rgba(36, 86, 78, 0.10)' },
-  'ai-models': { bar: '#1B2523', text: '#1B2523', wash: 'rgba(27, 37, 35, 0.08)' },
-  // 2026-10-23：`text` 从 #B54826 加深到 #9C3D1F —— 徽章文字压在自己的 10% 底色上，
-  // 实测 4.41:1（axe 判不合格，门槛 4.5）。色条仍是品牌 smallAccent 原色。
-  industry: { bar: '#B54826', text: '#9C3D1F', wash: 'rgba(181, 72, 38, 0.10)' },
-  // 教程：原 #C14A22 压 12% 橙底只有 4.14:1 —— 加深到 #B0421D（4.85:1）。
-  tip: { bar: '#F2693C', text: '#B0421D', wash: 'rgba(242, 105, 60, 0.12)' },
-  // 论文：原 #616A63 只有 4.56:1（刚过线，字体渲染差异就会掉下去），加深到 #5A625A（5.14:1）。
-  paper: { bar: '#616A63', text: '#5A625A', wash: 'rgba(97, 106, 99, 0.12)' },
-  opinion: { bar: '#4A7A6F', text: '#3F6B60', wash: 'rgba(74, 122, 111, 0.12)' },
+  'ai-products': { bar: '#3E9B7A', text: '#3E9B7A', wash: 'rgba(62, 155, 122, 0.12)' },
+  'ai-models': { bar: '#F2EEE6', text: '#F2EEE6', wash: 'rgba(242, 238, 230, 0.08)' },
+  industry: { bar: '#B54826', text: '#F2A07F', wash: 'rgba(181, 72, 38, 0.14)' },
+  tip: { bar: '#F2693C', text: '#F2A07F', wash: 'rgba(242, 105, 60, 0.14)' },
+  paper: { bar: '#8FA398', text: '#8FA398', wash: 'rgba(143, 163, 152, 0.12)' },
+  opinion: { bar: '#3E9B7A', text: '#3E9B7A', wash: 'rgba(62, 155, 122, 0.12)' },
 };
 
-/** `category` 为 null 时的回退色——用 brand muted，不抢已着色分类的注意力。 */
-const FALLBACK_TONE = { bar: '#D3D5CB', text: '#616A63', wash: 'rgba(97, 106, 99, 0.10)' };
+/** `category` 为 null 时的回退色——用暗底线与次级文字，不抢已着色分类的注意力。 */
+const FALLBACK_TONE = { bar: '#3A4744', text: '#8FA398', wash: 'rgba(143, 163, 152, 0.08)' };
 
 /** 分类色；未知 slug 与 null 一律回退到 `FALLBACK_TONE`。 */
 export function categoryTone(category: string | null | undefined): {

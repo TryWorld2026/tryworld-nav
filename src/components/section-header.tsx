@@ -48,7 +48,7 @@ export function SectionHeader({
       >
         {icon && (
           <span
-            className="flex h-8 w-8 items-center justify-center rounded-lg bg-gongke-accent/[0.07] text-gongke-accent ring-1 ring-inset ring-gongke-accent/10"
+            className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange/10 text-gongke-orange ring-1 ring-inset ring-gongke-orange/10"
             aria-hidden="true"
           >
             {icon}
@@ -67,7 +67,7 @@ export function SectionHeader({
       {href && (
         <Link prefetch={false}
           href={href}
-          className="group inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-gongke-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-sm font-medium text-muted-foreground transition-colors hover:text-gongke-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {linkLabel}
           <ArrowRight

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Bookmark, ChevronRight, Compass, Layers2, Newspaper, Scale } from 'lucide-react';
+import { ChevronRight, Layers2 } from 'lucide-react';
 import { CategoryIcon } from './category-icon';
 import { NavMark } from './nav-mark';
 import { navFeatured as featured, navHotCategories as hotCategories } from '@/lib/nav';
@@ -88,20 +88,6 @@ const NAV_CLASS =
 const LABEL_CLASS = 'text-sm text-foreground/80';
 const HEADING_CLASS = 'text-sm font-semibold text-gongke-muted mb-4 flex items-center';
 
-/**
- * 「AI 资讯」是侧栏里唯一的顶级入口，也是本轮**有意偏离原站**的一处。
- *
- * 原站的侧栏只有两组：常用推荐（外链产品）+ 热门分类（站内分类页）。本站自己
- * 做了 AIHOT 聚合栏目，它既不是「一个工具」也不是「一个分类」，塞进任何一组
- * 都会语义错位，所以在两组之上单独给它一个顶级块。
- *
- * 视觉上用品牌绿底白字而不是复用 `NAV_CLASS` 的幽灵行：这是站内唯一一个
- * 「内容栏目」入口（其余全是导航/索引），值得被看见，也是用户反馈「界面上
- * 看不到新闻资讯的按钮」最直接的回应。`mb-8` 与下面两组的间距对齐。
- */
-const NEWS_BLOCK_CLASS =
-  'group mb-8 flex items-center rounded-lg bg-gongke-accent px-3 py-2.5 text-white shadow-sm transition-all duration-200 hover:bg-gongke-accent/90 hover:shadow-md active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-accent focus-visible:ring-offset-2';
-
 export function SiteSidebar() {
   const rows = SIDEBAR_SLUGS.map((slug) => {
     const c = hotCategories.find((x) => x.slug === slug);
@@ -116,14 +102,14 @@ export function SiteSidebar() {
       // is in the data already, so it is used verbatim.
       tailwind: override?.tailwind ?? c.tailwind,
     };
-  }).filter((r): r is NonNullable<typeof r> => r !== null);
+  }).filter((r): r is NonNullable<typeof r> => r !== null).slice(0, 8);
 
   return (
     <aside
       className={cn(
         'scrollbar-none hover:scrollbar-thin scrollbar-track-transparent',
         'w-48 border-r border-foreground/[0.07] h-screen p-4 bg-card',
-        'hidden lg:block fixed left-0 top-0 bottom-0 overflow-y-auto',
+        'hidden xl:block fixed left-0 top-0 bottom-0 overflow-y-auto',
       )}
     >
       {/* The origin pins the brand over the scroll area so the two nav groups
@@ -139,48 +125,12 @@ export function SiteSidebar() {
           {/* 导航站子品牌标志（罗盘）—— 母品牌 tw 主标已用在作者个人网站，
               这里按品牌规范《标志与子品牌》另立独立图形。方形 viewBox，
               不再需要 `h-auto`；`mr-2` 是规范要求的「一笔宽度」空白。 */}
-          <NavMark className="mr-2 h-8 w-8 text-gongke-dark" />
+          <NavMark className="mr-2 h-8 w-8 text-gongke-orange" />
           <div className="text-xl text-foreground font-bold font-display">{SITE.name}</div>
         </Link>
       </div>
 
       <div className="mt-16">
-        {/* 见 NEWS_BLOCK_CLASS 处的说明：对原站复刻的有意偏离。 */}
-        <Link prefetch={false} href="/news" className={NEWS_BLOCK_CLASS} data-testid="news-sidebar-link">
-          <Newspaper
-            className="mr-2.5 h-4 w-4 shrink-0 transition-transform duration-200 group-hover:-rotate-6"
-            aria-hidden="true"
-          />
-          <span className="text-sm font-medium">AI 资讯</span>
-          <ChevronRight
-            className="ml-auto h-3.5 w-3.5 shrink-0 opacity-50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:opacity-90"
-            aria-hidden="true"
-          />
-        </Link>
-
-        {/* 2026-10-23：「帮我选」紧跟 AI 资讯。
-            侧栏是桌面端唯一常驻的导航面，而 `/decide` 是本站唯一「替你做决定」
-            的入口 —— 这两个事实放在一起，它就不该被埋在「编辑精选」那一组里
-            和收藏并列。视觉上刻意比 AI 资讯轻一档：一块淡绿描边而不是实心绿底，
-            避免两个等重的实心块把侧栏上半截压死（AI 资讯是内容栏目，决策入口
-            是动作，动作不该比栏目还重）。 */}
-        <Link
-          prefetch={false}
-          href="/decide"
-          data-testid="decide-sidebar-link"
-          className="group mb-3 flex items-center rounded-lg border border-gongke-accent/25 bg-gongke-accent/[0.06] px-3 py-2.5 text-gongke-accent transition-colors duration-200 hover:border-gongke-accent/45 hover:bg-gongke-accent/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-accent focus-visible:ring-offset-2 focus-visible:ring-offset-card"
-        >
-          <Compass
-            className="mr-2.5 h-4 w-4 shrink-0 transition-transform duration-200 group-hover:rotate-12"
-            aria-hidden="true"
-          />
-          <span className="text-sm font-medium">帮我选</span>
-          <ChevronRight
-            className="ml-auto h-3.5 w-3.5 shrink-0 opacity-50 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:opacity-90"
-            aria-hidden="true"
-          />
-        </Link>
-
         <div className="mb-8">
           <h2 className={HEADING_CLASS}>常用推荐</h2>
           <nav className="space-y-1">
@@ -230,11 +180,9 @@ export function SiteSidebar() {
                 <span className={LABEL_CLASS}>{c.name}</span>
               </Link>
             ))}
-            {/* 侧栏原先只列 18 个分类（写死的 SIDEBAR_SLUGS），其余 8 类
-                （网站制作、记录摘要、文档办公、学习教育、营销推广、翻译、
-                金融投资、客服系统）在桌面端只能从页眉下拉进。补一个出口，
-                并把标题从「热门分类」改成「常用分类」—— 它是写死的清单，
-                不是按热度算的，原来的名字在说谎。 */}
+            {/* 侧栏只承担上下文捷径：这里固定展示前 8 个分类，其余分类
+                从页眉「工具」下拉进入。避免 18 行分类把侧栏变成第二套目录，
+                也让正文前的焦点目标从 31 个降到 15 个。 */}
             <Link prefetch={false}
               href="/categories"
               className={`${NAV_CLASS} text-gongke-accent`}
@@ -248,35 +196,6 @@ export function SiteSidebar() {
           </nav>
         </div>
 
-        <div className="mb-8">
-          <h2 className={HEADING_CLASS}>编辑精选</h2>
-          <nav className="space-y-1">
-            {/* 9 个编辑集合原先全站 0 内链（只在 sitemap 里），是最接近
-                「第一次来不知道选哪个」的内容，却没有任何入口。 */}
-            <Link prefetch={false} href="/collections" className={NAV_CLASS} data-testid="sidebar-collections">
-              <div className="w-5 h-5 relative mr-3 flex-shrink-0 flex items-center justify-center">
-                <Layers2 className="w-4 h-4 text-gongke-accent" aria-hidden="true" />
-              </div>
-              <span className={LABEL_CLASS}>9 个工具清单</span>
-            </Link>
-            {/* 二选一对比：站内唯一直接回答「这两个该选哪个」的入口。
-                详情页的「怎么选」回答的是「这一个适合我吗」，读者真正卡住的
-                是「在两者之间选」—— 没有入口的话那 298 个页面只能从 sitemap
-                到达，等于没做。 */}
-            <Link prefetch={false} href="/compare" className={NAV_CLASS} data-testid="sidebar-compare">
-              <div className="w-5 h-5 relative mr-3 flex-shrink-0 flex items-center justify-center">
-                <Scale className="w-4 h-4 text-gongke-accent" aria-hidden="true" />
-              </div>
-              <span className={LABEL_CLASS}>二选一对比</span>
-            </Link>
-            <Link prefetch={false} href="/favorites" className={NAV_CLASS}>
-              <div className="w-5 h-5 relative mr-3 flex-shrink-0 flex items-center justify-center">
-                <Bookmark className="w-4 h-4 text-gongke-accent" aria-hidden="true" />
-              </div>
-              <span className={LABEL_CLASS}>我的收藏</span>
-            </Link>
-          </nav>
-        </div>
       </div>
     </aside>
   );

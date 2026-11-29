@@ -56,7 +56,7 @@ export function ToolProse({ prose }: { prose: string }) {
             行数一条没变。Chromium 只对短块做均衡（实测 11 行的段落在
             balance 下宽度分毫未动），所以长段落不会被排成两端对齐的样子。 */}
         <div
-          className="prose prose-stone max-w-[48rem] text-foreground/80 [text-wrap:balance] prose-headings:mt-4 prose-headings:font-display prose-headings:text-foreground prose-strong:text-foreground prose-a:text-gongke-accent hover:prose-a:text-gongke-accent/80 prose-code:bg-gongke-gray/20 prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 before:prose-code:content-[''] after:prose-code:content-[''] tool-details"
+          className="prose prose-stone max-w-[48rem] text-foreground/80 [text-wrap:balance] prose-headings:mt-4 prose-headings:font-display prose-headings:text-foreground prose-strong:text-foreground prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 before:prose-code:content-[''] after:prose-code:content-[''] tool-details"
           dangerouslySetInnerHTML={{ __html: stripDeadNewsLinks(prose) }}
         />
       </div>

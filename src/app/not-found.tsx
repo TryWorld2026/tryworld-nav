@@ -49,13 +49,13 @@ export default function NotFound() {
       </p>
 
       {/* 2026-10-27：按钮从 `rounded-md`(6px) 改成 `rounded-full`。
-          6px 那版是从原站复刻来的，但全站的实心主行动（hero 的「浏览全部工具」、
+          6px 那版是从原站复刻来的，但全站的实心主行动（hero 的「开始尝试」、
           `/about` 底部、决策条的「帮我选」）一律是胶囊 —— 404 曾是全站唯一
           用 6px 直角墨色按钮的地方，看起来像另一个组件库。 */}
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <Link prefetch={false}
           href="/tools"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-gongke-dark px-5 text-sm font-medium text-gongke-paper transition-colors hover:bg-gongke-darkHover"
+          className="inline-flex h-10 items-center gap-2 rounded-full bg-gongke-orange px-5 text-sm font-medium text-gongke-dark transition-colors hover:bg-gongke-orange"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
           搜索全部工具

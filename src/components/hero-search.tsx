@@ -34,10 +34,10 @@ export function HeroSearch({ className = '' }: { className?: string }) {
       onClick={() => window.dispatchEvent(new CustomEvent('tryworld:search'))}
       aria-label="打开搜索面板，搜索 AI 工具"
       data-testid="hero-search"
-      className={`group flex w-full max-w-[34rem] items-center gap-3 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2.5 text-left backdrop-blur-sm transition-all duration-200 hover:border-white/30 hover:bg-white/[0.1] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-paper/70 focus-visible:ring-offset-2 focus-visible:ring-offset-gongke-dark active:scale-[0.995] ${className}`}
+      className={`group flex w-full max-w-[34rem] items-center gap-3 rounded-full border border-gongke-orange/25 bg-black/20 px-4 py-2.5 text-left backdrop-blur-sm transition-all duration-200 hover:border-gongke-orange/45 hover:bg-black/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange focus-visible:ring-offset-2 focus-visible:ring-offset-gongke-dark active:scale-[0.995] ${className}`}
     >
       <Search
-        className="h-4 w-4 shrink-0 text-gongke-paper/55 transition-colors group-hover:text-gongke-paper/80"
+        className="h-4 w-4 shrink-0 text-gongke-paper/60 transition-colors group-hover:text-gongke-paper/80"
         aria-hidden="true"
       />
       <span className="min-w-0 flex-1 truncate text-sm text-gongke-paper/60 transition-colors group-hover:text-gongke-paper/80">

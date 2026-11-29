@@ -149,7 +149,7 @@ function Segmented<T extends string>({
             className={
               'inline-flex min-h-9 items-center rounded-full border px-3 py-1.5 text-xs transition-colors md:min-h-8 ' +
               (on
-                ? 'border-gongke-accent/40 bg-gongke-accent/[0.10] font-medium text-gongke-accent'
+                ? 'border-gongke-accent/40 bg-orange/10 font-medium text-gongke-orange'
                 : 'border-foreground/15 bg-card text-foreground/70 hover:border-foreground/25 hover:text-foreground')
             }
           >
@@ -190,7 +190,7 @@ function PickCard({
         <span
           className={
             'inline-flex items-center rounded-full px-2 py-0.5 text-2xs font-semibold ' +
-            (first ? 'bg-gongke-accent text-white' : 'bg-foreground/[0.06] text-foreground/75')
+            (first ? 'bg-orange text-gongke-dark' : 'bg-foreground/[0.06] text-foreground/75')
           }
         >
           {first ? '首选' : rank === 2 ? '次选' : '第三'}
@@ -209,7 +209,7 @@ function PickCard({
           decoding="async"
           className="h-10 w-10 shrink-0 rounded-lg bg-white object-contain ring-1 ring-inset ring-foreground/5"
         />
-        <h3 className="min-w-0 truncate font-display text-lg font-semibold leading-tight text-foreground transition-colors group-hover:text-gongke-accent">
+        <h3 className="min-w-0 truncate font-display text-lg font-semibold leading-tight text-foreground transition-colors group-hover:text-gongke-orange">
           {entry.name}
         </h3>
       </Link>
@@ -221,7 +221,7 @@ function PickCard({
         <ul className="space-y-1">
           {entry.bestFor.slice(0, 2).map((b) => (
             <li key={b} className="flex gap-1.5 text-sm leading-relaxed text-foreground/85">
-              <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-gongke-accent" aria-hidden="true" />
+              <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-gongke-orange" aria-hidden="true" />
               <span className="min-w-0">{b}</span>
             </li>
           ))}
@@ -303,7 +303,7 @@ function RejectRow({ reject }: { reject: DecideReject }) {
           <Link
             prefetch={false}
             href={`/tools/${slug}`}
-            className="text-sm font-medium text-foreground hover:text-gongke-accent"
+            className="text-sm font-medium text-foreground hover:text-gongke-orange"
           >
             {entry.name}
           </Link>
@@ -427,7 +427,7 @@ export function DecideFlow() {
                   className={
                     'flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-2 text-left text-xs leading-tight transition-colors ' +
                     (on
-                      ? 'border-gongke-accent/40 bg-gongke-accent/[0.10] font-medium text-gongke-accent'
+                      ? 'border-gongke-accent/40 bg-orange/10 font-medium text-gongke-orange'
                       : 'border-foreground/10 bg-background text-foreground/75 hover:border-foreground/20 hover:text-foreground')
                   }
                 >
@@ -511,7 +511,7 @@ export function DecideFlow() {
                   className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-foreground/15 px-3 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
                 >
                   {linkCopied ? (
-                    <Check className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
                   ) : (
                     <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
@@ -543,7 +543,7 @@ export function DecideFlow() {
                   <button
                     type="button"
                     onClick={() => update({ plat: 'any' })}
-                    className="inline-flex min-h-9 items-center rounded-full border border-gongke-accent/30 bg-card px-3 text-xs font-medium text-gongke-accent hover:bg-gongke-accent/[0.08]"
+                    className="inline-flex min-h-9 items-center rounded-full border border-gongke-accent/30 bg-card px-3 text-xs font-medium text-gongke-orange hover:bg-orange/10"
                   >
                     不限平台
                   </button>
@@ -554,7 +554,7 @@ export function DecideFlow() {
                     onClick={() =>
                       update({ budget: prefs.budget === 'free' ? 'free-tier' : 'any' })
                     }
-                    className="inline-flex min-h-9 items-center rounded-full border border-gongke-accent/30 bg-card px-3 text-xs font-medium text-gongke-accent hover:bg-gongke-accent/[0.08]"
+                    className="inline-flex min-h-9 items-center rounded-full border border-gongke-accent/30 bg-card px-3 text-xs font-medium text-gongke-orange hover:bg-orange/10"
                   >
                     放宽预算
                   </button>
@@ -601,7 +601,7 @@ export function DecideFlow() {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                   <span
                     role="status"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-gongke-accent"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-gongke-orange"
                   >
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     {saved.added > 0
@@ -621,7 +621,7 @@ export function DecideFlow() {
                 <button
                   type="button"
                   onClick={saveAll}
-                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-gongke-accent/30 bg-card px-3.5 text-xs font-medium text-gongke-accent transition-colors hover:border-gongke-accent/50 hover:bg-gongke-accent/[0.08]"
+                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-gongke-accent/30 bg-card px-3.5 text-xs font-medium text-gongke-orange transition-colors hover:border-gongke-accent/50 hover:bg-orange/10"
                 >
                   <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   把这三个加进我的工具栈

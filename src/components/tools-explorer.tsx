@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { TOOL_GRID, ToolMiniCard } from './tool-card';
 import { CategoryIcon } from './category-icon';
-import { FacetPanel, FacetRail } from './facet-rail';
+import { FacetPanel } from './facet-rail';
+import { FilterMenus } from './filter-menus';
 import { FilterSheet } from './filter-sheet';
 import { Button } from './ui/button';
 import { rgb } from '@/lib/utils';
@@ -391,27 +392,9 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
   ];
 
   return (
-    /* 两栏：≥1024px 左侧 248px 粘性筛选栏 + 右侧结果区；<1024px 塌成单列，
-       同一份筛选面板改由底部抽屉承载（见文件末尾的 `FilterSheet`）。
-       `items-start` 是粘性生效的前提；右侧 `min-w-0` 防止长分类名把整行推宽。 */
-    <div className="lg:grid lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start lg:gap-8">
-      <FacetRail
-        categories={categories}
-        tags={tags}
-        catCounts={facet.catCounts}
-        tagCounts={facet.tagCounts}
-        priceOptions={priceOptions}
-        platformOptions={platformOptions}
-        selected={filter}
-        onToggleCategory={toggleCategory}
-        onToggleTag={toggleTag}
-        onTogglePrice={togglePrice}
-        onTogglePlatform={togglePlatform}
-        activeCount={activeFacetCount}
-        canClear={hasFilter(filter)}
-        onClear={reset}
-      />
-
+    <>
+      {/* 桌面端不再保留常驻筛选左栏：四个筛选下拉随搜索框横向排列，工具网格
+          获得完整宽度；<1024px 仍由底部筛选抽屉承载。 */}
       <div className="min-w-0 space-y-4">
         {/* 搜索框：整行宽、48px 高。左放大镜、右侧清空（手机上 44px 触控目标）。
             没有 `/` 快捷键提示 —— 本页的 `/` 绑在页眉的全站命令面板上
@@ -443,6 +426,23 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
         {/* <1024 的紧凑工具条：筛选（带生效数徽章）+ 结果数 + 排序下拉。
             每一项都 ≥44px 高；`flex-wrap` 兜住 320px 下最窄的一档 —— 宁可换行，
             也不让工具条把页面撑出横向滚动条。 */}
+        <FilterMenus
+          categories={categories}
+          tags={tags}
+          catCounts={facet.catCounts}
+          tagCounts={facet.tagCounts}
+          priceOptions={priceOptions}
+          platformOptions={platformOptions}
+          selected={filter}
+          onToggleCategory={toggleCategory}
+          onToggleTag={toggleTag}
+          onTogglePrice={togglePrice}
+          onTogglePlatform={togglePlatform}
+          activeCount={activeFacetCount}
+          canClear={hasFilter(filter)}
+          onClear={reset}
+        />
+
         <div className="flex flex-wrap items-center gap-2 lg:hidden">
           <button
             type="button"
@@ -455,7 +455,7 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
             <SlidersHorizontal className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
             筛选
             {activeFacetCount > 0 && (
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gongke-accent px-1 text-2xs font-medium text-background">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-gongke-orange px-1 text-2xs font-medium text-gongke-dark">
                 {activeFacetCount}
               </span>
             )}
@@ -490,7 +490,7 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
                 type="button"
                 onClick={c.remove}
                 aria-label={`移除筛选：${c.label}`}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border bg-background px-2.5 text-xs text-foreground/80 transition-colors duration-200 hover:border-foreground/25 hover:text-foreground max-lg:h-11"
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border-gongke-orange/40 bg-orange/10 px-2.5 text-xs text-gongke-orange transition-colors duration-200 hover:border-gongke-orange/60 max-lg:h-11"
               >
                 {c.color && (
                   <span
@@ -506,7 +506,7 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
             <button
               type="button"
               onClick={reset}
-              className="inline-flex h-9 shrink-0 items-center rounded-full px-2 text-xs text-gongke-accent transition-colors duration-200 hover:underline max-lg:h-11"
+              className="inline-flex h-9 shrink-0 items-center rounded-full px-2 text-xs text-gongke-orange transition-colors duration-200 hover:underline max-lg:h-11"
             >
               清除全部
             </button>
@@ -547,7 +547,7 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
                 aria-pressed={filter.sort === s.value}
                 className={
                   filter.sort === s.value
-                    ? 'rounded px-1.5 py-0.5 text-xs font-medium text-foreground'
+                    ? 'rounded bg-orange/10 px-1.5 py-0.5 text-xs font-medium text-gongke-orange'
                     : 'rounded px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground'
                 }
               >
@@ -667,6 +667,6 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
           onTogglePlatform={togglePlatform}
         />
       </FilterSheet>
-    </div>
+    </>
   );
 }

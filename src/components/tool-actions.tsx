@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { Bookmark, BookmarkCheck, Check, Share2 } from 'lucide-react';
-import { buttonOutline } from '@/lib/styles';
 import {
   favoritesChangedEvent,
   isFavorite,
@@ -10,6 +9,11 @@ import {
   toggleFavorite,
   writeStore,
 } from '@/lib/favorites';
+
+const ACTION_BASE =
+  'inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0';
+const ACTION_SECONDARY = `${ACTION_BASE} border border-border bg-card text-foreground px-4 py-2 hover:bg-foreground/5`;
+const ACTION_PRIMARY = `${ACTION_BASE} bg-gongke-orange text-gongke-dark px-4 py-2 shadow-sm hover:bg-gongke-orange`;
 
 /**
  * 工具详情的 分享 / 添加收藏。
@@ -99,7 +103,7 @@ export function ToolActions({
 
   return (
     <div className="flex items-center space-x-3">
-      <button type="button" onClick={onShare} className={buttonOutline} aria-live="polite">
+      <button type="button" onClick={onShare} className={ACTION_SECONDARY} aria-live="polite">
         {shareState === 'copied' ? (
           <Check className="h-[18px] w-[18px]" aria-hidden="true" />
         ) : (
@@ -111,7 +115,7 @@ export function ToolActions({
         type="button"
         onClick={onSave}
         aria-pressed={saved}
-        className={buttonOutline}
+        className={ACTION_PRIMARY}
         title={saved ? '再点一次可取消收藏' : '收藏后可在「我的收藏」里找到'}
       >
         {saved ? (

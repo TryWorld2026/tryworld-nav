@@ -51,7 +51,7 @@ import type { DailyArchiveEntry, DailyReport } from '@/lib/news-period';
  *   - 快讯是紧凑的带点列表，不再重复卡片形态，节奏上形成「长—短」对比。
  */
 
-const ACCENT = 'text-gongke-accent';
+const ACCENT = 'text-gongke-orange';
 
 export function NewsDailyPage({
   report,
@@ -172,7 +172,7 @@ export function NewsDailyPage({
           <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
             <span className="inline-flex items-center gap-1.5 font-medium text-foreground/70">
               <span
-                className="inline-block h-1.5 w-1.5 rounded-full bg-gongke-accent"
+                className="inline-block h-1.5 w-1.5 rounded-full bg-orange"
                 aria-hidden="true"
               />
               AIHOT · AIHOT.NEWS
@@ -222,10 +222,10 @@ export function NewsDailyPage({
             <div className="relative overflow-hidden rounded-2xl border border-foreground/10 bg-card p-5 md:p-7">
               {/* 左侧品牌色竖条：给头条一个不用图片的视觉锚点。 */}
               <span
-                className="absolute inset-y-5 left-0 w-[3px] rounded-r bg-gongke-accent"
+                className="absolute inset-y-5 left-0 w-[3px] rounded-r bg-orange"
                 aria-hidden="true"
               />
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-gongke-accent">
+              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-gongke-orange">
                 <Flag className="h-3.5 w-3.5" aria-hidden="true" />
                 头条
               </p>
@@ -235,7 +235,7 @@ export function NewsDailyPage({
                     href={leadLink.original}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-start gap-2 transition-colors hover:text-gongke-accent"
+                    className="group inline-flex items-start gap-2 transition-colors hover:text-gongke-orange"
                   >
                     {/* 包一层 `<span>`：`<a>` 是 `inline-flex` + `gap-2`，
                         `HeadlineText` 会拆出多个 `<span>`，直接放进来会变成
@@ -268,7 +268,7 @@ export function NewsDailyPage({
                     href={leadLink.original}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 rounded-full border border-foreground/10 px-2.5 py-1 font-medium text-foreground/70 transition-colors hover:border-gongke-accent/30 hover:text-gongke-accent"
+                    className="inline-flex items-center gap-1 rounded-full border border-foreground/10 px-2.5 py-1 font-medium text-foreground/70 transition-colors hover:border-gongke-orange/30 hover:text-gongke-orange"
                   >
                     原文 <ExternalLink className="h-3 w-3" aria-hidden="true" />
                   </a>
@@ -305,13 +305,13 @@ export function NewsDailyPage({
                       href={`#${h.anchor}`}
                       className="group flex items-start gap-3 rounded-lg px-2 py-1.5 transition-colors hover:bg-foreground/[0.03]"
                     >
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gongke-accent/10 text-2xs font-bold text-gongke-accent tabular-nums">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-orange/10 text-2xs font-bold text-gongke-orange tabular-nums">
                         {i + 1}
                       </span>
                       <span className="min-w-0">
                         {/* `text-balance`：列表项标题在 1024 的窄栏里折两行，
                             末行只剩几个字（实测 8%、11%）。 */}
-                        <span className="block text-balance text-base leading-snug text-foreground/85 transition-colors group-hover:text-gongke-accent">
+                        <span className="block text-balance text-base leading-snug text-foreground/85 transition-colors group-hover:text-gongke-orange">
                           {h.title}
                         </span>
                         <span className="mt-0.5 block text-2xs text-muted-foreground">
@@ -342,9 +342,9 @@ export function NewsDailyPage({
                 <a
                   key={s.anchor}
                   href={`#${s.anchor}`}
-                  className="group min-w-[7rem] flex-1 rounded-xl border border-foreground/10 bg-card px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-accent/30 hover:shadow-sm active:translate-y-0"
+                  className="group min-w-[7rem] flex-1 rounded-xl border border-foreground/10 bg-card px-3 py-2.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/30 hover:shadow-sm active:translate-y-0"
                 >
-                  <span className="block text-2xs font-semibold tracking-wider text-gongke-accent tabular-nums">
+                  <span className="block text-2xs font-semibold tracking-wider text-gongke-orange tabular-nums">
                     {s.index}
                   </span>
                   <span className="mt-0.5 block truncate text-sm text-foreground/80 transition-colors group-hover:text-foreground">
@@ -363,7 +363,7 @@ export function NewsDailyPage({
             <Reveal as="section" key={s.anchor} delay={Math.min(si, 4)}>
               <div id={s.anchor} className="scroll-mt-32" />
               <div className="mb-5 flex items-baseline gap-3 border-b border-foreground/10 pb-2.5">
-                <span className="font-display text-2xl leading-none text-gongke-accent tabular-nums">
+                <span className="font-display text-2xl leading-none text-gongke-orange tabular-nums">
                   {s.index}
                 </span>
                 <h2 className="text-lg font-bold text-foreground">{s.label}</h2>
@@ -383,13 +383,13 @@ export function NewsDailyPage({
                             /75 落在 6.4:1，仍是弱化的次级信息。 */}
                         <span className="inline-flex items-center gap-1 font-medium text-foreground/75">
                           <span
-                            className="h-1 w-1 rounded-full bg-gongke-accent/70"
+                            className="h-1 w-1 rounded-full bg-orange/70"
                             aria-hidden="true"
                           />
                           {it.source}
                         </span>
                       </p>
-                      <h3 className="mt-1 text-balance text-lg font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-accent md:text-lg">
+                      <h3 className="mt-1 text-balance text-lg font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-orange md:text-lg">
                         <HeadlineText text={it.title} />
                         <ArrowUpRight
                           className="ml-1 inline h-3.5 w-3.5 -translate-y-0.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-60"
@@ -414,7 +414,7 @@ export function NewsDailyPage({
         {report.flashes.length > 0 && (
           <Reveal as="section" className="mt-12" delay={2}>
             <div className="mb-4 flex items-baseline gap-3 border-b border-foreground/10 pb-2.5">
-              <span className="font-display text-2xl leading-none text-gongke-accent tabular-nums">
+              <span className="font-display text-2xl leading-none text-gongke-orange tabular-nums">
                 {String(sections.length + 1).padStart(2, '0')}
               </span>
               <h2 className="text-lg font-bold text-foreground">快讯</h2>
@@ -432,7 +432,7 @@ export function NewsDailyPage({
                     className="group flex items-baseline gap-2.5 rounded-lg px-2 py-2 transition-colors hover:bg-foreground/[0.03]"
                   >
                     <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/25 transition-colors group-hover:bg-gongke-accent"
+                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/25 transition-colors group-hover:bg-orange"
                       aria-hidden="true"
                     />
                     <span className="min-w-0 flex-1 text-sm leading-relaxed text-foreground/75 transition-colors group-hover:text-foreground">
@@ -500,7 +500,7 @@ export function NewsDailyPage({
 
           <div className="rounded-xl border border-foreground/10 bg-card p-3.5">
             <h3 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-foreground">
-              <Timer className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
+              <Timer className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
               阅读提示
             </h3>
             {/* 右栏只有 218px，三条提示都折成两行、末行只剩四五个字。均衡
@@ -514,7 +514,7 @@ export function NewsDailyPage({
 
           <div className="rounded-xl border border-foreground/10 bg-card p-3.5">
             <h3 className="mb-2 flex items-center gap-1.5 text-sm font-semibold text-foreground">
-              <BookOpen className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
+              <BookOpen className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
               换个读法
             </h3>
             <div className="space-y-1">
@@ -538,7 +538,7 @@ export function NewsDailyPage({
 
           {leadTitle && (
             <blockquote className="rounded-xl border border-foreground/10 bg-foreground/[0.02] p-3.5">
-              <Quote className="mb-1 h-3.5 w-3.5 text-gongke-accent/60" aria-hidden="true" />
+              <Quote className="mb-1 h-3.5 w-3.5 text-gongke-orange/60" aria-hidden="true" />
               <p className="text-xs leading-relaxed text-foreground/65">
                 今日头条：{leadTitle}
               </p>

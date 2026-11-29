@@ -88,7 +88,7 @@ export default function HotTopicsPage() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative block overflow-hidden rounded-xl border border-foreground/10 bg-card px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-accent/25 hover:shadow-md active:translate-y-0 active:scale-[0.995]"
+                      className="group relative block overflow-hidden rounded-xl border border-foreground/10 bg-card px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/25 hover:shadow-md active:translate-y-0 active:scale-[0.995]"
                     >
                       {/* 热度条：贴在卡片底边的一道 3px 实线，长度相对榜首归一化。
                           2026-10-18 之前它是「铺满整行高度 + 右端一道实边」——
@@ -100,16 +100,16 @@ export default function HotTopicsPage() {
                           右端不需要再画边：实色条的末端本身就是刻度。 */}
                       <span
                         aria-hidden="true"
-                        className="absolute bottom-0 left-0 h-[3px] bg-gongke-accent/45 transition-all duration-500 group-hover:bg-gongke-accent/60"
+                        className="absolute bottom-0 left-0 h-[3px] bg-orange/40 transition-all duration-500 group-hover:bg-orange/60"
                         style={{ width: `${width}%` }}
                       />
                       <div className="relative flex items-start gap-3.5">
                         <span
                           className={`relative z-10 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-sm font-bold tabular-nums ${
                             i === 0
-                              ? 'bg-gongke-accent text-white shadow-sm shadow-gongke-accent/25'
+                              ? 'bg-orange text-gongke-dark shadow-sm shadow-gongke-orange/25'
                               : i < 3
-                                ? 'bg-card text-gongke-accent ring-1 ring-gongke-accent/30'
+                                ? 'bg-card text-gongke-orange ring-1 ring-gongke-orange/30'
                                 : 'bg-card text-foreground/60 ring-1 ring-foreground/10'
                           }`}
                         >
@@ -126,7 +126,7 @@ export default function HotTopicsPage() {
                           <div className="min-w-0 lg:flex-1">
                             {/* `text-balance`：390 下三条标题折成两行，末行
                                 只剩 1–2 个字（实测 5%、5%、17%）。 */}
-                            <h2 className="text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-accent md:text-base">
+                            <h2 className="text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-orange md:text-base">
                               {t.title}
                               <ArrowUpRight
                                 className="ml-1 inline h-3.5 w-3.5 -translate-y-0.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-60"
@@ -182,27 +182,27 @@ export default function HotTopicsPage() {
         <div className="mt-8 grid gap-3 sm:grid-cols-2">
           <Link prefetch={false}
             href="/news/daily"
-            className="group flex items-center justify-between rounded-xl border border-foreground/10 bg-card px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-accent/25 hover:shadow-sm active:translate-y-0"
+            className="group flex items-center justify-between rounded-xl border border-foreground/10 bg-card px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/25 hover:shadow-sm active:translate-y-0"
           >
             <span>
               <span className="block text-sm font-medium text-foreground/85">看今天的日报</span>
               <span className="text-xs text-muted-foreground">已经编排好的一天，按栏目阅读</span>
             </span>
             <ArrowUpRight
-              className="h-4 w-4 text-gongke-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="h-4 w-4 text-gongke-orange transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </Link>
           <Link prefetch={false}
             href="/news"
-            className="group flex items-center justify-between rounded-xl border border-foreground/10 bg-card px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-accent/25 hover:shadow-sm active:translate-y-0"
+            className="group flex items-center justify-between rounded-xl border border-foreground/10 bg-card px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-gongke-orange/25 hover:shadow-sm active:translate-y-0"
           >
             <span>
               <span className="block text-sm font-medium text-foreground/85">浏览资讯流</span>
               <span className="text-xs text-muted-foreground">近 7 天全部精选，可搜索筛选</span>
             </span>
             <ArrowUpRight
-              className="h-4 w-4 text-gongke-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="h-4 w-4 text-gongke-orange transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </Link>

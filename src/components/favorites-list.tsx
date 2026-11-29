@@ -310,7 +310,7 @@ export function FavoritesList() {
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
           <Link prefetch={false}
             href="/decide"
-            className="inline-flex h-10 items-center rounded-md bg-gongke-accent px-4 text-sm font-medium text-white transition-colors hover:bg-gongke-accent/90"
+            className="inline-flex h-10 items-center rounded-md bg-orange px-4 text-sm font-medium text-gongke-dark transition-colors hover:bg-orange"
           >
             先帮我选 3 个
           </Link>
@@ -375,7 +375,7 @@ export function FavoritesList() {
           className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/25 hover:text-foreground"
         >
           {copied === 'md' ? (
-            <Check className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
           ) : (
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
           )}
@@ -396,7 +396,7 @@ export function FavoritesList() {
           className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/25 hover:text-foreground"
         >
           {copied === 'link' ? (
-            <Check className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
           ) : (
             <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
           )}
@@ -462,7 +462,7 @@ export function FavoritesList() {
                   className={
                     'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors focus-visible:ring-2 focus-visible:ring-ring ' +
                     (on
-                      ? 'border-gongke-accent bg-gongke-accent text-white'
+                      ? 'border-gongke-accent bg-orange text-gongke-dark'
                       : 'border-foreground/25 text-transparent hover:border-gongke-accent/60')
                   }
                 >
@@ -489,7 +489,7 @@ export function FavoritesList() {
                 <div className="min-w-0 flex-1">
                   <Link prefetch={false}
                     href={`/tools/${it.slug}`}
-                    className="line-clamp-1 text-base font-semibold text-foreground hover:text-gongke-accent"
+                    className="line-clamp-1 text-base font-semibold text-foreground hover:text-gongke-orange"
                   >
                     {stack.name}
                   </Link>
@@ -556,7 +556,7 @@ export function FavoritesList() {
                   <Link
                     prefetch={false}
                     href={`/tools/${s.slug}`}
-                    className="font-medium text-foreground hover:text-gongke-accent"
+                    className="font-medium text-foreground hover:text-gongke-orange"
                   >
                     {s.name}
                   </Link>
@@ -569,7 +569,7 @@ export function FavoritesList() {
                 <Link
                   prefetch={false}
                   href={`/tools/${s.slug}`}
-                  className="shrink-0 text-2xs text-gongke-accent hover:underline"
+                  className="shrink-0 text-2xs text-gongke-orange hover:underline"
                 >
                   看看
                 </Link>

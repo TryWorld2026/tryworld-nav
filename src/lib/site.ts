@@ -21,7 +21,7 @@ export const SITE = {
   url: 'https://nav.tryworld.com.cn',
   title: '试界导航 - 探索发现热门的智能体和AI工具',
   description:
-    '试界导航是专注于智能体和AI工具的门户网站，我们致力于为用户介绍最新、热门的智能体和AI工具，帮助用户快速找到适合自己的学习、工作、生活的AI利器。',
+    '试界导航是试界 TryWorld 社区的工具底座，收录智能体与 AI 工具，帮助青年与所有用户快速找到适合自己的学习、工作和生活 AI 利器。我们相信：尝试，即世界。',
   keywords: [
     '试界导航',
     '试界导航官网',
@@ -35,6 +35,9 @@ export const SITE = {
     'AI工具推荐',
     '智能体导航',
     '智能体大全',
+    '试界TryWorld社区',
+    'AI共创社区',
+    '宁夏AI社区',
   ] as string[],
   ogImage: '/assets/site/og.png',
 } as const;

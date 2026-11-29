@@ -176,7 +176,7 @@ export default function DailyIndexPage() {
                     href={`/news/daily/${d.date}`}
                     className="group flex h-full flex-col rounded-xl border border-foreground/10 bg-card p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-md active:translate-y-0"
                   >
-                    <span className="text-2xs font-medium text-gongke-accent">
+                    <span className="text-2xs font-medium text-gongke-orange">
                       {formatDateShort(d.date)} · {weekdayZh(d.date)}
                     </span>
                     <span className="mt-1.5 line-clamp-2 flex-1 text-sm font-medium leading-snug text-foreground/80 transition-colors group-hover:text-foreground">

@@ -114,7 +114,7 @@ function ManualVerdict({ verdict }: { verdict: ToolVerdictData }) {
         className="flex items-center gap-2 text-base font-semibold text-foreground"
       >
         怎么选
-        <span className="ml-1 rounded-full bg-gongke-accent/10 px-2 py-0.5 text-2xs font-medium text-gongke-accent">
+        <span className="sticker ml-1 rounded-sm bg-orange/10 px-2 py-0.5 text-2xs font-medium text-gongke-orange">
           编辑判断
         </span>
       </h2>
@@ -253,7 +253,7 @@ function DerivedVerdict({ slug }: { slug: string }) {
       >
         <Compass className="h-4 w-4 text-gongke-accent" aria-hidden="true" />
         怎么选
-        <span className="ml-1 rounded-full bg-foreground/[0.06] px-2 py-0.5 text-2xs font-medium text-foreground/75">
+        <span className="sticker ml-1 rounded-sm bg-foreground/[0.06] px-2 py-0.5 text-2xs font-medium text-gongke-onInk">
           目录事实
         </span>
       </h2>

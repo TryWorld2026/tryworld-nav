@@ -13,9 +13,9 @@
  *   .flex.flex-wrap.gap-2.mt-2    the 支持平台 label plus one chip per platform.
  *                                 Its dot was the origin's own hardcoded
  *                                 #00AF79 — a bright mint green that appears
- *                                 nowhere else on this site. 2026-10-27 swapped
- *                                 it for the brand green, so the platform chips
- *                                 and the pricing badge now belong to the same
+ *                                 nowhere else on this site. 2026-11-28 swapped
+ *                                 it for the brand orange, so the platform chips
+ *                                 and the primary actions now belong to the same
  *                                 palette instead of merely both being "green".
  *
  * Each row's trailing favicon and each platform's icon are raw inline `<svg>`
@@ -35,9 +35,9 @@ import type { ToolInfoRow, ToolPlatform } from '@/lib/types';
 
 /**
  * 支持平台色点。原站是 `#00AF79`（亮薄荷绿），全站没有任何第二处用它 ——
- * 它与价格徽章的品牌绿只是「都绿」，不是同一个色。2026-10-27 统一到品牌绿。
+ * 2026-11-28 统一到品牌橙，与详情页主操作和焦点环同源。
  */
-const PLATFORM_DOT = '#24564E';
+const PLATFORM_DOT = '#F2693C';
 
 /**
  * 抓取来的 `<svg>` 里有没有**损坏的 path**。
@@ -97,7 +97,7 @@ export function ToolInfoPanel({
   if (info.length === 0 && platforms.length === 0) return null;
 
   return (
-    <div className="rounded-xl border border-foreground/10 bg-card p-5">
+    <div className="rounded-xl border border-border bg-card p-5">
       {/* 与右栏另外两张卡（类似工具 / 最新收录）同一档标题：
           14px/600。原来是 20px 的 font-display，三张同级卡片里
           只有它像个小节标题，读起来像是「相关信息」比别的卡重要。 */}
@@ -115,10 +115,9 @@ export function ToolInfoPanel({
               <span>{row.label} - </span>
               <a
                 // 2026-10-23（task-2 第 6 条）：这条外链原先只有 hover 下划线，
-                // 键盘聚焦时用的是浏览器默认蓝环。补成全站一致的 `ring-ring`
-                // （品牌深绿，#24564E 对卡片底 7.94:1、对纸底 7.29:1，≥1.4.11
-                // 的 3:1）。`rounded-sm` 只是让 2px 环贴合文字块，不改布局。
-                className="rounded-sm space-x-1 hover:underline hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                // 键盘聚焦时用的是浏览器默认蓝环。补成全站一致的品牌橙环；
+                // `rounded-sm` 只是让 2px 环贴合文字块，不改布局。
+                className="rounded-sm space-x-1 hover:underline hover:text-gongke-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange"
                 href={row.href}
                 target="_blank"
                 rel="nofollow noopener noreferrer"

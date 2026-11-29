@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: SITE.name,
-    statusBarStyle: 'default',
+    statusBarStyle: 'black-translucent',
   },
   // 手机号在正文里出现时不自动变成拨号链接（工具介绍里常有版本号/数字）。
   formatDetection: { telephone: false },
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     shortcut: { url: '/assets/site/favicon.ico', type: 'image/x-icon' },
     apple: {
       url: '/assets/site/apple-touch-icon.png',
-      sizes: '256x256',
+      sizes: '180x180',
       type: 'image/png',
     },
   },
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
 };
 
 /**
- * 单主题站点：试界品牌只验收了明亮骨白底，规范写明「该版本没有定义通用深色
- * 模式，不用简单反转颜色冒充已验收主题」。所以这里没有 ThemeProvider，也没有
- * `prefers-color-scheme` 分支——`themeColor` 就是骨白底本身。
+ * 单主题深色站点：画布为 #161D1B，卡片为 #1B2523，正文为纸白，主强调为品牌橙。
+ * 这里没有 ThemeProvider，也没有 `prefers-color-scheme` 分支；`themeColor` 与
+ * `--background` 保持一致，避免移动浏览器在页面加载前显示旧骨白底。
  *
  * `viewportFit: 'cover'` 让页面延伸到 iPhone 的刘海与 Home 指示条区域，
  * 底部 Tab 栏再用 `env(safe-area-inset-bottom)` 把内容顶回来。没有它，
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
  * `manifest.ts` 的 Android 路径互补（两套标准各读各的）。
  */
 export const viewport: Viewport = {
-  themeColor: '#F2EEE6',
+  themeColor: '#161D1B',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -102,7 +102,7 @@ export default function RootLayout({
             聚焦时才出现，是 WCAG 2.4.1 的最小实现。 */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:inline-flex focus:h-10 focus:items-center focus:rounded-md focus:bg-gongke-dark focus:px-4 focus:text-sm focus:font-medium focus:text-gongke-paper focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:inline-flex focus:h-10 focus:items-center focus:rounded-md focus:bg-orange focus:px-4 focus:text-sm focus:font-medium focus:text-gongke-dark focus:shadow-lg"
         >
           跳到主要内容
         </a>
@@ -113,7 +113,7 @@ export default function RootLayout({
               页面里有一条 `whitespace-nowrap` 的长标题或一个 `-mx-4` 的满宽
               元素，整列就会被撑到内容宽度（实测 390px 视口被撑到 765px，
               手机上一半页面被推出屏幕）。加上它以后，子项才可以真正收缩。 */}
-          <div className="min-w-0 flex-1 lg:ml-48 bg-background pb-tabbar">
+          <div className="min-w-0 flex-1 xl:ml-48 bg-background pb-tabbar">
             <Header />
 
             {/* 三层结构：min-height 列、flex-grow 的内容区、以及真正承载页面
@@ -151,8 +151,7 @@ export default function RootLayout({
         <SwRegister />
 
         {/* 让「添加到主屏幕」的启动画面与浏览器 chrome 同色。Next 会把
-            `viewport.themeColor` 写进 <meta>，这里再给 iOS 的状态栏留一个
-            与骨白底一致的背景（iOS 只认 `black-translucent` 或默认）。 */}
+            `viewport.themeColor` 写进 <meta>；iOS 状态栏背景跟随深色画布。 */}
       </body>
     </html>
   );

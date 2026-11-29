@@ -228,7 +228,7 @@ export function SharedStack() {
           <Link
             prefetch={false}
             href="/decide"
-            className="inline-flex h-10 items-center rounded-md bg-gongke-accent px-4 text-sm font-medium text-white transition-colors hover:bg-gongke-accent/90"
+            className="inline-flex h-10 items-center rounded-md bg-orange px-4 text-sm font-medium text-gongke-dark transition-colors hover:bg-orange"
           >
             去帮我选 3 个
           </Link>
@@ -266,7 +266,7 @@ export function SharedStack() {
             type="button"
             onClick={importAll}
             disabled={allOwned}
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-gongke-accent px-3.5 text-xs font-medium text-white transition-colors hover:bg-gongke-accent/90 disabled:cursor-default disabled:bg-foreground/10 disabled:text-foreground/50"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-orange px-3.5 text-xs font-medium text-gongke-dark transition-colors hover:bg-orange disabled:cursor-default disabled:bg-foreground/10 disabled:text-foreground/50"
           >
             {allOwned ? (
               <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -289,7 +289,7 @@ export function SharedStack() {
             className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/25 hover:text-foreground"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
             ) : (
               <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
             )}
@@ -301,10 +301,10 @@ export function SharedStack() {
       {merged ? (
         <div
           role="status"
-          className="rounded-xl border border-gongke-accent/25 bg-gongke-accent/[0.06] px-4 py-3 text-xs leading-relaxed text-foreground/80"
+          className="rounded-xl border border-gongke-accent/25 bg-orange/5 px-4 py-3 text-xs leading-relaxed text-foreground/80"
         >
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <Check className="h-3.5 w-3.5 shrink-0 text-gongke-accent" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 shrink-0 text-gongke-orange" aria-hidden="true" />
             <span>
               合并完成：新增{' '}
               <strong className="font-semibold text-foreground">{merged.added}</strong> 个
@@ -327,7 +327,7 @@ export function SharedStack() {
             <Link
               prefetch={false}
               href="/favorites"
-              className="inline-flex min-h-8 items-center gap-1 rounded-full bg-gongke-accent px-3 text-xs font-medium text-white transition-colors hover:bg-gongke-accent/90"
+              className="inline-flex min-h-8 items-center gap-1 rounded-full bg-orange px-3 text-xs font-medium text-gongke-dark transition-colors hover:bg-orange"
             >
               去我的工具栈看看
               <ArrowRight className="h-3 w-3" aria-hidden="true" />
@@ -433,7 +433,7 @@ export function SharedStack() {
                 <Link
                   prefetch={false}
                   href={`/tools/${row.slug}`}
-                  className="line-clamp-1 text-base font-semibold text-foreground hover:text-gongke-accent"
+                  className="line-clamp-1 text-base font-semibold text-foreground hover:text-gongke-orange"
                 >
                   {row.card.name}
                 </Link>
@@ -493,7 +493,7 @@ export function SharedStack() {
           <Link
             prefetch={false}
             href="/decide"
-            className="inline-flex min-h-9 items-center rounded-full bg-gongke-accent px-3.5 text-xs font-medium text-white transition-colors hover:bg-gongke-accent/90"
+            className="inline-flex min-h-9 items-center rounded-full bg-orange px-3.5 text-xs font-medium text-gongke-dark transition-colors hover:bg-orange"
           >
             我也去选 3 个
           </Link>

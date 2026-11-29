@@ -9,13 +9,13 @@
  *
  * 为什么母版用 `icon.svg` 而不是那张 PNG：`apple-touch-icon.png` 实际是
  * 180×180（不是注释里以为的 256）。180 → 512 是 2.84 倍放大，绿色笔画边缘
- * 会糊出一圈灰晕；`icon.svg` 是同一个标的矢量版（同一块 #F2EEE6 圆角底 +
- * 同一条 #24564E 笔画，64 单位 viewBox），按目标尺寸重新栅格化，512 下依旧
+ * 会糊出一圈灰晕；`icon.svg` 是同一个标的矢量版（同一块 #161D1B 圆角底 +
+ * 同一条 #F2693C 笔画，64 单位 viewBox），按目标尺寸重新栅格化，512 下依旧
  * 锐利。PNG 只作为 SVG 缺失时的兜底，保证脚本在任何检出上都能跑。
  *
  * maskable 那张：Android 会把图标裁成圆形 / 水滴形 / 圆角方形，内容必须落在
  * 中心 80% 的安全区里，否则笔画会被切掉一圈。做法是把标缩到画布的 80% 居中，
- * 四周用骨白 #F2EEE6 铺满。**必须不透明** —— 透明边被遮罩后会露出桌面壁纸，
+ * 四周用墨色 #161D1B 铺满。**必须不透明** —— 透明边被遮罩后会露出桌面壁纸，
  * 看起来像图标破了个洞。
  *
  * 输出进 `public/assets/site/`：这个目录在 git 里（`public/assets/` 的其它
@@ -36,8 +36,8 @@ const SITE = join(ROOT, 'public', 'assets', 'site');
 const SVG = join(SITE, 'icon.svg');
 const PNG = join(SITE, 'apple-touch-icon.png');
 
-/** 品牌纸色。maskable 的安全边必须与 body 底同色，接缝才看不出来。 */
-const PAPER = '#F2EEE6';
+/** 品牌墨色。maskable 的安全边必须与 body 底同色，接缝才看不出来。 */
+const INK = '#161D1B';
 
 /** `icon.svg` 的 viewBox 边长。栅格化密度要按它反算。 */
 const VIEWBOX = 64;
@@ -77,20 +77,20 @@ async function raster(size) {
 }
 
 /**
- * maskable：80% 内容 + 四边骨白。内层那圈透明圆角在纸色底上完全看不出接缝，
- * 因为 `icon.svg` 自己的底就是同一个 #F2EEE6。
+ * maskable：80% 内容 + 四边墨色。内层那圈透明圆角在墨色底上完全看不出接缝，
+ * 因为 `icon.svg` 自己的底就是同一个 #161D1B。
  */
 async function rasterMaskable(size, contentRatio = 0.8) {
   const inner = Math.round(size * contentRatio);
   const art = await raster(inner);
   return sharp({
-    create: { width: size, height: size, channels: 4, background: PAPER },
+    create: { width: size, height: size, channels: 4, background: INK },
   })
     .composite([{ input: art, gravity: 'center' }])
-    // `flatten` 把透明像素压成纸色，`removeAlpha` 再把 alpha 通道整个去掉：
+    // `flatten` 把透明像素压成墨色，`removeAlpha` 再把 alpha 通道整个去掉：
     // maskable 图标允许透明，但个别启动器会把带 alpha 通道的图标垫灰再裁，
     // 露出一圈灰边。两者都做，输出才是纯 RGB。
-    .flatten({ background: PAPER })
+    .flatten({ background: INK })
     .removeAlpha()
     .png({ compressionLevel: 9 })
     .toBuffer();

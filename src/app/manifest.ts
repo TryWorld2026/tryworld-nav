@@ -17,7 +17,7 @@ import { SITE } from '@/lib/site';
  * `purpose: 'maskable'` 单独一条、不复用 512 那张：maskable 允许系统把图标
  * 裁成圆形 / 水滴形，内容必须落在中心 80% 的安全区内。把一张 content 铺满
  * 100% 的图同时标成 `any maskable`，是被主流启动器切成缺角的经典写法。
- * `icon-maskable-512.png` 是「缩到 80% + 四周铺骨白」的另做一张。
+ * `icon-maskable-512.png` 是「缩到 80% + 四周铺墨色」的另做一张。
  *
  * 图标路径写绝对 `/assets/site/...`：`manifest.ts` 被导出到
  * `manifest.webmanifest`，它不是页面，`metadataBase` 不参与解析，相对路径会
@@ -37,8 +37,8 @@ export default function manifest(): MetadataRoute.Manifest {
     // 离线兜底页是站内页面，scope 留根，SW 才能在任意导航上接住请求。
     scope: '/',
     display: 'standalone',
-    background_color: '#F2EEE6',
-    theme_color: '#F2EEE6',
+    background_color: '#161D1B',
+    theme_color: '#161D1B',
     lang: 'zh-CN',
     dir: 'ltr',
     orientation: 'portrait',

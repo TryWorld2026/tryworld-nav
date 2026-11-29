@@ -19,9 +19,14 @@ const config: Config = {
   //
   // 现在分类色收成品牌 token 里的 4 个色，与首页 `page.tsx` 的
   // `CATEGORY_GROUPS` 四组同构 —— **颜色开始承载信息（属于哪一组），
-  // 而不只是装饰**。四个色全部来自 `globals.css` 顶部注释的品牌 token 清单，
-  // 没有引入新颜色。`categories.json` 的 `color`（RGB 三元组）由
-  // `work/_design-audit/p2-recolor.mjs` 一并改写，两处必须同步。
+  // 而不只是装饰**。
+  //
+  // 2026-11-28 深色主题：四个值都改成**暗底派生档**（不是旧说明里的
+  // 「四色不变」）。原先的 brand green `#24564E` 压在 #161D1B 只有 1.5:1，
+  // brand ink `#1B2523` 更是完全看不见，所以 research 提亮成 `#3E9B7A`、
+  // work 反转为纸白 `#F2EEE6`、business 用品牌橙的暖砂档 `#F2A07F`。
+  // `categories.json` 的 `color`（RGB 三元组）必须同步，两处不一致时
+  // `npm run gen:all` 生成的 `nav.json` 会与服务端渲染的分类名颜色分叉。
   //
   // 类名仍是运行时拼的（`${c.tailwind}`），扫描器看不见，所以还要 safelist —
   // 但只剩 4 条，且每条都是真用到的。
@@ -39,6 +44,8 @@ const config: Config = {
         ring: 'hsl(var(--ring))',
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
+        // 顶层别名：bg-orange / border-orange / ring-orange 与 gongke.orange 同值。
+        orange: '#F2693C',
         primary: {
           DEFAULT: 'hsl(var(--primary))',
           foreground: 'hsl(var(--primary-foreground))',
@@ -67,35 +74,31 @@ const config: Config = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        // Site-chrome colours, mapped to the 试界 palette. Plain hex rather than
-        // HSL channel triplets, because these are used with opacity modifiers
-        // (`text-foreground/80`), which only works when Tailwind can split them.
+        // Site-chrome colours, remapped for the dark canvas. Plain hex rather
+        // than HSL channel triplets, because these are used with opacity modifiers.
         //
-        // The keys keep the original names (`muted`/`gray`/`dark`/`accent`) so the
-        // ~30 call sites across the app need no edit; only the values changed.
+        // The keys keep the original call-site names; their values now follow the
+        // dark theme. `dark` deliberately stays brand ink (#1B2523): it is the text
+        // colour on orange/paper buttons, not the default text colour on dark surfaces.
         gongke: {
-          muted: '#616A63', // brand muted — secondary text
-          gray: '#D3D5CB', // brand line — hairlines and chip borders
-          dark: '#1B2523', // brand ink — body text and the mark on light ground
-          accent: '#24564E', // brand green — links, rings, primary actions
-          // ── 2026-10-27 补的四档 ─────────────────────────────────────
-          // 这四个值早就在 `src/` 里用着，但都是**方括号硬编码**：
-          // `text-[#F2EEE6]` 77 处、`text-[#F2A07F]` 10 处、`bg-[#1B2523]` 一批、
-          // `bg-[#253230]` 2 处。硬编码的问题是它绕过 token：改品牌色时这些
-          // 地方不会跟着变，而它们出现的正是「墨底上的文字」这种最显眼的位置。
-          paper: '#F2EEE6', // 骨白 —— 墨底上的正文与实心主按钮的文字
-          onInk: '#F2A07F', // 品牌橙提亮后的暖砂色 —— 只用在 .ink-band 里做眉标/图标
-          darkHover: '#253230', // 墨的 hover 档（dark 提亮 4%），实心按钮用
-          earth: '#B54826', // 陶土 smallAccent —— 付费档、部分分类
-          orange: '#F2693C', // 品牌橙 —— 需要「暖色强调」时用它
+          muted: '#8FA398', // 灰绿 —— 深底辅助文字
+          gray: '#3A4744', // 深灰绿 —— 深底细线与 chip 边框
+          dark: '#1B2523', // 品牌墨 —— 橙底/纸底上的文字，保持不变
+          accent: '#F2693C', // 品牌橙 —— 深底链接、焦点环、主操作
+          paper: '#F2EEE6', // 纸白 —— 深底正文与纸色按钮
+          onInk: '#F2A07F', // 暖砂 —— 墨底眉标/图标
+          darkHover: '#253230', // 墨的 hover 档
+          earth: '#B54826', // 陶土 smallAccent
+          orange: '#F2693C', // 品牌橙
+          glow: '#F2693C', // 与主强调同源，供辉光工具类使用
         },
-        // 分类色：4 个品牌色调，与首页 `CATEGORY_GROUPS` 四组一一对应。
-        // 见下方 `safelist` 上方注释 —— 这是把 15 个色相族收成 4 个的结果。
+        // 分类色：暗底派生档，与首页 `CATEGORY_GROUPS` 四组一一对应。
+        // 这些值必须与 `data/categories.json` 的 RGB 三元组同步。
         category: {
           create: '#F2693C', // 品牌橙 —— 创作与表达
-          research: '#24564E', // 品牌绿 —— 检索与研究
-          work: '#1B2523', // 品牌墨 —— 办公与效率（中性，占 10/26）
-          business: '#B54826', // 品牌 smallAccent 陶土 —— 生意与专业
+          research: '#3E9B7A', // 提亮绿 —— 检索与研究
+          work: '#F2EEE6', // 纸白 —— 办公与效率
+          business: '#F2A07F', // 暖砂 —— 生意与专业
         },
       },
       // ── 字号阶梯：14 档，覆盖 11–72px，无半像素档 ──────────────────────

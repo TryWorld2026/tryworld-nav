@@ -163,7 +163,7 @@ export function CommandDialog({
         // `transform: none` 配 `fill-mode: both` 会永久覆盖 `-translate-x-1/2`，
         // 把面板顶到视口中线右侧 —— 移动端 42% 的面板在屏幕外，关闭按钮点不到。
         // 详见 tailwind.config.ts 里 `rise-in` 的注释。
-        className="fixed left-1/2 top-[12vh] w-[92vw] max-w-2xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover shadow-2xl animate-rise-in"
+        className="fixed left-1/2 top-[12vh] w-[92vw] max-w-2xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl animate-rise-in"
       >
         <Command shouldFilter={false} loop className="w-full">
           <div className="flex items-center gap-2 border-b border-border px-4">
@@ -177,7 +177,7 @@ export function CommandDialog({
               // `text-base md:text-sm`：16px 是 iOS Safari 聚焦时**不**强制放大
               // 页面的阈值（<16px 会让整页跳一下），桌面端再回到 14px。
               // 2026-10-23（task-2 第 6 条）：焦点环从 1px 提到 2px 并用
-              // `ring-ring`（品牌深绿），与全站其余可交互元素同档。
+              // `ring-ring`（品牌橙），与全站其余可交互元素同档。
               className="h-12 w-full rounded bg-transparent text-base outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
             />
             <button
@@ -235,7 +235,7 @@ export function CommandDialog({
                       key={t.s}
                       value={t.s}
                       onSelect={() => go(`/tools/${t.s}`)}
-                      className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm aria-selected:bg-accent/10"
+                      className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm aria-selected:bg-orange/10"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -258,7 +258,7 @@ export function CommandDialog({
                           <span
                             className={
                               showReason
-                                ? 'max-w-[55%] shrink-0 truncate text-2xs text-gongke-accent'
+                                ? 'max-w-[55%] shrink-0 truncate text-2xs text-gongke-orange'
                                 : 'max-w-[55%] truncate text-xs text-muted-foreground'
                             }
                           >
@@ -282,7 +282,7 @@ export function CommandDialog({
                     key={c.slug}
                     value={`cat-${c.slug}`}
                     onSelect={() => go(`/categories/${c.slug}`)}
-                    className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm aria-selected:bg-accent/10"
+                    className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm aria-selected:bg-orange/10"
                   >
                     <span
                       className="flex h-7 w-7 items-center justify-center rounded-md"
@@ -306,7 +306,7 @@ export function CommandDialog({
                     key={t.slug}
                     value={`feat-${t.slug}`}
                     onSelect={() => go(t.href)}
-                    className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm aria-selected:bg-accent/10"
+                    className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm aria-selected:bg-orange/10"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -334,7 +334,7 @@ export function CommandDialog({
               <Command.Item
                 value="__see-all__"
                 onSelect={() => go(`/tools?q=${encodeURIComponent(trimmed)}`)}
-                className="ml-auto flex cursor-pointer items-center gap-1 rounded px-1.5 py-1 font-medium text-gongke-accent aria-selected:bg-gongke-accent/10"
+                className="ml-auto flex cursor-pointer items-center gap-1 rounded px-1.5 py-1 font-medium text-gongke-orange aria-selected:bg-orange/10"
               >
                 在全部工具中搜索「{trimmed}」
                 <ArrowRight className="h-3 w-3" aria-hidden="true" />
