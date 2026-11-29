@@ -35,7 +35,7 @@ export function IssueContents({
   if (!sections.length && !extra.length) return null;
   return (
     <div className="min-w-0">
-      <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-gongke-paper/55">
+      <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
         {label}
       </p>
       <ol className="mt-3 space-y-2">
@@ -43,11 +43,11 @@ export function IssueContents({
           <li key={s.label} className="flex items-baseline gap-2.5 text-sm">
             {/* 序号是正文，不是装饰：`/45` 在墨底上 3.90:1，低于 AA 的 4.5。
                 升到 `/60`（5.80:1）仍然比栏目名（`/75`）淡一档，层级不变。 */}
-            <span className="w-4 shrink-0 tabular-nums text-2xs text-gongke-onInk">
+            <span className="w-4 shrink-0 tabular-nums text-2xs text-gongke-accent">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <span className="min-w-0 flex-1 truncate text-gongke-paper/75">{s.label}</span>
-            <span className="shrink-0 tabular-nums text-2xs text-gongke-paper/55">
+            <span className="min-w-0 flex-1 truncate text-foreground/75">{s.label}</span>
+            <span className="shrink-0 tabular-nums text-2xs text-muted-foreground">
               {s.items.length} 条
             </span>
           </li>
@@ -55,8 +55,8 @@ export function IssueContents({
         {extra.map((e) => (
           <li key={e.label} className="flex items-baseline gap-2.5 text-sm">
             <span className="w-4 shrink-0" aria-hidden="true" />
-            <span className="min-w-0 flex-1 truncate text-gongke-paper/55">{e.label}</span>
-            <span className="shrink-0 tabular-nums text-2xs text-gongke-paper/55">
+            <span className="min-w-0 flex-1 truncate text-muted-foreground">{e.label}</span>
+            <span className="shrink-0 tabular-nums text-2xs text-muted-foreground">
               {e.count} 条
             </span>
           </li>
@@ -91,7 +91,7 @@ export function IssueCoverlines({
   if (!list.length) return null;
   return (
     <div className="mt-6 min-w-0 border-t border-orange/20 pt-4">
-      <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-gongke-paper/55">
+      <p className="text-2xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
         {label}
       </p>
       <ul className="mt-2.5 grid grid-cols-1 gap-x-8 gap-y-2 md:grid-cols-2">
@@ -100,10 +100,10 @@ export function IssueCoverlines({
             {/* 这个破折号是纯装饰（`aria-hidden`），但 `/35` 在墨底上只有
                 2.92:1，读起来是一条断掉的灰点。升到 `/50`（4.48:1）仍然
                 比正文淡一档，却不再像是渲染失败。 */}
-            <span aria-hidden="true" className="shrink-0 text-gongke-onInk">
+            <span aria-hidden="true" className="shrink-0 text-gongke-accent">
               —
             </span>
-            <span className="min-w-0 flex-1 truncate text-gongke-paper/65">{it.title}</span>
+            <span className="min-w-0 flex-1 truncate text-foreground/65">{it.title}</span>
           </li>
         ))}
       </ul>

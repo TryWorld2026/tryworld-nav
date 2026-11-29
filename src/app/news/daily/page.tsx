@@ -61,7 +61,7 @@ export default function DailyIndexPage() {
       >
         <MastheadMeta>
           <span>
-            已出刊 <strong className="font-semibold text-gongke-paper">{dailyArchive.length}</strong> 期
+            已出刊 <strong className="font-semibold text-foreground">{dailyArchive.length}</strong> 期
           </span>
           {latest && (
             <span>
@@ -87,33 +87,33 @@ export default function DailyIndexPage() {
           <Reveal as="section" className="mt-8">
             <Link prefetch={false}
               href={`/news/daily/${latest.date}`}
-              className="ink-band group relative block overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-gongke-dark/25 active:translate-y-0 md:p-8"
+              className="group relative block overflow-hidden rounded-2xl bg-muted p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-foreground/10 active:translate-y-0 md:p-8"
             >
               {/* 与周报/月报同一张封面：左边讲什么，右边书脊竖排「本期版面 +
                   体量数字」。快讯不占版面，但该被看见，跟在版面清单末尾。 */}
               <div className="relative lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-10 2xl:grid-cols-[minmax(0,1fr)_21rem] 2xl:gap-14">
                 <div className="min-w-0">
                   <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-                    <span className="rounded-full bg-gongke-paper px-2.5 py-1 font-semibold text-gongke-dark">
+                    <span className="rounded-full bg-foreground px-2.5 py-1 font-semibold text-background">
                       最新一期
                     </span>
-                    <span className="inline-flex items-center gap-1 text-gongke-paper/55">
+                    <span className="inline-flex items-center gap-1 text-foreground/55">
                       <CalendarDays className="h-3 w-3" aria-hidden="true" />
                       {formatDateFull(latest.date)} · {weekdayZh(latest.date)}
                     </span>
-                    <span className="text-gongke-paper/55">
+                    <span className="text-foreground/55">
                       第 {issueNumber(dailyArchive, latest.date)} 期
                     </span>
                   </div>
-                  <h2 className="max-w-[46ch] text-balance font-display text-2xl leading-tight text-gongke-paper transition-colors group-hover:text-white md:text-3xl 2xl:text-5xl">
+                  <h2 className="max-w-[46ch] text-balance font-display text-2xl leading-tight text-foreground transition-colors group-hover:text-gongke-accent md:text-3xl 2xl:text-5xl">
                     {latest.lead?.title ?? '今日无大事发生'}
                   </h2>
                   {latest.lead?.leadParagraph && (
-                    <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-gongke-paper/60 md:text-base 2xl:max-w-[44rem] 2xl:text-base">
+                    <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-foreground/60 md:text-base 2xl:max-w-[44rem] 2xl:text-base">
                       {latest.lead.leadParagraph}
                     </p>
                   )}
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gongke-onInk">
+                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gongke-accent">
                     阅读本期
                     <ArrowRight
                       className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
@@ -125,13 +125,13 @@ export default function DailyIndexPage() {
                     />
                 </div>
 
-                <div className="mt-7 min-w-0 border-t border-white/15 pt-5 lg:mt-0 lg:border-t-0 lg:border-l lg:pl-9 lg:pt-0 2xl:pl-12">
+                <div className="mt-7 min-w-0 border-t border-border pt-5 lg:mt-0 lg:border-t-0 lg:border-l lg:pl-9 lg:pt-0 2xl:pl-12">
                   <IssueContents
                     sections={latest.sections}
                     label="本期版面"
                     extra={latest.flashes.length ? [{ label: '快讯', count: latest.flashes.length }] : []}
                   />
-                  <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-5 sm:grid-cols-4 lg:grid-cols-2">
+                  <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-4 lg:grid-cols-2">
                     {latestStats &&
                       [
                         ['件大事', latestStats.items],
@@ -140,10 +140,10 @@ export default function DailyIndexPage() {
                         ['分钟读完', latestStats.minutes],
                       ].map(([label, value]) => (
                         <div key={String(label)} className="min-w-0">
-                          <dd className="font-display text-2xl leading-none tabular-nums text-gongke-paper">
+                          <dd className="font-display text-2xl leading-none tabular-nums text-foreground">
                             {value}
                           </dd>
-                          <dt className="mt-1.5 text-2xs tracking-wide text-gongke-paper/55">
+                          <dt className="mt-1.5 text-2xs tracking-wide text-foreground/55">
                             {label}
                           </dt>
                         </div>

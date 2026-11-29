@@ -17,12 +17,12 @@ import { usePathname } from 'next/navigation';
  * 全部页面迁移完成后删掉这个文件、那段脚本和 `globals.css` 里的
  * `[data-theme='light']` 分支，把浅色值写回 `:root`。
  */
-export const LIGHT_ROUTES = ["/","/tools","/categories","/decide","/news","/community","/favorites","/about","/collections","/compare","/privacy-policy","/terms-conditions","/stack"];
+export const LIGHT_ROUTES = ["/","/tools","/categories","/decide","/news","/community","/favorites","/about","/collections","/compare","/privacy-policy","/terms-conditions","/stack","/offline"];
 
 function themeFor(pathname: string): 'light' | 'dark' {
   const p = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
   if (LIGHT_ROUTES.includes(p)) return 'light';
-  if (["/tools/","/categories/","/collections/","/compare/"].some((prefix) => p.startsWith(prefix))) return 'light';
+  if (["/tools/","/categories/","/collections/","/compare/","/news/"].some((prefix) => p.startsWith(prefix))) return 'light';
   return 'dark';
 }
 

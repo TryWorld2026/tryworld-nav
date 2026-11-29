@@ -48,7 +48,7 @@ export default function WeeklyIndexPage() {
       >
         <MastheadMeta>
           <span>
-            已收录 <strong className="font-semibold text-gongke-paper">{weeklyReports.length}</strong> 期
+            已收录 <strong className="font-semibold text-foreground">{weeklyReports.length}</strong> 期
           </span>
           <span>每周一更新</span>
           {latest && <span>最新：{formatWeek(latest.week)}</span>}
@@ -63,7 +63,7 @@ export default function WeeklyIndexPage() {
             <Reveal as="section" className="mt-8">
               <Link prefetch={false}
                 href={`/news/weekly/${latest.week}`}
-                className="ink-band group relative block overflow-hidden rounded-2xl p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-gongke-dark/25 active:translate-y-0 md:p-8"
+                className="group relative block overflow-hidden rounded-2xl bg-muted p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-foreground/10 active:translate-y-0 md:p-8"
               >
                 {/* 卡片是一张封面：左边讲什么（标题/导语/入口），右边的书脊
                     竖着排「分几栏 + 多少量」。书脊撑满卡片高度，宽屏上不再
@@ -71,23 +71,23 @@ export default function WeeklyIndexPage() {
                 <div className="relative lg:grid lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-10 2xl:grid-cols-[minmax(0,1fr)_21rem] 2xl:gap-14">
                   <div className="min-w-0">
                     <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-                      <span className="rounded-full bg-gongke-paper px-2.5 py-1 font-semibold text-gongke-dark">
+                      <span className="rounded-full bg-foreground px-2.5 py-1 font-semibold text-background">
                         最新一期
                       </span>
-                      <span className="text-gongke-paper/55">{formatWeek(latest.week)}</span>
-                      <span className="text-gongke-paper/55">
+                      <span className="text-foreground/55">{formatWeek(latest.week)}</span>
+                      <span className="text-foreground/55">
                         {formatPeriodRange(latest.periodStart, latest.periodEnd)}
                       </span>
                     </div>
-                    <h2 className="max-w-[40ch] text-balance font-display text-2xl leading-tight text-gongke-paper transition-colors group-hover:text-white md:text-3xl 2xl:text-5xl">
+                    <h2 className="max-w-[40ch] text-balance font-display text-2xl leading-tight text-foreground transition-colors group-hover:text-gongke-accent md:text-3xl 2xl:text-5xl">
                       <HeadlineText text={latest.headline ?? formatWeek(latest.week)} />
                     </h2>
                     {latest.overview && (
-                      <p className="mt-3 line-clamp-3 max-w-[58ch] text-sm leading-relaxed text-gongke-paper/60 md:text-base 2xl:max-w-[44rem] 2xl:text-base">
+                      <p className="mt-3 line-clamp-3 max-w-[58ch] text-sm leading-relaxed text-foreground/60 md:text-base 2xl:max-w-[44rem] 2xl:text-base">
                         {latest.overview}
                       </p>
                     )}
-                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gongke-onInk">
+                    <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-gongke-accent">
                       阅读本期
                       <ArrowRight
                         className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
@@ -102,9 +102,9 @@ export default function WeeklyIndexPage() {
                   {/* 书脊：目录在上、体量数字在下，中间一道横线；桌面端左侧
                       立一道竖线与正文分开。手机上它退回成卡片底部的一段，
                       顺序仍是「目录 → 数字」。 */}
-                  <div className="mt-7 min-w-0 border-t border-white/15 pt-5 lg:mt-0 lg:border-t-0 lg:border-l lg:pl-9 lg:pt-0 2xl:pl-12">
+                  <div className="mt-7 min-w-0 border-t border-border pt-5 lg:mt-0 lg:border-t-0 lg:border-l lg:pl-9 lg:pt-0 2xl:pl-12">
                     <IssueContents sections={latest.sections} />
-                    <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-5 sm:grid-cols-4 lg:grid-cols-2">
+                    <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-border pt-5 sm:grid-cols-4 lg:grid-cols-2">
                       {latestStats &&
                         [
                           ['条要闻', latestStats.items],
@@ -113,10 +113,10 @@ export default function WeeklyIndexPage() {
                           ['分钟读完', latestStats.minutes],
                         ].map(([label, value]) => (
                           <div key={String(label)} className="min-w-0">
-                            <dd className="font-display text-2xl leading-none tabular-nums text-gongke-paper">
+                            <dd className="font-display text-2xl leading-none tabular-nums text-foreground">
                               {value}
                             </dd>
-                            <dt className="mt-1.5 text-2xs tracking-wide text-gongke-paper/55">
+                            <dt className="mt-1.5 text-2xs tracking-wide text-foreground/55">
                               {label}
                             </dt>
                           </div>
