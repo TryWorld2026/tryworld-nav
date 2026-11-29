@@ -11,7 +11,6 @@ import './fonts.css';
 import { Header } from '@/components/header';
 import { SiteFooter } from '@/components/site-footer';
 import { SwRegister } from '@/components/sw-register';
-import { ThemeBoundary } from '@/components/theme-boundary';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -91,18 +90,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-CN" data-theme="dark" suppressHydrationWarning>
+    <html lang="zh-CN">
       {/* body 只挂 `bg-background`，`min-h-screen` / `font-sans` /
           `text-foreground` 都来自 globals.css 的 body 规则。 */}
       <body className="bg-background">
-        {/* 首屏防闪：在第一次绘制前给 <html> 写 data-theme。
-            规则与 `theme-boundary.tsx` 的 `LIGHT_ROUTES` 保持一致。 */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "(function(){try{var p=location.pathname;if(p.length>1&&p.charAt(p.length-1)==='/')p=p.slice(0,-1);var L=['/','/tools','/categories','/decide','/news','/community','/favorites','/about','/collections','/compare','/privacy-policy','/terms-conditions','/stack','/offline'];var P=['/tools/','/categories/','/collections/','/compare/','/news/'];var light=L.indexOf(p)>=0;for(var i=0;i<P.length&&!light;i++){if(p.indexOf(P[i])===0)light=true;}document.documentElement.setAttribute('data-theme',light?'light':'dark');}catch(e){}})();",
-          }}
-        />
         {/* 跳转到主内容的链接。 */}
         <a
           href="#main-content"
@@ -116,7 +107,6 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <SwRegister />
-        <ThemeBoundary />
       </body>
     </html>
   );

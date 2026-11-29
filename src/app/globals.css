@@ -35,44 +35,9 @@
        · --muted-foreground ≈ 6.3:1（AA 正文）
        · 橙色 #F2693C 约 2.6:1 —— **不能用于小字**，正文强调用 #B8401C（≈5.3:1）。
        分类色的暗底派生档不再成立，改用浅底可读档（见 tailwind.config.ts）。 */
-    /* 深色（默认）—— 未迁移的页面继续用这套 token。 */
-    --background: 163 14% 10%;
-    --foreground: 40 32% 93%;
-    --card: 168 16% 13%;
-    --card-foreground: 40 32% 93%;
-    --popover: 168 16% 13%;
-    --popover-foreground: 40 32% 93%;
-    --primary: 15 87% 59%;
-    --primary-foreground: 168 16% 13%;
-    --secondary: 171 15% 17%;
-    --secondary-foreground: 40 32% 93%;
-    --muted: 168 14% 14%;
-    --muted-foreground: 147 10% 60%;
-    --accent: 159 43% 43%;
-    --accent-foreground: 168 16% 13%;
-    --destructive: 12 89% 59%;
-    --destructive-foreground: 40 32% 93%;
-    --border: 166 10% 25%;
-    --input: 166 10% 25%;
-    --ring: 15 87% 59%;
-    --radius: 0.5rem;
-    /* 2026-10-27 删掉的三组空转变量 —— 它们定义了但全站 0 处 `var()` 消费：
-       · `--magicborder`（shadcn 脚手架残留，`bg-magicborder` 使用 0 次）
-       · `--chart-1..5`（同上，本站没有图表）
-       · `--color-1..5`（原站渐变按钮的五色，渐变文字在 2026-10-22 已清理）
-       留着它们的代价不只是几行 CSS：读代码的人会以为存在一套图表色/渐变色
-       体系，然后照着这个「体系」去加新颜色。 */
-  }
-}
-
-@layer base {
-  /*
-   * 浅色极简主题（2026-11-29）。按路由迁移：目前只有 `/` 挂
-   * `data-theme="light"`，其余页面继续走上面的深色 token。
-   * 这样做是为了让 2081 个工具页可以逐页迁移，而不是一次性全站换肤。
-   * 迁移完成后删掉这个分支，把浅色值写回 `:root`。
-   */
-  [data-theme='light'] {
+    /* 浅色极简主题（2026-11-30 全站默认）。
+       画布 #FFFFFF · 正文 #0B0B0C · 次级文字 #6B6B70 · 分隔线 #E6E6E2
+       · 品牌橙 #F2693C 只做标记与 hover，正文强调用 #B8401C（≈5.3:1）。 */
     --background: 0 0% 100%;
     --foreground: 0 0% 4%;
     --card: 0 0% 100%;
@@ -92,6 +57,13 @@
     --border: 60 5% 90%;
     --input: 60 5% 90%;
     --ring: 15 87% 59%;
+    --radius: 0.5rem;
+    /* 2026-10-27 删掉的三组空转变量 —— 它们定义了但全站 0 处 `var()` 消费：
+       · `--magicborder`（shadcn 脚手架残留，`bg-magicborder` 使用 0 次）
+       · `--chart-1..5`（同上，本站没有图表）
+       · `--color-1..5`（原站渐变按钮的五色，渐变文字在 2026-10-22 已清理）
+       留着它们的代价不只是几行 CSS：读代码的人会以为存在一套图表色/渐变色
+       体系，然后照着这个「体系」去加新颜色。 */
   }
 }
 
@@ -855,25 +827,25 @@
     max-width: 1088px;
   }
 }
-[data-theme='light'] .text-gongke-muted { color: #6b6b70; }
-[data-theme='light'] .text-gongke-accent { color: #b8401c; }
-[data-theme='light'] .text-gongke-earth { color: #a83a1a; }
-[data-theme='light'] .text-gongke-paper { color: #0b0b0c; }
-[data-theme='light'] .text-gongke-orange { color: #b8401c; }
-[data-theme='light'] .sticker { box-shadow: none; border-color: #e6e6e2; background: #fff; }
-[data-theme='light'] .glow-text { text-shadow: none; }
-[data-theme='light'] .glow-box { box-shadow: none; }
-[data-theme='light'] .grid-texture { background-image: none; }
-[data-theme='light'] :is(.tool-details, .article-content) { color: #4c4c50; }
-[data-theme='light'] :is(.tool-details, .article-content) :is(h1, h2, h3, h4, h5, h6, th) { color: #0b0b0c; }
-[data-theme='light'] :is(.tool-details, .article-content) a { color: #b8401c; text-decoration-color: rgba(184, 64, 28, 0.3); }
-[data-theme='light'] :is(.tool-details, .article-content) a:hover { color: #0b0b0c; }
-[data-theme='light'] :is(.tool-details, .article-content) hr,
-[data-theme='light'] :is(.tool-details, .article-content) thead,
-[data-theme='light'] :is(.tool-details, .article-content) tbody tr { border-color: #e6e6e2; }
-[data-theme='light'] :is(.tool-details, .article-content) blockquote { border-inline-start-color: #f2693c; }
-[data-theme='light'] :is(.tool-details, .article-content) code { background-color: rgba(242, 105, 60, 0.08); color: #a83a1a; }
-[data-theme='light'] :is(.tool-details, .article-content) figcaption { color: #6b6b70; }
-[data-theme='light'] :is(.tool-details, .article-content) ul > li::marker { color: #8a8a8e; }
-[data-theme='light'] :is(.tool-details, .article-content) h2 { padding-left: 0; }
-[data-theme='light'] :is(.tool-details, .article-content) h2::before { content: none; }
+.text-gongke-muted { color: #6b6b70; }
+.text-gongke-accent { color: #b8401c; }
+.text-gongke-earth { color: #a83a1a; }
+.text-gongke-paper { color: #0b0b0c; }
+.text-gongke-orange { color: #b8401c; }
+.sticker { box-shadow: none; border-color: #e6e6e2; background: #fff; }
+.glow-text { text-shadow: none; }
+.glow-box { box-shadow: none; }
+.grid-texture { background-image: none; }
+:is(.tool-details, .article-content) { color: #4c4c50; }
+:is(.tool-details, .article-content) :is(h1, h2, h3, h4, h5, h6, th) { color: #0b0b0c; }
+:is(.tool-details, .article-content) a { color: #b8401c; text-decoration-color: rgba(184, 64, 28, 0.3); }
+:is(.tool-details, .article-content) a:hover { color: #0b0b0c; }
+:is(.tool-details, .article-content) hr,
+:is(.tool-details, .article-content) thead,
+:is(.tool-details, .article-content) tbody tr { border-color: #e6e6e2; }
+:is(.tool-details, .article-content) blockquote { border-inline-start-color: #f2693c; }
+:is(.tool-details, .article-content) code { background-color: rgba(242, 105, 60, 0.08); color: #a83a1a; }
+:is(.tool-details, .article-content) figcaption { color: #6b6b70; }
+:is(.tool-details, .article-content) ul > li::marker { color: #8a8a8e; }
+:is(.tool-details, .article-content) h2 { padding-left: 0; }
+:is(.tool-details, .article-content) h2::before { content: none; }
