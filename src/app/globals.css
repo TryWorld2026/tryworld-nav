@@ -27,17 +27,15 @@
        · 变量名 `--font-inter` 本身也是历史遗留：它从来没有指向 Inter。 */
     --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 
-    /* 深色主题（黑客松能量风）。HSL 三元组格式，色值仍取自试界品牌 token
-       （assets/tokens/brand.json），只是明度关系整体倒过来：
-       画布 #161D1B（墨绿黑）· 卡片 #1B2523（品牌墨）· 文字 #F2EEE6（纸白）
-       · 主强调 #F2693C（品牌橙）。语义 --accent 是暗底提亮绿 #3E9B7A，用于链接/次强调；tailwind 的 gongke.accent 映射为品牌橙 #F2693C。
-       两者名字相似但语义不同，不要互换。品牌绿 #24564E 压在深底上只有约 1.5:1，不再承担主按钮 / 链接。
-
-       对比度基线（深底 #161D1B 上）：
-       · --foreground 纸白 ≈ 14.9:1
-       · --muted-foreground 灰绿 ≈ 6.4:1（正文辅助文字仍过 AA）
-       · 橙底 #F2693C 上的墨字 #1B2523 ≈ 5.1:1 —— **所有实心橙按钮必须配
-         `text-gongke-dark`，不能再用 `text-white`**（白字在橙上只有 2.4:1）。 */
+    /* 浅色极简主题（2026-11-29）。
+       画布 #FFFFFF · 正文 #0B0B0C · 次级文字 #6B6B70 · 分隔线 #E6E6E2
+       · 品牌橙 #F2693C 只做标记/焦点/hover，不承担正文。
+       对比度基线（白底上）：
+       · --foreground ≈ 19:1
+       · --muted-foreground ≈ 6.3:1（AA 正文）
+       · 橙色 #F2693C 约 2.6:1 —— **不能用于小字**，正文强调用 #B8401C（≈5.3:1）。
+       分类色的暗底派生档不再成立，改用浅底可读档（见 tailwind.config.ts）。 */
+    /* 深色（默认）—— 未迁移的页面继续用这套 token。 */
     --background: 163 14% 10%;
     --foreground: 40 32% 93%;
     --card: 168 16% 13%;
@@ -68,6 +66,36 @@
 }
 
 @layer base {
+  /*
+   * 浅色极简主题（2026-11-29）。按路由迁移：目前只有 `/` 挂
+   * `data-theme="light"`，其余页面继续走上面的深色 token。
+   * 这样做是为了让 2081 个工具页可以逐页迁移，而不是一次性全站换肤。
+   * 迁移完成后删掉这个分支，把浅色值写回 `:root`。
+   */
+  [data-theme='light'] {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 15 87% 59%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 60 5% 97%;
+    --secondary-foreground: 0 0% 4%;
+    --muted: 60 5% 97%;
+    --muted-foreground: 240 2% 42%;
+    --accent: 162 44% 29%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 12 89% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 60 5% 90%;
+    --input: 60 5% 90%;
+    --ring: 15 87% 59%;
+  }
+}
+
+@layer base {
   * {
     @apply border-border;
   }
@@ -78,7 +106,7 @@
     /* 中文正文的默认字距。Noto Sans SC 的字面比西文宽，浏览器默认的 normal
        在 14–16px 下会显得松；-0.006em 是把整站正文收紧半档、又不破坏标点的
        最小改动。标题另有 `tracking-tight`。 */
-    letter-spacing: -0.006em;
+    letter-spacing: 0.005em;
   }
   /* 标题的默认字距与字重层级。Noto Sans SC 是 100–900 可变字体，
      标题统一收到 -0.02em；h1/h2 在下方使用 750，兼顾深底重量与印刷感。 */
@@ -664,16 +692,9 @@
   margin-left: auto;
   margin-right: auto;
   width: 100%;
-  max-width: 1280px;
-  padding-left: 1rem;
-  padding-right: 1rem;
-}
-
-@media (min-width: 1024px) {
-  .content-container {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
+  max-width: 1320px;
+  padding-left: clamp(20px, 3.6vw, 40px);
+  padding-right: clamp(20px, 3.6vw, 40px);
 }
 
 @media (min-width: 1536px) {

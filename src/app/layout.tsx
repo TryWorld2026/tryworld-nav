@@ -10,9 +10,8 @@ import './globals.css';
 import './fonts.css';
 import { Header } from '@/components/header';
 import { SiteFooter } from '@/components/site-footer';
-import { SiteSidebar } from '@/components/site-sidebar';
-import { MobileTabBar } from '@/components/mobile-tab-bar';
 import { SwRegister } from '@/components/sw-register';
+import { ThemeBoundary } from '@/components/theme-boundary';
 import { SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -80,7 +79,7 @@ export const metadata: Metadata = {
  * `manifest.ts` 的 Android 路径互补（两套标准各读各的）。
  */
 export const viewport: Viewport = {
-  themeColor: '#161D1B',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -92,66 +91,32 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" data-theme="dark" suppressHydrationWarning>
       {/* body 只挂 `bg-background`，`min-h-screen` / `font-sans` /
           `text-foreground` 都来自 globals.css 的 body 规则。 */}
       <body className="bg-background">
-        {/* 跳转到主内容的链接。全站页眉有 4 个导航项 + 搜索 + 收藏，侧栏还有
-            18 个分类 —— 键盘用户每次换页都要 Tab 几十次才能到正文
-            （a11y 审计里 `landmarks.skipLink: false`）。这个链接平时视觉隐藏，
-            聚焦时才出现，是 WCAG 2.4.1 的最小实现。 */}
+        {/* 首屏防闪：在第一次绘制前给 <html> 写 data-theme。
+            规则与 `theme-boundary.tsx` 的 `LIGHT_ROUTES` 保持一致。 */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var p=location.pathname;if(p.length>1&&p.charAt(p.length-1)==='/')p=p.slice(0,-1);document.documentElement.setAttribute('data-theme',p==='/'?'light':'dark');}catch(e){}})();",
+          }}
+        />
+        {/* 跳转到主内容的链接。 */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:inline-flex focus:h-10 focus:items-center focus:rounded-md focus:bg-orange focus:px-4 focus:text-sm focus:font-medium focus:text-gongke-dark focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:inline-flex focus:h-10 focus:items-center focus:rounded-full focus:bg-foreground focus:px-5 focus:text-sm focus:font-medium focus:text-background focus:shadow-lg"
         >
           跳到主要内容
         </a>
-        <div className="flex">
-          <SiteSidebar />
-          {/* `min-w-0` 是关键：flex 子项默认 `min-width:auto`，取内容的最小
-              固有宽度。侧栏是 fixed 不参与布局，正文列就成了唯一子项；只要
-              页面里有一条 `whitespace-nowrap` 的长标题或一个 `-mx-4` 的满宽
-              元素，整列就会被撑到内容宽度（实测 390px 视口被撑到 765px，
-              手机上一半页面被推出屏幕）。加上它以后，子项才可以真正收缩。 */}
-          <div className="min-w-0 flex-1 xl:ml-48 bg-background pb-tabbar">
-            <Header />
-
-            {/* 三层结构：min-height 列、flex-grow 的内容区、以及真正承载页面
-                的 `flex-1` 子元素。
-
-                外层这里原本也是 `<main>`，**`main` 套 `main` 是无效 HTML**：
-                浏览器会把两个都暴露成 `main` 地标，读屏用户每页都会听到两次
-                「main」。改用 `<div>` 之后，页面只剩**一个** `main`
-                （带 `id="main-content"`，跳转锚点照旧）。
-
-                布局不受影响：`main` 与 `div` 在这里都是块级流元素，撑高的
-                仍然是内层那个 `flex-grow`。 */}
-            {/* `min-w-0` 逐层传递：`main` 与 `flex-1` 都曾是默认 `auto`，
-                `min-w-0` 只加在最外层时下一层仍会被内容撑宽。 */}
-            <div className="min-w-0">
-              <div className="min-h-screen flex flex-col">
-                <main id="main-content" className="min-w-0 flex-grow flex">
-                  <div className="min-w-0 flex-1">{children}</div>
-                </main>
-              </div>
-            </div>
-
-            <SiteFooter />
-          </div>
-        </div>
-
-        {/* 移动端底部 Tab 栏。`lg:hidden` 在组件内部，桌面端不占位。
-            挂在 flex 容器外，避免参与侧栏与正文的两栏布局。 */}
-        <MobileTabBar />
-
-        {/* Service Worker 注册 —— 「添加到主屏幕」与断网兜底页的接线。
-            组件本身 `return null`，不产出任何 DOM，挂在这里只是让它进客户端
-            bundle；实际注册发生在 `window.load` 之后，且只在 https 下执行，
-            本地开发不受影响（见 components/sw-register.tsx）。 */}
+        <Header />
+        <main id="main-content" className="min-w-0">
+          {children}
+        </main>
+        <SiteFooter />
         <SwRegister />
-
-        {/* 让「添加到主屏幕」的启动画面与浏览器 chrome 同色。Next 会把
-            `viewport.themeColor` 写进 <meta>；iOS 状态栏背景跟随深色画布。 */}
+        <ThemeBoundary />
       </body>
     </html>
   );

@@ -81,9 +81,9 @@ const config: Config = {
         // dark theme. `dark` deliberately stays brand ink (#1B2523): it is the text
         // colour on orange/paper buttons, not the default text colour on dark surfaces.
         gongke: {
-          muted: '#8FA398', // 灰绿 —— 深底辅助文字
+          muted: '#8FA398', // 灰绿 —— 深底辅助文字（未迁移页面）
           gray: '#3A4744', // 深灰绿 —— 深底细线与 chip 边框
-          dark: '#1B2523', // 品牌墨 —— 橙底/纸底上的文字，保持不变
+          dark: '#1B2523', // 品牌墨 —— 橙底/纸底上的文字
           accent: '#F2693C', // 品牌橙 —— 深底链接、焦点环、主操作
           paper: '#F2EEE6', // 纸白 —— 深底正文与纸色按钮
           onInk: '#F2A07F', // 暖砂 —— 墨底眉标/图标
@@ -92,8 +92,7 @@ const config: Config = {
           orange: '#F2693C', // 品牌橙
           glow: '#F2693C', // 与主强调同源，供辉光工具类使用
         },
-        // 分类色：暗底派生档，与首页 `CATEGORY_GROUPS` 四组一一对应。
-        // 这些值必须与 `data/categories.json` 的 RGB 三元组同步。
+        // 分类色：暗底派生档（未迁移页面）。
         category: {
           create: '#F2693C', // 品牌橙 —— 创作与表达
           research: '#3E9B7A', // 提亮绿 —— 检索与研究

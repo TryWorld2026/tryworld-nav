@@ -1,0 +1,372 @@
+import Link from 'next/link';
+import { asset } from '@/lib/assets';
+import {
+  friendLinks,
+  newestTools,
+  newsItems,
+  sections,
+  toolBySlug,
+  tools,
+  toolsByCategory,
+} from '@/lib/data';
+import { VERDICTS } from '@/lib/tool-verdicts';
+import { cardFromTool } from '@/lib/card-server';
+import { freshLabel } from '@/lib/card';
+import { DATA_EPOCH } from '@/lib/catalog-index';
+import { priceShortLabel } from '@/lib/pricing';
+import { formatDateShort } from '@/lib/news';
+import { HeroSearch } from './hero-search';
+
+/**
+ * 首页（2026-11-29 浅色极简版）。
+ *
+ * 页面顺序是一条阅读路径，不是一个目录：
+ *   大字 → 搜索 → 真实界面 → 本期三个选择 → 编辑判断 → 场景索引 →
+ *   工具表 → 今日资讯 → 收尾。
+ *
+ * 每一节只做一件事。工具卡不再出现 —— 首页给判断和入口，扫读交给 `/tools`。
+ */
+
+const PICKS = ['cursor', 'jimeng-ai', 'gamma'];
+const WALL = ['lovart-ai', 'cursor', 'gamma'];
+
+function Label({ no, children }: { no: string; children: React.ReactNode }) {
+  return (
+    <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+      <span className="mr-2.5 text-[#c2c2c4] tabular-nums">{no}</span>
+      {children}
+    </span>
+  );
+}
+
+function SectionHead({
+  no,
+  label,
+  title,
+  href,
+  more,
+}: {
+  no: string;
+  label: string;
+  title: string;
+  href?: string;
+  more?: string;
+}) {
+  return (
+    <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+      <div>
+        <Label no={no}>{label}</Label>
+        <h2 className="mt-3 text-[clamp(32px,3.4vw,46px)] font-semibold leading-[1.15] tracking-[-0.03em] text-foreground">
+          {title}
+        </h2>
+      </div>
+      {href && more && (
+        <Link
+          prefetch={false}
+          href={href}
+          className="shrink-0 pb-1 text-sm text-foreground/70 transition-colors hover:text-[#B8401C] md:pb-1.5"
+        >
+          {more} →
+        </Link>
+      )}
+    </div>
+  );
+}
+
+export function HomeHero() {
+  const wall = WALL.map((slug) => toolBySlug.get(slug)).filter((t): t is NonNullable<typeof t> => Boolean(t?.image));
+
+  return (
+    <section className="content-container pt-16 text-center md:pt-24 lg:pt-28">
+      <p className="inline-flex items-center gap-2 text-[13px] text-muted-foreground">
+        <span className="h-[5px] w-[5px] rounded-full bg-gongke-orange" aria-hidden="true" />
+        试界 TryWorld · 宁夏青年 AI 共创社区
+      </p>
+
+      <h1 className="mt-5 text-[clamp(54px,9.4vw,128px)] font-semibold leading-[1.02] tracking-[-0.035em]">
+        尝试<span className="-mr-[0.2em]">，</span>
+        <br className="md:hidden" />
+        即世界。
+      </h1>
+
+      <p className="mx-auto mt-6 max-w-[33em] text-balance text-base leading-[1.75] text-foreground/70 md:text-[18px]">
+        收录 <b className="font-medium text-foreground">{tools.length}</b> 件可上手的工具，写了{' '}
+        <b className="font-medium text-foreground">{Object.keys(VERDICTS).length}</b> 条编辑判断。
+        <br className="hidden sm:block" />
+        每一条都写清楚<span className="whitespace-nowrap">「不适合谁」</span> —— 按你想做的事找，不按热度排行。
+      </p>
+
+      <HeroSearch className="mx-auto mt-9 max-w-[640px]" />
+
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        <Link
+          prefetch={false}
+          href="/tools"
+          className="inline-flex h-[50px] items-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+        >
+          开始尝试 <span aria-hidden="true">→</span>
+        </Link>
+        <Link
+          prefetch={false}
+          href="/decide"
+          className="inline-flex h-[50px] items-center gap-2 rounded-full px-7 text-[15px] font-medium text-foreground ring-1 ring-inset ring-border transition-all hover:-translate-y-px hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+        >
+          帮我选一个
+        </Link>
+      </div>
+
+      <p className="mt-5 text-[13px] text-muted-foreground">
+        或从{' '}
+        <Link prefetch={false} href="/categories" className="border-b border-border pb-px transition-colors hover:border-foreground hover:text-foreground">
+          26 个场景
+        </Link>开始 ↓
+      </p>
+      <div className="mt-14 rounded-[28px] bg-muted p-3 ring-1 ring-inset ring-foreground/[0.03]">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {wall.map((t, i) => (
+            <figure
+              key={t.slug}
+              className={`overflow-hidden rounded-[18px] bg-background shadow-[0_1px_2px_rgba(11,11,12,0.06),0_12px_32px_-18px_rgba(11,11,12,0.25)] ${
+                i > 0 ? 'hidden sm:block' : ''
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={asset(t.image!)}
+                alt={`${t.name} 界面`}
+                className="aspect-[4/3] w-full object-cover object-top"
+                loading="eager"
+                decoding="async"
+              />
+            </figure>
+          ))}
+        </div>
+      </div>
+      <div className="mt-3 flex justify-between px-1 text-[12px] text-muted-foreground">
+        <span>真实界面，不是渲染图</span>
+        <span>{wall.map((t) => t.name).join(' · ')}</span>
+      </div>
+    </section>
+  );
+}
+
+export function HomePicks() {
+  const picks = PICKS.map((slug) => {
+    const tool = toolBySlug.get(slug);
+    const verdict = VERDICTS[slug];
+    if (!tool || !verdict) return null;
+    return { tool, verdict, card: cardFromTool(tool) };
+  }).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+  if (picks.length === 0) return null;
+
+  return (
+    <section className="content-container pt-24 md:pt-36">
+      <SectionHead no="01" label="Selected · 本期选择" title="这周值得动手的三件" href="/decide" more="全部判断" />
+      <div className="mt-8 border-t border-border">
+        {picks.map(({ tool, verdict, card }) => (
+          <Link
+            key={tool.slug}
+            prefetch={false}
+            href={`/tools/${tool.slug}`}
+            className="group grid grid-cols-1 gap-2 border-b border-border py-6 transition-[padding] duration-200 hover:pl-2 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-6 md:py-8"
+          >
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h3 className="text-[clamp(26px,2.9vw,40px)] font-semibold leading-tight tracking-[-0.03em] transition-colors group-hover:text-[#B8401C]">
+                  {tool.name}
+                </h3>
+                <span className="text-[15px] text-foreground/70">{tool.description}</span>
+              </div>
+              <p className="mt-1.5 max-w-[46em] text-sm leading-relaxed text-muted-foreground">{verdict.diff}</p>
+            </div>
+            <div className="text-left text-[13px] leading-[1.9] text-muted-foreground md:text-right">
+              <div>
+                <span className="text-foreground">{priceShortLabel(card.price)}</span>
+                {card.platforms && card.platforms.length > 0 && <> · {card.platforms.slice(0, 3).join(' · ')}</>}
+              </div>
+              <div>
+                {freshLabel(card.updated, DATA_EPOCH) || '已收录'}
+                <span className="ml-2 inline-block opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true">
+                  →
+                </span>
+              </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function HomeStatement() {
+  return (
+    <section className="mt-24 bg-muted py-20 text-center md:mt-36 md:py-32">
+      <div className="content-container">
+        <Label no="02">Verdicts · 编辑判断</Label>
+        <p className="mx-auto mt-6 max-w-[20em] text-balance text-[clamp(34px,4.9vw,68px)] font-semibold leading-[1.22] tracking-[-0.035em]">
+          {Object.keys(VERDICTS).length} 条判断。适合谁，也写清楚
+          <span className="underline decoration-gongke-orange decoration-[4px] underline-offset-[10px]">不适合谁</span>。
+        </p>
+        <p className="mt-8 text-sm text-foreground/70">
+          <Link prefetch={false} href="/decide" className="transition-colors hover:text-[#B8401C]">
+            看看我们怎么判断 <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function HomeScenes() {
+  const sorted = [...sections]
+    .map((s) => ({ ...s, count: toolsByCategory(s.slug).length }))
+    .sort((a, b) => b.count - a.count);
+
+  return (
+    <section className="content-container pt-24 md:pt-36">
+      <SectionHead no="03" label="Scenes · 按场景" title="从你想做的事开始" href="/categories" more="全部 26 个场景" />
+      <div className="mt-7 grid grid-cols-2 gap-x-7 md:grid-cols-4 md:gap-x-12">
+        {sorted.map((s) => (
+          <Link
+            key={s.slug}
+            prefetch={false}
+            href={`/categories/${s.slug}`}
+            className="flex items-baseline justify-between gap-3 border-b border-border py-3 text-base transition-colors hover:text-[#B8401C]"
+          >
+            <span className="min-w-0 truncate">{s.name}</span>
+            <span className="shrink-0 text-xs tabular-nums text-muted-foreground">{s.count}</span>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function HomeIndex() {
+  const rows = newestTools.slice(0, 8).map(cardFromTool);
+  const updatedLabel = DATA_EPOCH
+    ? new Date(DATA_EPOCH * 86_400_000).toISOString().slice(0, 10).replace(/-/g, '.')
+    : '—';
+
+  return (
+    <section className="content-container pt-24 md:pt-36">
+      <SectionHead no="04" label="Index · 工具索引" title="最近更新的八个" href="/tools" more={`全部 ${tools.length} 个工具`} />
+
+      <div className="mt-7 border-t border-border">
+        <div className="hidden grid-cols-[30px_minmax(0,220px)_minmax(0,1fr)_100px_150px_64px] gap-5 border-b border-border py-3 text-[11px] uppercase tracking-[0.08em] text-muted-foreground md:grid">
+          <span />
+          <span>工具</span>
+          <span>一句话</span>
+          <span>价格</span>
+          <span>平台</span>
+          <span className="text-right">更新</span>
+        </div>
+
+        {rows.map((r) => {
+          const free = r.price === 'fully-free' || r.price === 'open-source';
+          return (
+            <Link
+              key={r.slug}
+              prefetch={false}
+              href={`/tools/${r.slug}`}
+              className="grid grid-cols-[26px_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1 border-b border-border py-4 transition-colors hover:bg-muted/60 md:grid-cols-[30px_minmax(0,220px)_minmax(0,1fr)_100px_150px_64px] md:gap-5"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={r.icon} alt="" width={26} height={26} loading="lazy" decoding="async" className="row-start-1 h-[26px] w-[26px] object-contain md:row-auto" />
+              <span className="row-start-1 truncate text-[19px] font-semibold tracking-[-0.02em] md:row-auto">{r.name}</span>
+              <span className="col-span-2 truncate text-sm text-muted-foreground md:col-auto">{r.description}</span>
+              <span className={`text-[13px] ${free ? 'text-accent' : 'text-foreground/70'}`}>{priceShortLabel(r.price)}</span>
+              <span className="hidden truncate text-xs text-muted-foreground md:block">
+                {r.platforms && r.platforms.length > 0 ? r.platforms.slice(0, 3).join(' · ') : '—'}
+              </span>
+              <span className="col-start-3 row-start-3 text-right text-xs tabular-nums text-muted-foreground md:col-auto md:row-auto">
+                {freshLabel(r.updated, DATA_EPOCH) || '—'}
+              </span>
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted-foreground">
+        <span>
+          8 / {tools.length} · 数据更新至 {updatedLabel}
+        </span>
+        <Link prefetch={false} href="/tools" className="inline-flex items-center gap-2 text-sm text-foreground transition-colors hover:text-[#B8401C]">
+          浏览全部 <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export function HomeNews() {
+  const items = newsItems.slice(0, 3);
+  if (items.length === 0) return null;
+
+  return (
+    <section className="content-container pt-24 md:pt-36">
+      <SectionHead no="05" label="Daily · 今日资讯" title="AIHOT 今天在讨论什么" href="/news" more="进入资讯频道" />
+      <div className="mt-7 grid gap-10 md:grid-cols-3 md:gap-12">
+        {items.map((it) => (
+          <a
+            key={it.id}
+            href={it.originalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group block"
+          >
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
+              <span className="text-[#B8401C]">{it.categoryLabel}</span>
+              <span aria-hidden="true">·</span>
+              <span>{formatDateShort(it.publishedAt)}</span>
+              <span aria-hidden="true">·</span>
+              <span className="min-w-0 truncate">{it.source}</span>
+            </div>
+            <h3 className="mt-3 text-[clamp(18px,1.6vw,22px)] font-semibold leading-[1.5] tracking-[-0.02em] transition-colors group-hover:text-[#B8401C]">
+              {it.title}
+            </h3>
+            <p className="mt-2.5 line-clamp-3 text-sm leading-[1.75] text-muted-foreground">{it.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function HomeCloser() {
+  return (
+    <section className="mt-24 bg-[#0B0B0C] py-24 text-center text-white md:mt-36 md:py-32">
+      <div className="content-container">
+        <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-white/45">Explore by trying</span>
+        <h2 className="mx-auto mt-5 max-w-[18em] text-balance text-[clamp(40px,6vw,84px)] font-semibold leading-[1.08] tracking-[-0.04em]">
+          从你想做的事开始。
+        </h2>
+        <p className="mx-auto mt-5 max-w-[32em] text-[16px] leading-relaxed text-white/60">
+          {tools.length} 个工具在那里。选一个，动手，比收藏一百个更有用。
+        </p>
+        <Link
+          prefetch={false}
+          href="/tools"
+          className="mt-8 inline-flex h-[52px] items-center gap-2 rounded-full bg-white px-7 text-[15px] font-medium text-foreground transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0B0C]"
+        >
+          开始尝试 <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+export function HomeFriendLinks() {
+  if (friendLinks.length === 0) return null;
+  return (
+    <div className="content-container mt-14 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+      <span>友情链接</span>
+      {friendLinks.map((l) => (
+        <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-foreground">
+          {l.name}
+        </a>
+      ))}
+    </div>
+  );
+}
