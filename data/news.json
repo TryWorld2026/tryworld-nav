@@ -858,19 +858,6 @@
     "reason": "用户实测记录了本地跑通 Mirobody 的完整流程，也包括扫描页漏读、LOINC 编码对不上和 2B 模型答错的细节，可作本地部署健康数据工作流的参考。"
   },
   {
-    "id": "ikpixx0j7414se1f6lww2csek",
-    "title": "Lean 与 Mathlib 社区确认 Levent Alpöge 黎曼猜想证明正确",
-    "originalTitle": "Lean and Mathlib community officially confirms Levent Alpöge's proof of the Riemann hypothesis is correct",
-    "summary": "Lean 与 Mathlib 社区发表声明，确认斯坦福数学家 Levent Alpöge 的黎曼猜想证明正确。Alpöge 于 2026 年 11 月 20 日以 1700 万行 Lean 代码发布该证明，数十人独立运行得到相同结果，且验证程序被设计为可证明不会接受有缺陷的证明。",
-    "source": "The Decoder：AI News（RSS）",
-    "originalUrl": "https://the-decoder.com/lean-and-mathlib-community-officially-confirms-levent-alpoges-proof-of-the-riemann-hypothesis-is-correct/",
-    "aihotUrl": "https://aihot.news/items/ikpixx0j7414se1f6lww2csek",
-    "publishedAt": "2026-11-22T11:08:31.000Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": "社区正式确认与代码验证细节都写得很具体，读者可以了解这道数学难题如何以 Lean 形式被独立核验。"
-  },
-  {
     "id": "r7kb35fpdwc1m2iqsmd310tdj",
     "title": "OpenAI 提议以困惑度作为行业共享指标并公开内部预训练测量数据",
     "originalTitle": "Perplexity and Intelligence",
