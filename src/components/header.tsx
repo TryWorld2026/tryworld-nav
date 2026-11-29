@@ -17,7 +17,7 @@ import { useModKey } from '@/lib/use-mod-key';
  */
 
 const LINK_CLASS =
-  'text-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4';
+  'py-2 text-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4';
 
 const MOBILE_LINK_CLASS =
   'flex items-baseline justify-between border-b border-border py-4 text-2xl font-medium tracking-tight text-foreground';
@@ -95,6 +95,7 @@ export function Header() {
               <Link
                 prefetch={false}
                 href="/favorites"
+                aria-label="我的收藏"
                 className="hidden h-9 items-center rounded-full px-3 text-sm text-foreground/70 transition-colors hover:bg-muted hover:text-foreground md:inline-flex"
               >
                 收藏
@@ -104,7 +105,7 @@ export function Header() {
                 onClick={() => openPalette(true)}
                 aria-label="搜索 AI 工具"
                 aria-keyshortcuts="Meta+K Control+K"
-                className="grid h-9 w-9 place-items-center rounded-full text-foreground/70 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="grid h-11 w-11 place-items-center rounded-full md:h-9 md:w-9 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Search className="h-[17px] w-[17px]" aria-hidden="true" />
               </button>
@@ -112,7 +113,7 @@ export function Header() {
                 type="button"
                 onClick={() => setMenuOpen(true)}
                 aria-label="打开导航菜单"
-                className="grid h-9 w-9 place-items-center rounded-full text-foreground/70 transition-colors hover:bg-muted hover:text-foreground md:hidden"
+                className="grid h-11 w-11 place-items-center rounded-full md:h-9 md:w-9 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground md:hidden"
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -134,7 +135,7 @@ export function Header() {
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="关闭导航菜单"
-              className="grid h-9 w-9 place-items-center rounded-full text-foreground/70 hover:bg-muted"
+              className="grid h-11 w-11 place-items-center rounded-full md:h-9 md:w-9 text-foreground/70 hover:bg-muted"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>

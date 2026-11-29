@@ -102,6 +102,7 @@ export function HomeHero() {
         <Link
           prefetch={false}
           href="/tools"
+          data-testid="hero-tools-cta"
           className="inline-flex h-[50px] items-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
         >
           开始尝试 <span aria-hidden="true">→</span>
@@ -109,6 +110,7 @@ export function HomeHero() {
         <Link
           prefetch={false}
           href="/decide"
+          data-testid="hero-decide-cta"
           className="inline-flex h-[50px] items-center gap-2 rounded-full px-7 text-[15px] font-medium text-foreground ring-1 ring-inset ring-border transition-all hover:-translate-y-px hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
         >
           帮我选一个
@@ -293,7 +295,7 @@ export function HomeIndex() {
           8 / {tools.length} · 数据更新至 {updatedLabel}
         </span>
         <Link prefetch={false} href="/tools" className="inline-flex items-center gap-2 text-sm text-foreground transition-colors hover:text-[#B8401C]">
-          浏览全部 <span aria-hidden="true">→</span>
+          浏览全部 {tools.length} 个工具 <span aria-hidden="true">→</span>
         </Link>
       </div>
     </section>
@@ -350,7 +352,7 @@ export function HomeCloser() {
           href="/tools"
           className="mt-8 inline-flex h-[52px] items-center gap-2 rounded-full bg-white px-7 text-[15px] font-medium text-foreground transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0B0C]"
         >
-          开始尝试 <span aria-hidden="true">→</span>
+          进入工具目录 <span aria-hidden="true">→</span>
         </Link>
       </div>
     </section>

@@ -139,16 +139,15 @@ const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '�
  * `bar` 是卡片左侧 2px 色条，`text` 是徽章文字，`wash` 是徽章底色。
  */
 const NEWS_TONES: Record<string, { bar: string; text: string; wash: string }> = {
-  'ai-products': { bar: '#3E9B7A', text: '#3E9B7A', wash: 'rgba(62, 155, 122, 0.12)' },
-  'ai-models': { bar: '#F2EEE6', text: '#F2EEE6', wash: 'rgba(242, 238, 230, 0.08)' },
-  industry: { bar: '#B54826', text: '#F2A07F', wash: 'rgba(181, 72, 38, 0.14)' },
-  tip: { bar: '#F2693C', text: '#F2A07F', wash: 'rgba(242, 105, 60, 0.14)' },
-  paper: { bar: '#8FA398', text: '#8FA398', wash: 'rgba(143, 163, 152, 0.12)' },
-  opinion: { bar: '#3E9B7A', text: '#3E9B7A', wash: 'rgba(62, 155, 122, 0.12)' },
+  'ai-products': { bar: '#1C7A5E', text: '#1C7A5E', wash: 'rgba(28, 122, 94, 0.10)' },
+  'ai-models': { bar: '#0B0B0C', text: '#0B0B0C', wash: 'rgba(11, 11, 12, 0.06)' },
+  industry: { bar: '#A83A1A', text: '#A83A1A', wash: 'rgba(168, 58, 26, 0.10)' },
+  tip: { bar: '#F2693C', text: '#B8401C', wash: 'rgba(242, 105, 60, 0.10)' },
+  paper: { bar: '#6B6B70', text: '#5F6A62', wash: 'rgba(107, 107, 112, 0.08)' },
+  opinion: { bar: '#1C7A5E', text: '#1C7A5E', wash: 'rgba(28, 122, 94, 0.10)' },
 };
 
-/** `category` 为 null 时的回退色——用暗底线与次级文字，不抢已着色分类的注意力。 */
-const FALLBACK_TONE = { bar: '#3A4744', text: '#8FA398', wash: 'rgba(143, 163, 152, 0.08)' };
+const FALLBACK_TONE = { bar: '#6B6B70', text: '#6B6B70', wash: 'rgba(107, 107, 112, 0.08)' };
 
 /** 分类色；未知 slug 与 null 一律回退到 `FALLBACK_TONE`。 */
 export function categoryTone(category: string | null | undefined): {

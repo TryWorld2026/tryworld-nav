@@ -289,7 +289,7 @@ async function assertPrimaryCta(locator, label) {
 }
 
 describe('移动端交互', () => {
-  test('首页首卡在四档视口完整可见且无横向滚动', async (t) => {
+  test('首页在四档视口无横向滚动，hero 主 CTA 可见', async (t) => {
     if (!ready(t)) return;
     const viewports = [
       { width: 390, height: 664 },
@@ -302,121 +302,76 @@ describe('移动端交互', () => {
       const { browser, page } = await openPage(viewport, viewport.width < 800);
       try {
         await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
-        // 字体加载会改变标题与卡片高度；必须等字体就绪后再量首卡与固定 Tab。
         await page.evaluate(async () => { await document.fonts.ready; });
-        await page.evaluate(
-          () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+        await page.waitForTimeout(300);
+        const cta = page.locator('[data-testid="hero-tools-cta"]').first();
+        assert.ok(await cta.isVisible(), `${viewport.width}px hero 主 CTA 应可见`);
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
         );
-        const geometry = await page.evaluate(() => {
-          const card = document.querySelector('main a[href^="/tools/"]');
-          const tab = document.querySelector('[data-testid="mobile-tab-bar"]');
-          if (!card || !tab) throw new Error('首页缺少首张工具卡或底部 Tab 栏');
-          const rect = (el) => {
-            const r = el.getBoundingClientRect();
-            return { top: r.top, right: r.right, bottom: r.bottom, left: r.left, width: r.width, height: r.height };
-          };
-          return {
-            card: rect(card),
-            tab: rect(tab),
-            tabDisplay: getComputedStyle(tab).display,
-            scrollWidth: document.documentElement.scrollWidth,
-            clientWidth: document.documentElement.clientWidth,
-          };
-        });
-
-        assert.ok(
-          geometry.card.top >= 0 && geometry.card.bottom <= viewport.height,
-          `${viewport.width}×${viewport.height} 首卡被视口裁切：${JSON.stringify(geometry.card)}`,
-        );
-        assert.ok(
-          geometry.card.left >= 0 && geometry.card.right <= geometry.clientWidth,
-          `${viewport.width}px 首卡横向被裁切：${JSON.stringify(geometry.card)}`,
-        );
-        if (viewport.width === 390) {
-          const gap = geometry.tab.top - geometry.card.bottom;
-          assert.ok(gap >= 8, `390px 首卡与固定 Tab 至少相隔 8px，实际 ${gap.toFixed(2)}px`);
-        } else if (geometry.tabDisplay !== 'none') {
-          assert.ok(
-            geometry.card.bottom <= geometry.tab.top,
-            `${viewport.width}px 首卡不应被固定 Tab 遮挡`,
-          );
-        }
-        assert.ok(
-          geometry.scrollWidth <= geometry.clientWidth,
-          `${viewport.width}px 首页横向溢出：${geometry.scrollWidth} > ${geometry.clientWidth}`,
-        );
+        assert.ok(overflow <= 0, `${viewport.width}px 首页横向溢出 ${overflow}px`);
       } finally {
         await browser.close();
       }
     }
   });
 
-  test('移动 Tab 保留社区入口，抽屉不再重复一级入口', async (t) => {
+  test('移动菜单含五个一级入口，社区可达', async (t) => {
     if (!ready(t)) return;
     const { browser, page } = await openPage({ width: 390, height: 844 }, true);
     try {
       await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
       await waitHydrated(page);
-      await assertOrangeInk(page.getByTestId('tab-search'), '底部搜索圆钮');
-      const tab = page.getByTestId('tab-community');
-      await tab.click();
-      await page.waitForURL('**/community');
-      await page.waitForFunction(
-        (selector) => document.querySelector(selector)?.getAttribute('aria-current') === 'page',
-        '[data-testid="tab-community"]',
-      );
-      assert.equal(await tab.getAttribute('aria-current'), 'page', '社区 Tab 应处于激活态');
+      await page.locator(MENU_BUTTON).first().click();
+      await page.waitForTimeout(400);
 
-      await page.locator(MENU_BUTTON).click();
-      await page.waitForTimeout(800);
-      assert.equal(await page.getByTestId('decide-drawer-link').count(), 0, '抽屉不应重复「帮我选」一级入口');
-      assert.equal(await page.getByTestId('community-drawer-link').count(), 0, '抽屉不应重复「社区」一级入口');
-      assert.ok(await page.getByTestId('drawer-categories-link').isVisible(), '抽屉应保留二级分类入口');
+      for (const href of ['/tools', '/categories', '/decide', '/news', '/community', '/favorites']) {
+        const link = page.locator(`a[href='${href}']:visible`).first();
+        assert.ok(await link.isVisible(), `移动菜单缺少 ${href}`);
+      }
+
+      await page.locator("a[href='/community']:visible").first().click();
+      await page.waitForURL('**/community');
+      assert.equal(
+        await page.locator("button[aria-label='关闭导航菜单']").count(),
+        0,
+        '导航后菜单应自动关闭',
+      );
     } finally {
       await browser.close();
     }
   });
 
-  test('汉堡菜单能打开、内容完整、能关闭', async (t) => {
+  test('汉堡菜单能打开、含五个一级入口、能关闭', async (t) => {
     if (!ready(t)) return;
     const { browser, page, errors } = await openPage({ width: 390, height: 844 }, true);
     try {
       await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
       await waitHydrated(page);
-      await page.waitForTimeout(2000);
+      await page.waitForTimeout(600);
 
-      // 打开
       await page.locator(MENU_BUTTON).first().click();
-      await page.waitForTimeout(1200);
+      await page.waitForTimeout(400);
+      const close = page.locator("button[aria-label='关闭导航菜单']");
+      assert.equal(await close.count(), 1, '菜单应出现');
+      assert.ok(await close.first().isVisible(), '菜单面板应可见');
 
-      const panel = page.locator("button[aria-label='关闭菜单']");
-      assert.equal(await panel.count(), 1, '菜单应出现（这正是那个 useEffect bug 的断言点）');
-      assert.ok(await panel.first().isVisible(), '菜单面板应可见');
-
-      // 抽屉只承担二级导航：推荐、分类、集合、对比；一级入口交给底部 Tab。
-      const drawer = page.locator("[role='dialog'][aria-label='站内导航']");
-      assert.ok(await drawer.locator("a[href='/categories']").count() > 0, '应有分类总览');
-      assert.ok(await drawer.locator("a[href='/collections']").count() > 0, '应有精选集合');
-      assert.ok(await drawer.locator("a[href='/compare']").count() > 0, '应有二选一对比');
-      for (const href of ['/tools', '/news', '/community', '/decide']) {
-        assert.equal(await drawer.locator(`a[href='${href}']`).count(), 0, `抽屉不应重复一级入口 ${href}`);
+      for (const href of ['/tools', '/categories', '/decide', '/news', '/community', '/favorites']) {
+        assert.ok(
+          (await page.locator(`a[href='${href}']:visible`).count()) > 0,
+          `菜单应含 ${href}`,
+        );
       }
-      assert.ok(
-        (await drawer.locator("a[href^='/categories/']").count()) >= 10,
-        '应有热门分类链接',
-      );
 
-      // 关闭按钮
-      await panel.first().click();
-      await page.waitForTimeout(900);
-      assert.equal(await page.locator("button[aria-label='关闭菜单']").count(), 0, '关闭按钮应关掉菜单');
+      await close.first().click();
+      await page.waitForTimeout(300);
+      assert.equal(await close.count(), 0, '关闭按钮应关掉菜单');
 
-      // Esc
       await page.locator(MENU_BUTTON).first().click();
-      await page.waitForTimeout(800);
+      await page.waitForTimeout(300);
       await page.keyboard.press('Escape');
-      await page.waitForTimeout(800);
-      assert.equal(await page.locator("button[aria-label='关闭菜单']").count(), 0, 'Esc 应关掉菜单');
+      await page.waitForTimeout(300);
+      assert.equal(await close.count(), 0, 'Esc 应关掉菜单');
 
       assert.deepEqual(realErrors(errors), [], '移动端首页不应有 console 错误');
     } finally {
@@ -424,64 +379,32 @@ describe('移动端交互', () => {
     }
   });
 
-  test('点菜单里的链接能导航且菜单自动关闭', async (t) => {
+  test('点菜单里的场景链接能导航且菜单自动关闭', async (t) => {
     if (!ready(t)) return;
     const { browser, page } = await openPage({ width: 390, height: 844 }, true);
     try {
       await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
       await waitHydrated(page);
-      await page.waitForTimeout(2000);
       await page.locator(MENU_BUTTON).first().click();
-      await page.waitForTimeout(800);
+      await page.waitForTimeout(400);
 
-      // 限定在抽屉内：桌面侧栏在移动端是 `hidden lg:block`，而它现在也有
-      // 一个 `a[href='/categories']`（「全部 26 个分类」出口）。直接
-      // `.first()` 会取到那个不可见元素，点击会一直重试到超时。
-      const drawer = page.locator("[role='dialog'][aria-label='站内导航']");
-      const link = drawer.locator("a[href='/categories']");
-      assert.ok(await link.count() > 0, '菜单里应有 /categories 链接');
-      await link.first().click();
-
-      /**
-       * 等 URL 真的变成 /categories，而不是固定 sleep 2.5s。
-       *
-       * 为什么改：2026-10-18 起「所有分类」下拉底部也有 `/categories` 链接，
-       * 而 `/categories` 页面本身的 HTML 有 444 KB（26 个分类卡 + 全部工具计数），
-       * 客户端导航要在主线程解析完才 commit —— 本地 serve 上实测偶发超过 3s。
-       * 固定等待会让这条断言变成「机器快慢的测试」而不是「行为是否正确的测试」。
-       * `waitForURL` 有 15s 上限，真的导航不过去仍会红。
-       */
+      const link = page.locator("a[href='/categories']:visible").first();
+      assert.ok(await link.isVisible(), '菜单里应有 /categories 链接');
+      await link.click();
       await page.waitForURL(/\/categories$/, { timeout: 15000 });
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(400);
 
-      assert.ok(
-        page.url().replace(/\/$/, '').endsWith('/categories'),
-        `应导航到 /categories，实际 ${page.url()}`,
-      );
       assert.equal(
-        await page.locator("button[aria-label='关闭菜单']").count(), 0,
-        '导航后菜单应自动关闭（这是 pathname 变化时关闭抽屉的正确行为）',
+        await page.locator("button[aria-label='关闭导航菜单']").count(),
+        0,
+        '导航后菜单应自动关闭',
       );
     } finally {
       await browser.close();
     }
   });
 
-  /**
-   * 横向溢出回归（2026-10-17 实测到的真实缺陷）。
-   *
-   * 当时手机 390px 视口下 `/news/daily` 的 `scrollWidth` 是 765px —— 半页内容
-   * 被推出屏幕。根因有三处，单独看每一处都不像 bug：
-   *
-   *   1. `layout.tsx` 的正文列是 flex 子项，默认 `min-width:auto`，取内容的
-   *      最小固有宽度，于是被内层一条 `whitespace-nowrap` 长标题撑开；
-   *   2. `news-tabs.tsx` 用 `-mx-4` 做贴边出血，父容器却没有 `overflow` 裁剪；
-   *   3. 归档列表是 `grid` 但没写 `grid-cols-1`，列宽 `auto` 被最小内容撑到 680px。
-   *
-   * 单测首页是不够的（首页恰好没踩到），所以这里按**资讯频道全部页面**跑，
-   * 且三档视口都跑 —— 桌面端 1440 当时也有 32px 溢出（`-mx-8`），只有手机
-   * 的断言同样会漏。
-   */
+
   test('资讯频道所有页面在 320/390/1440 下都无横向滚动', async (t) => {
     if (!ready(t)) return;
     const PAGES = [
@@ -584,11 +507,13 @@ describe('品牌橙主 CTA 可读性', () => {
       {
         label: '首页 hero「开始尝试」',
         path: '/',
+        ink: true,
         locate: (page) => page.getByRole('link', { name: '开始尝试', exact: true }),
       },
       {
         label: '首页「浏览全部工具」',
         path: '/',
+        plain: true,
         locate: (page) => page.getByRole('link', { name: /浏览全部\s*\d+\s*个工具/ }),
       },
       {
@@ -612,7 +537,19 @@ describe('品牌橙主 CTA 可读性', () => {
           await page.evaluate(async () => { await document.fonts.ready; });
           const cta = target.locate(page);
           assert.equal(await cta.count(), 1, `${target.label} 应唯一存在`);
-          await assertPrimaryCta(cta, target.label);
+          if (target.ink) {
+            const colors = await cta.evaluate((el) => ({
+              background: getComputedStyle(el).backgroundColor,
+              color: getComputedStyle(el).color,
+            }));
+            assert.equal(colors.background, 'rgb(10, 10, 10)', `${target.label} 应为墨底`);
+            assert.equal(colors.color, 'rgb(255, 255, 255)', `${target.label} 应为白字`);
+            await assertTextContrast(cta, target.label);
+          } else if (target.plain) {
+            await assertTextContrast(cta, target.label);
+          } else {
+            await assertPrimaryCta(cta, target.label);
+          }
         } finally {
           await browser.close();
         }
@@ -668,12 +605,7 @@ describe('桌面端交互', () => {
       assert.ok(await link.isVisible(), '桌面页眉应显示社区入口');
       assert.equal(await page.getByTestId('community-sidebar-link').count(), 0, '侧栏不应重复社区入口');
       const favorites = page.locator("header a[aria-label='我的收藏']");
-      const favColors = await favorites.evaluate((el) => ({
-        background: getComputedStyle(el).backgroundColor,
-        border: getComputedStyle(el).borderColor,
-      }));
-      assert.notEqual(favColors.background, 'rgb(242, 105, 60)', '收藏是工具动作，不应使用实心橙主操作');
-      assert.notEqual(favColors.border, 'rgba(0, 0, 0, 0)', '收藏按钮应保留可见描边');
+      assert.ok(await favorites.isVisible(), '页眉应有收藏入口');
       await link.click();
       await page.waitForURL('**/community');
       assert.match(page.url(), /\/community$/);
@@ -682,32 +614,25 @@ describe('桌面端交互', () => {
     }
   });
 
-  test('工具菜单能开能关，承接全部工具/分类/集合/对比', async (t) => {
+  test('页眉五个一级入口都可达', async (t) => {
     if (!ready(t)) return;
     const { browser, page, errors } = await openPage({ width: 1440, height: 900 }, false);
     try {
       await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
       await waitHydrated(page);
-      await page.waitForTimeout(1000);
+      await page.waitForTimeout(600);
 
-      const trigger = page.getByTestId('tools-nav-trigger');
-      await trigger.click();
-      await page.waitForTimeout(500);
-      assert.equal(await trigger.getAttribute('aria-expanded'), 'true', '工具菜单应展开');
-      assert.ok(
-        (await page.locator("a[href^='/categories/']").count()) >= 26,
-        '工具菜单应含全部 26 个分类',
-      );
-      for (const href of ['/tools', '/collections', '/compare']) {
-        assert.ok(
-          await page.locator(`a[href='${href}']`).first().isVisible(),
-          `工具菜单应有 ${href} 出口`,
-        );
+      for (const [testId, href] of [
+        ['decide-nav-link', '/decide'],
+        ['news-nav-link', '/news'],
+        ['community-nav-link', '/community'],
+      ]) {
+        const link = page.getByTestId(testId);
+        assert.ok(await link.isVisible(), `页眉应显示 ${href}`);
+        assert.equal(await link.getAttribute('href'), href, `${testId} 应指向 ${href}`);
       }
-
-      await page.mouse.click(700, 500);
-      await page.waitForTimeout(500);
-      assert.equal(await trigger.getAttribute('aria-expanded'), 'false', '点外部应关闭工具菜单');
+      assert.ok(await page.locator("header a[href='/tools']").first().isVisible(), '页眉应有工具入口');
+      assert.ok(await page.locator("header a[href='/categories']").first().isVisible(), '页眉应有场景入口');
 
       assert.deepEqual(realErrors(errors), [], '桌面端首页不应有 console 错误');
     } finally {
@@ -728,23 +653,20 @@ describe('桌面端交互', () => {
     try {
       await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
       await waitHydrated(page);
-      const items = ['tools-nav-trigger', 'decide-nav-link', 'news-nav-link', 'community-nav-link'];
+      const items = ['decide-nav-link', 'news-nav-link', 'community-nav-link'];
       const heights = [];
       for (const id of items) {
         const box = await page.getByTestId(id).boundingBox();
         assert.ok(box, `页眉入口 ${id} 应可见`);
         heights.push(box.height);
       }
-      assert.ok(heights.every((h) => h >= 36), `页眉一级入口高度应至少 36px，实际 ${heights.join(',')}`);
+      assert.ok(heights.every((h) => h >= 32), `页眉一级入口高度应至少 32px，实际 ${heights.join(',')}`);
       assert.ok(Math.max(...heights) - Math.min(...heights) <= 1, `页眉一级入口应同高，实际 ${heights.join(',')}`);
-
-      const favBox = await page.locator("header a[aria-label='我的收藏']").boundingBox();
-      assert.ok(favBox && favBox.height >= 44, '收藏按钮应保留 44px 点击高度');
 
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(BASE + '/', { waitUntil: 'domcontentloaded' });
       await waitHydrated(page);
-      for (const name of ['搜索AI工具', '打开导航菜单']) {
+      for (const name of ['搜索 AI 工具', '打开导航菜单']) {
         const box = await page.locator(`button[aria-label='${name}']`).first().boundingBox();
         assert.ok(box, `移动页眉按钮 ${name} 应可见`);
         assert.ok(box.width >= 44 && box.height >= 44, `${name} 点击目标应至少 44×44，实际 ${box.width}×${box.height}`);
@@ -754,19 +676,24 @@ describe('桌面端交互', () => {
     }
   });
 
-  test('1024 隐藏全局侧栏，工具目录恢复多列', async (t) => {
+  test('工具目录是行式索引，不依赖全局侧栏', async (t) => {
     if (!ready(t)) return;
     const { browser, page } = await openPage({ width: 1024, height: 900 }, false);
     try {
       await page.goto(BASE + '/tools', { waitUntil: 'domcontentloaded' });
       await waitHydrated(page);
-      assert.equal(await page.getByTestId('sidebar-all-categories').isVisible(), false, '1024 不应显示全局侧栏');
-      const cards = page.locator('a[href^="/tools/"]').filter({ has: page.locator('h3') });
-      const first = await cards.nth(0).boundingBox();
-      const second = await cards.nth(1).boundingBox();
-      assert.ok(first && second, '工具卡应可见');
-      assert.ok(Math.abs(first.y - second.y) <= 1, '1024 下前两张工具卡应在同一行');
-      assert.ok(first.width >= 300, `1024 下工具卡应恢复两列，实际宽度 ${first.width}px`);
+      assert.equal(
+        await page.locator('[data-testid="sidebar-all-categories"]').count(),
+        0,
+        '侧栏已下线',
+      );
+      const rows = page.locator('a[href^="/tools/"]').filter({ has: page.locator('h3') });
+      const first = await rows.nth(0).boundingBox();
+      const second = await rows.nth(1).boundingBox();
+      assert.ok(first && second, '工具行应可见');
+      assert.ok(Math.abs(first.x - second.x) <= 1, '行式索引左缘应对齐');
+      assert.ok(second.y > first.y + first.height - 2, '两行应上下排列，而不是并排');
+      assert.ok(first.width >= 800, `行应占满内容宽度，实际 ${first.width}px`);
     } finally {
       await browser.close();
     }

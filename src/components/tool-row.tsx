@@ -33,9 +33,9 @@ export function ToolRow({ tool }: { tool: CardTool }) {
         decoding="async"
         className="row-start-1 h-[26px] w-[26px] object-contain md:row-auto"
       />
-      <span className="row-start-1 truncate text-[19px] font-semibold tracking-[-0.02em] md:row-auto">
+      <h3 className="row-start-1 truncate text-[19px] font-semibold tracking-[-0.02em] md:row-auto">
         {tool.name}
-      </span>
+      </h3>
       <span className="col-span-2 truncate text-sm text-muted-foreground md:col-auto">{tool.description}</span>
       <span className={`text-[13px] ${free ? 'text-accent' : 'text-foreground/70'}`}>
         {priceShortLabel(tool.price)}

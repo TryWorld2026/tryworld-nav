@@ -32,11 +32,17 @@ export function SiteFooter() {
             <Link prefetch={false} href="/decide" className="transition-colors hover:text-foreground">
               怎么选
             </Link>
-            <Link prefetch={false} href="/news" className="transition-colors hover:text-foreground">
+            <Link prefetch={false} href="/news" data-testid="news-footer-link" className="transition-colors hover:text-foreground">
               资讯
             </Link>
-            <Link prefetch={false} href="/community" className="transition-colors hover:text-foreground">
+            <Link prefetch={false} href="/community" data-testid="community-footer-link" className="transition-colors hover:text-foreground">
               社区
+            </Link>
+            <Link prefetch={false} href="/collections" className="transition-colors hover:text-foreground">
+              精选集合
+            </Link>
+            <Link prefetch={false} href="/favorites" className="transition-colors hover:text-foreground">
+              收藏
             </Link>
             <Link prefetch={false} href="/about" className="transition-colors hover:text-foreground">
               关于

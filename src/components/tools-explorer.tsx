@@ -406,7 +406,7 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
           <input
             value={filter.q}
             onChange={(e) => update({ q: e.target.value }, false)}
-            placeholder="搜工具、场景，或直接说你想做什么"
+            placeholder="搜索工具名称、简介，或直接说你想做什么"
             aria-label="搜索工具名称、简介或分类"
             className="h-[58px] w-full rounded-full bg-muted pl-12 pr-12 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:bg-background focus-visible:ring-1 focus-visible:ring-foreground"
           />
