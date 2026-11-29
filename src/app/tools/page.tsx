@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { ToolsExplorer } from '@/components/tools-explorer';
-import { PageHeader } from '@/components/page-header';
-import { allCategories, extrasBySlug, tags, tools } from '@/lib/data';
+import { allCategories, tags, tools } from '@/lib/data';
 import { canonical } from '@/lib/canonical';
 import { withOg } from '@/lib/og';
 
@@ -16,29 +15,34 @@ export const metadata: Metadata = withOg(
 );
 
 /**
- * Statically exported — the filter state comes from the URL on the client (see
- * `ToolsExplorer`), so this component takes no `searchParams`. That is what
- * keeps `/tools?q=…` working on a host with no server behind it.
+ * `/tools`（2026-11-29 浅色极简版）。
  *
- * 2026-10-22：这个页面**不再向客户端序列化任何工具数据**。
+ * 页面只做一件事：让人在 2081 条里快速收窄到一条。头部是标题与搜索，
+ * 中间是筛选条，下面是可扫读的索引行 —— 不再有常驻左栏，也不再铺卡片墙。
  *
- * 上一版把 2081 个 `Tool` 瘦身后传下去（去掉 `image`/`variant`/`link`），
- * HTML 仍有 1.16 MB。现在 `ToolsExplorer` 自己从 `data/search-index.json`
- * 解出 `CATALOG_INDEX` 取数 —— 那份索引本来就要下发做搜索（br 59 KB），
- * 于是同一份数据不再付两次钱，这个页面交给客户端的只剩 26 个分类与 9 个标签
- * （约 6 KB）。
- *
- * 代价是 `ToolsExplorer` 的 props 变了，服务端**只**传筛选器自己的 UI 数据。
+ * 筛选状态仍然全部走 URL（`ToolsExplorer`），所以这个页面不接 `searchParams`，
+ * 静态导出下 `?q=…` 照旧可用。
  */
 export default function ToolsPage() {
   return (
-    <div className="content-container space-y-7 py-8 md:py-10">
-      <PageHeader
-        eyebrow="工具目录"
-        title="全部工具"
-        description={`共收录 ${tools.length} 个 AI 工具与智能体，覆盖 ${allCategories.length} 个分类。按分类、标签、价格或平台筛选，也可以按最近更新排序。`}
-      />
-      <ToolsExplorer categories={allCategories} tags={tags} />
-    </div>
+    <main className="content-container">
+      <div className="pt-14 md:pt-24">
+        <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+          <span className="mr-2.5 tabular-nums text-[#c2c2c4]">01</span>
+          Index · 工具索引
+        </span>
+        <h1 className="mt-3 text-[clamp(48px,6.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.04em]">
+          全部工具
+        </h1>
+        <p className="mt-4 max-w-[40em] text-[17px] leading-[1.7] text-foreground/70">
+          {tools.length} 个 AI 工具与智能体，{allCategories.length} 个场景。每一行都是可比较的事实：
+          价格、平台、最后更新，点进去还有一条写清楚「不适合谁」的编辑判断。
+        </p>
+      </div>
+
+      <div className="mt-11 pb-10">
+        <ToolsExplorer categories={allCategories} tags={tags} />
+      </div>
+    </main>
   );
 }

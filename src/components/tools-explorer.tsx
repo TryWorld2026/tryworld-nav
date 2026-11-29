@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
-import { TOOL_GRID, ToolMiniCard } from './tool-card';
+import { ToolRow, ToolRowHead } from './tool-row';
 import { CategoryIcon } from './category-icon';
 import { FacetPanel } from './facet-rail';
 import { FilterMenus } from './filter-menus';
 import { FilterSheet } from './filter-sheet';
-import { Button } from './ui/button';
 import { rgb } from '@/lib/utils';
 import {
   buildFilter,
@@ -401,22 +400,22 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
             （见 `header.tsx` 的 keydown），标在这里会承诺「按 / 聚焦这个框」。 */}
         <div className="relative">
           <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+            className="pointer-events-none absolute left-5 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-muted-foreground"
             aria-hidden="true"
           />
           <input
             value={filter.q}
             onChange={(e) => update({ q: e.target.value }, false)}
-            placeholder="搜索工具名称、简介，或直接说你想做什么…"
+            placeholder="搜工具、场景，或直接说你想做什么"
             aria-label="搜索工具名称、简介或分类"
-            className="h-12 w-full rounded-md border border-border bg-background pl-10 pr-12 text-base outline-none transition-colors placeholder:text-muted-foreground focus-visible:ring-1 focus-visible:ring-ring lg:text-sm"
+            className="h-[58px] w-full rounded-full bg-muted pl-12 pr-12 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:bg-background focus-visible:ring-1 focus-visible:ring-foreground"
           />
           {filter.q && (
             <button
               type="button"
               onClick={() => update({ q: '' })}
               aria-label="清空搜索"
-              className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded text-muted-foreground transition-colors duration-200 hover:bg-foreground/5 max-lg:h-11 max-lg:w-11"
+              className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition-colors duration-200 hover:bg-foreground/5 max-lg:h-11 max-lg:w-11"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -490,12 +489,12 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
                 type="button"
                 onClick={c.remove}
                 aria-label={`移除筛选：${c.label}`}
-                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border-gongke-orange/40 bg-orange/10 px-2.5 text-xs text-gongke-orange transition-colors duration-200 hover:border-gongke-orange/60 max-lg:h-11"
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-foreground px-3 text-xs text-background transition-opacity duration-200 hover:opacity-85 max-lg:h-11"
               >
                 {c.color && (
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-full"
+                    className="h-2 w-2 shrink-0 rounded-full ring-1 ring-inset ring-white/20"
                     style={{ background: rgb(c.color) }}
                   />
                 )}
@@ -506,7 +505,7 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
             <button
               type="button"
               onClick={reset}
-              className="inline-flex h-9 shrink-0 items-center rounded-full px-2 text-xs text-gongke-orange transition-colors duration-200 hover:underline max-lg:h-11"
+              className="inline-flex h-9 shrink-0 items-center rounded-full px-2 text-xs text-muted-foreground transition-colors duration-200 hover:text-foreground max-lg:h-11"
             >
               清除全部
             </button>
@@ -547,8 +546,8 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
                 aria-pressed={filter.sort === s.value}
                 className={
                   filter.sort === s.value
-                    ? 'rounded bg-orange/10 px-1.5 py-0.5 text-xs font-medium text-gongke-orange'
-                    : 'rounded px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground'
+                    ? 'rounded-full px-2 py-1 text-xs font-medium text-foreground'
+                    : 'rounded-full px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground'
                 }
               >
                 {s.label}
@@ -556,9 +555,13 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
             ))}
           </div>
           {hasFilter(filter) && (
-            <Button variant="ghost" size="sm" onClick={reset}>
+            <button
+              type="button"
+              onClick={reset}
+              className="rounded-full px-2 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
               重置筛选
-            </Button>
+            </button>
           )}
         </div>
       </div>
@@ -589,42 +592,45 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
                 {c.name}
               </button>
             ))}
-            <Button variant="outline" size="sm" onClick={reset}>
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex h-10 items-center rounded-full px-4 text-xs text-muted-foreground ring-1 ring-inset ring-border transition-colors hover:bg-muted hover:text-foreground"
+            >
               清空筛选
-            </Button>
+            </button>
           </div>
         </div>
       ) : (
         <>
-          {/* 列数由 `TOOL_GRID` 的 280px 最小轨道决定，与首页/分类页/集合页
-              同一条规则：1440 四列 284、1536 四列 308、≥2100 五列 326。 */}
-          <div className={TOOL_GRID}>
+          {/* 列表：2081 条用行扫读，不用卡片铺墙。 */}
+          <div className="mt-1">
+            <ToolRowHead />
             {visible.map((r) => (
               <div
                 key={r.s}
-                // 长列表的渲染成本：默认浏览器要为 2000+ 张卡算样式与布局。
-                // `content-visibility:auto` 让视口外的卡片跳过渲染，
-                // `contain-intrinsic-size` 给一个占位高度避免滚动条抖动。
-                className="[contain-intrinsic-size:auto_104px] [content-visibility:auto]"
+                // 长列表的渲染成本：`content-visibility:auto` 让视口外的行跳过
+                // 渲染，`contain-intrinsic-size` 给一个占位高度避免滚动条抖动。
+                className="[contain-intrinsic-size:auto_61px] [content-visibility:auto]"
               >
-                <ToolMiniCard tool={cardFromRecord(r)} />
+                <ToolRow tool={cardFromRecord(r)} />
               </div>
             ))}
           </div>
           {results.length > visible.length && (
-            <div className="flex flex-col items-center gap-2 pt-2">
+            <div className="flex flex-col items-center gap-2 pt-6">
               {page * PAGE < HARD_CAP ? (
-                <Button
-                  variant="outline"
+                <button
+                  type="button"
                   onClick={() => {
                     const next = { ...filter, page: page + 1 };
                     setFilter(next);
                     pushUrl(next);
                   }}
-                  className="border-border text-foreground/80"
+                  className="inline-flex h-11 items-center rounded-full px-6 text-sm text-foreground ring-1 ring-inset ring-border transition-colors hover:bg-muted"
                 >
                   加载更多（还有 {Math.min(results.length, HARD_CAP) - visible.length} 个）
-                </Button>
+                </button>
               ) : (
                 <p className="max-w-xl text-center text-xs leading-relaxed text-muted-foreground">
                   已显示前 {visible.length} 个（共 {results.length} 个）。一次全铺开会把页面撑到

@@ -11,9 +11,9 @@ import {
 } from '@/lib/favorites';
 
 const ACTION_BASE =
-  'inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0';
-const ACTION_SECONDARY = `${ACTION_BASE} border border-border bg-card text-foreground px-4 py-2 hover:bg-foreground/5`;
-const ACTION_PRIMARY = `${ACTION_BASE} bg-gongke-orange text-gongke-dark px-4 py-2 shadow-sm hover:bg-gongke-orange`;
+  'inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0';
+const ACTION_SECONDARY = `${ACTION_BASE} px-5 text-foreground ring-1 ring-inset ring-border hover:bg-muted`;
+const ACTION_PRIMARY = `${ACTION_BASE} px-5 text-foreground ring-1 ring-inset ring-border hover:bg-muted`;
 
 /**
  * 工具详情的 分享 / 添加收藏。
@@ -102,7 +102,7 @@ export function ToolActions({
     shareState === 'copied' ? '已复制链接' : shareState === 'failed' ? '复制失败' : '分享';
 
   return (
-    <div className="flex items-center space-x-3">
+    <div className="flex items-center gap-2.5">
       <button type="button" onClick={onShare} className={ACTION_SECONDARY} aria-live="polite">
         {shareState === 'copied' ? (
           <Check className="h-[18px] w-[18px]" aria-hidden="true" />

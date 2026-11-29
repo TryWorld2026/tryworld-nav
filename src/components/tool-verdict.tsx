@@ -106,12 +106,12 @@ function ManualVerdict({ verdict }: { verdict: ToolVerdictData }) {
 
   return (
     <section
-      className="rounded-2xl border border-foreground/10 bg-card p-5 md:p-6"
+      className="max-w-[920px]"
       aria-labelledby="verdict-heading"
     >
       <h2
         id="verdict-heading"
-        className="flex items-center gap-2 text-base font-semibold text-foreground"
+        className="flex flex-wrap items-center gap-3 text-[clamp(30px,3.2vw,44px)] font-semibold tracking-[-0.03em] text-foreground"
       >
         怎么选
         <span className="sticker ml-1 rounded-sm bg-orange/10 px-2 py-0.5 text-2xs font-medium text-gongke-orange">
@@ -244,12 +244,12 @@ function DerivedVerdict({ slug }: { slug: string }) {
 
   return (
     <section
-      className="rounded-2xl border border-foreground/10 bg-card p-5 md:p-6"
+      className="max-w-[920px]"
       aria-labelledby="verdict-heading"
     >
       <h2
         id="verdict-heading"
-        className="flex items-center gap-2 text-base font-semibold text-foreground"
+        className="flex flex-wrap items-center gap-3 text-[clamp(30px,3.2vw,44px)] font-semibold tracking-[-0.03em] text-foreground"
       >
         <Compass className="h-4 w-4 text-gongke-accent" aria-hidden="true" />
         怎么选
