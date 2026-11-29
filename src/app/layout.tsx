@@ -100,7 +100,7 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "(function(){try{var p=location.pathname;if(p.length>1&&p.charAt(p.length-1)==='/')p=p.slice(0,-1);var light=(p==='/'||p==='/tools'||p==='/categories'||p==='/decide'||p.indexOf('/tools/')===0||p.indexOf('/categories/')===0);document.documentElement.setAttribute('data-theme',light?'light':'dark');}catch(e){}})();",
+              "(function(){try{var p=location.pathname;if(p.length>1&&p.charAt(p.length-1)==='/')p=p.slice(0,-1);var L=['/','/tools','/categories','/decide','/news','/community','/favorites','/about','/collections','/compare','/privacy-policy','/terms-conditions','/stack'];var P=['/tools/','/categories/','/collections/','/compare/'];var light=L.indexOf(p)>=0;for(var i=0;i<P.length&&!light;i++){if(p.indexOf(P[i])===0)light=true;}document.documentElement.setAttribute('data-theme',light?'light':'dark');}catch(e){}})();",
           }}
         />
         {/* 跳转到主内容的链接。 */}

@@ -38,53 +38,48 @@ const PILLARS = [
 export default function CommunityPage() {
   return (
     <div className="pb-16">
-      <section className="ink-band grid-texture" aria-labelledby="community-heading">
-        <div className="content-container py-14 md:py-20">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+      <section className="border-b border-border" aria-labelledby="community-heading">
+        <div className="content-container py-16 md:py-24">
+          <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
             <div className="min-w-0">
-              <p className="mono-caption text-gongke-onInk">EXPLORE BY TRYING</p>
+              <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
+                <span className="h-[5px] w-[5px] rounded-full bg-gongke-orange" aria-hidden="true" />
+                试界 TryWorld · 宁夏青年 AI 共创社区
+              </p>
               <h1
                 id="community-heading"
-                className="mt-4 font-display text-4xl font-extrabold leading-none tracking-tight text-gongke-paper glow-text sm:text-6xl lg:text-7xl"
+                className="mt-5 text-[clamp(48px,7.6vw,104px)] font-semibold leading-[1.02] tracking-[-0.04em] text-foreground"
               >
                 尝试，即世界
               </h1>
-              <p className="mt-5 max-w-[36rem] text-balance text-lg leading-relaxed text-gongke-paper/80">
+              <p className="mt-6 max-w-[34em] text-[17px] leading-[1.75] text-foreground/70">
                 试界 TryWorld 是一个宁夏青年 AI 共创社区。我们从高校黑客松、项目组队和活动共创开始，
                 让更多本地青年有机会接触 AI、上手实践，在共创中积累能力、作品和伙伴。
               </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <span className="sticker text-gongke-orange">黑客松</span>
-                <span className="sticker text-gongke-paper">组队</span>
-                <span className="sticker text-gongke-onInk">共创</span>
-              </div>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   prefetch={false}
                   href="/tools"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-gongke-dark transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange focus-visible:ring-offset-2 focus-visible:ring-offset-gongke-dark"
+                  className="inline-flex h-[50px] items-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
                 >
                   先从一个工具开始
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <span className="text-sm text-gongke-paper/60">共建者入口即将开放</span>
+                <span className="text-sm text-muted-foreground">共建者入口即将开放</span>
               </div>
             </div>
 
-            <div
-              aria-hidden="true"
-              className="rounded-xl border border-primary/40 bg-background p-5 shadow-[8px_8px_0_rgba(242,105,60,0.18)]"
-            >
-              <div className="flex items-center gap-2 border-b border-white/10 pb-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-primary" />
-                <span className="h-2.5 w-2.5 rounded-full bg-gongke-onInk" />
-                <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-                <span className="ml-auto font-mono text-2xs text-white/50">tryworld.community</span>
+            <div aria-hidden="true" className="rounded-[24px] bg-muted p-6 ring-1 ring-inset ring-foreground/[0.04]">
+              <div className="flex items-center gap-1.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-gongke-orange" />
+                <span className="h-2.5 w-2.5 rounded-full bg-foreground/20" />
+                <span className="h-2.5 w-2.5 rounded-full bg-foreground/10" />
+                <span className="ml-auto font-mono text-[10px] text-muted-foreground">tryworld.community</span>
               </div>
-              <pre className="mt-4 overflow-x-auto font-mono text-sm leading-7 text-gongke-paper/90">
+              <pre className="mt-6 overflow-x-auto font-mono text-sm leading-7 text-foreground/80">
                 <code>{`if (you.try) {\n  create();\n  better_together();\n}`}</code>
               </pre>
-              <p className="mt-4 border-t border-white/10 pt-3 font-mono text-2xs text-gongke-onInk">
+              <p className="mt-6 border-t border-border pt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
                 {'// 被帮助过的人，也想成为帮助别人的人'}
               </p>
             </div>

@@ -125,7 +125,7 @@ export function NewsTabs({
                 aria-current={on ? 'page' : undefined}
                 className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 active:scale-95 sm:min-h-0 sm:px-3.5 ${
                   on
-                    ? 'bg-orange text-gongke-dark shadow-sm shadow-gongke-orange/20'
+                    ? 'bg-foreground text-background'
                     : 'text-foreground/70 hover:bg-foreground/5 hover:text-foreground/85'
                 }`}
               >

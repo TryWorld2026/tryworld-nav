@@ -310,7 +310,7 @@ export function FavoritesList() {
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
           <Link prefetch={false}
             href="/decide"
-            className="inline-flex h-10 items-center rounded-md bg-orange px-4 text-sm font-medium text-gongke-dark transition-colors hover:bg-orange"
+            className="inline-flex h-10 items-center rounded-md bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-orange"
           >
             先帮我选 3 个
           </Link>
@@ -462,7 +462,7 @@ export function FavoritesList() {
                   className={
                     'mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors focus-visible:ring-2 focus-visible:ring-ring ' +
                     (on
-                      ? 'border-gongke-accent bg-orange text-gongke-dark'
+                      ? 'border-foreground bg-foreground text-background'
                       : 'border-foreground/25 text-transparent hover:border-gongke-accent/60')
                   }
                 >
