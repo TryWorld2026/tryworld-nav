@@ -37,8 +37,8 @@ export default function manifest(): MetadataRoute.Manifest {
     // 离线兜底页是站内页面，scope 留根，SW 才能在任意导航上接住请求。
     scope: '/',
     display: 'standalone',
-    background_color: '#161D1B',
-    theme_color: '#161D1B',
+    background_color: '#FFFFFF',
+    theme_color: '#FFFFFF',
     lang: 'zh-CN',
     dir: 'ltr',
     orientation: 'portrait',

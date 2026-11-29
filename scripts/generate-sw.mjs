@@ -128,11 +128,11 @@ const FALLBACK_HTML =
   '<meta name="viewport" content="width=device-width,initial-scale=1">' +
   '<title>当前处于离线状态</title></head>' +
   '<body style="margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center;' +
-  'background:#161D1B;color:#F2EEE6;font:16px/1.7 -apple-system,BlinkMacSystemFont,sans-serif">' +
+  'background:#FFFFFF;color:#0B0B0C;font:16px/1.7 -apple-system,BlinkMacSystemFont,sans-serif">' +
   '<main style="padding:24px;max-width:32rem">' +
   '<h1 style="font-size:24px;font-weight:650;margin:0 0 12px">当前处于离线状态</h1>' +
   '<p style="color:#8FA398;margin:0 0 20px">网络连接已断开，页面暂时无法加载。恢复网络后刷新即可。</p>' +
-  '<a href="/" style="display:inline-block;border-radius:9999px;background:#F2693C;color:#1B2523;' +
+  '<a href="/" style="display:inline-block;border-radius:9999px;background:#0B0B0C;color:#FFFFFF;' +
   'padding:10px 18px;text-decoration:none">返回首页</a>' +
   '</main></body></html>';
 

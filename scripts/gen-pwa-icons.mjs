@@ -36,8 +36,8 @@ const SITE = join(ROOT, 'public', 'assets', 'site');
 const SVG = join(SITE, 'icon.svg');
 const PNG = join(SITE, 'apple-touch-icon.png');
 
-/** 品牌墨色。maskable 的安全边必须与 body 底同色，接缝才看不出来。 */
-const INK = '#161D1B';
+/** 画布底色。maskable 的安全边必须与 body 底同色，接缝才看不出来。 */
+const INK = '#FFFFFF';
 
 /** `icon.svg` 的 viewBox 边长。栅格化密度要按它反算。 */
 const VIEWBOX = 64;

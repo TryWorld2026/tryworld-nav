@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     title: SITE.name,
-    statusBarStyle: 'black-translucent',
+    statusBarStyle: 'default',
   },
   // 手机号在正文里出现时不自动变成拨号链接（工具介绍里常有版本号/数字）。
   formatDetection: { telephone: false },
