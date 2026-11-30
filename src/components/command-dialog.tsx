@@ -12,7 +12,6 @@ import { navCategories, navFeatured, navHotCategories } from '@/lib/nav';
 import { searchIndex } from '@/lib/search';
 import { searchReason } from '@/lib/search-reason';
 import { useBodyScrollLock } from '@/lib/use-body-scroll-lock';
-import { rgb, rgbAlpha } from '@/lib/utils';
 import { asset } from '@/lib/assets';
 
 /**
@@ -150,7 +149,7 @@ export function CommandDialog({
     // 抽屉本身由 header 保证与面板互斥（见 header.tsx）。
     <div className="fixed inset-0 z-[60]">
       <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm animate-fade-in"
+        className="fixed inset-0 bg-black/25 backdrop-blur-[2px] animate-fade-in"
         onClick={() => onOpenChange(false)}
       />
       <div
@@ -163,11 +162,11 @@ export function CommandDialog({
         // `transform: none` 配 `fill-mode: both` 会永久覆盖 `-translate-x-1/2`，
         // 把面板顶到视口中线右侧 —— 移动端 42% 的面板在屏幕外，关闭按钮点不到。
         // 详见 tailwind.config.ts 里 `rise-in` 的注释。
-        className="fixed left-1/2 top-[12vh] w-[92vw] max-w-2xl -translate-x-1/2 overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl animate-rise-in"
+        className="fixed left-1/2 top-[14vh] w-[92vw] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-[22px] border border-border bg-background text-foreground shadow-[0_30px_80px_-20px_rgba(11,11,12,0.3)] animate-rise-in"
       >
         <Command shouldFilter={false} loop className="w-full">
-          <div className="flex items-center gap-2 border-b border-border px-4">
-            <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
+          <div className="flex h-[68px] items-center gap-3 border-b border-border px-6">
+            <Search className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />
             <Command.Input
               autoFocus
               value={query}
@@ -178,7 +177,7 @@ export function CommandDialog({
               // 页面的阈值（<16px 会让整页跳一下），桌面端再回到 14px。
               // 2026-10-23（task-2 第 6 条）：焦点环从 1px 提到 2px 并用
               // `ring-ring`（品牌橙），与全站其余可交互元素同档。
-              className="h-12 w-full rounded bg-transparent text-base outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring md:text-sm"
+              className="h-full w-full bg-transparent text-[17px] outline-none placeholder:text-muted-foreground/80"
             />
             <button
               type="button"
@@ -186,13 +185,13 @@ export function CommandDialog({
               aria-label="关闭"
               // 原先只有 `focus-visible:ring-1` 且没有 `outline-none`：
               // 键盘聚焦时会同时出现一条浏览器默认蓝外框和一圈绿环。
-              className="rounded-md p-1 text-muted-foreground hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="grid h-8 w-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-foreground"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
-          <Command.List className="scrollbar-thin max-h-[60vh] overflow-y-auto p-2">
+          <Command.List className="scrollbar-thin max-h-[min(62vh,540px)] overflow-y-auto p-3">
             {/*
               空态用**普通 div**，不用 `<Command.Empty>`。
 
@@ -223,7 +222,7 @@ export function CommandDialog({
             {toolResults.length > 0 && (
               <Command.Group
                 heading={`工具 · ${toolResults.length}`}
-                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
+                className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.1em] [&_[cmdk-group-heading]]:text-muted-foreground"
               >
                 {toolResults.map((h) => {
                   // 命中只带 slug，其余展示字段走 Map 查（避免每次渲染都在
@@ -235,7 +234,7 @@ export function CommandDialog({
                       key={t.s}
                       value={t.s}
                       onSelect={() => go(`/tools/${t.s}`)}
-                      className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm aria-selected:bg-orange/10"
+                      className="group flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] aria-selected:bg-foreground aria-selected:text-background"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -244,7 +243,7 @@ export function CommandDialog({
                         width={28}
                         height={28}
                         loading="lazy"
-                        className="h-7 w-7 shrink-0 rounded-md border border-border object-contain p-0.5"
+                        className="h-7 w-7 shrink-0 rounded-md object-contain"
                       />
                       <span className="min-w-0 flex-1 truncate font-medium">{t.n}</span>
                       {/* 右侧优先给「为什么它出现」：命中词 + 字段。没有命中依据
@@ -258,8 +257,8 @@ export function CommandDialog({
                           <span
                             className={
                               showReason
-                                ? 'max-w-[55%] shrink-0 truncate text-2xs text-gongke-orange'
-                                : 'max-w-[55%] truncate text-xs text-muted-foreground'
+                                ? 'max-w-[55%] shrink-0 truncate text-[11px] text-foreground/45 group-aria-selected:text-background/60'
+                                : 'max-w-[55%] truncate text-xs text-muted-foreground group-aria-selected:text-background/65'
                             }
                           >
                             {showReason ? reason.line : t.d}
@@ -275,19 +274,16 @@ export function CommandDialog({
             {catResults.length > 0 && (
               <Command.Group
                 heading={trimmed ? '分类' : '热门分类'}
-                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
+                className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.1em] [&_[cmdk-group-heading]]:text-muted-foreground"
               >
                 {catResults.map((c) => (
                   <Command.Item
                     key={c.slug}
                     value={`cat-${c.slug}`}
                     onSelect={() => go(`/categories/${c.slug}`)}
-                    className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm aria-selected:bg-orange/10"
+                    className="group flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] aria-selected:bg-foreground aria-selected:text-background"
                   >
-                    <span
-                      className="flex h-7 w-7 items-center justify-center rounded-md"
-                      style={{ background: rgbAlpha(c.color, 0.12), color: rgb(c.color) }}
-                    >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-md bg-muted text-foreground/60 group-aria-selected:bg-white/10 group-aria-selected:text-background/80">
                       <CategoryIcon name={c.icon} className="h-4 w-4" />
                     </span>
                     <span className="flex-1 truncate">{c.name}</span>
@@ -299,14 +295,14 @@ export function CommandDialog({
             {trimmed === '' && (
               <Command.Group
                 heading="常用推荐"
-                className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground"
+                className="[&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:pb-1.5 [&_[cmdk-group-heading]]:pt-3 [&_[cmdk-group-heading]]:text-[11px] [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.1em] [&_[cmdk-group-heading]]:text-muted-foreground"
               >
                 {navFeatured.slice(0, 5).map((t) => (
                   <Command.Item
                     key={t.slug}
                     value={`feat-${t.slug}`}
                     onSelect={() => go(t.href)}
-                    className="flex cursor-pointer items-center gap-3 rounded-md px-2 py-2 text-sm aria-selected:bg-orange/10"
+                    className="group flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] aria-selected:bg-foreground aria-selected:text-background"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -315,10 +311,10 @@ export function CommandDialog({
                       width={28}
                       height={28}
                       loading="lazy"
-                      className="h-7 w-7 rounded-md border border-border object-contain p-0.5"
+                      className="h-7 w-7 rounded-md object-contain"
                     />
                     <span className="flex-1 truncate">{t.name}</span>
-                    <span className="max-w-[50%] truncate text-xs text-muted-foreground">
+                    <span className="max-w-[50%] truncate text-xs text-muted-foreground group-aria-selected:text-background/65">
                       {t.description}
                     </span>
                   </Command.Item>
@@ -327,14 +323,14 @@ export function CommandDialog({
             )}
           </Command.List>
 
-          <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-2 text-2xs text-muted-foreground">
+          <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-3 text-[11px] text-muted-foreground">
             <span className="hidden sm:inline">↑↓ 选择 · ↵ 打开 · Esc 关闭</span>
             {trimmed ? (
               // 30 条之外的出口：把原话带进 /tools，那里没有条数上限。
               <Command.Item
                 value="__see-all__"
                 onSelect={() => go(`/tools?q=${encodeURIComponent(trimmed)}`)}
-                className="ml-auto flex cursor-pointer items-center gap-1 rounded px-1.5 py-1 font-medium text-gongke-orange aria-selected:bg-orange/10"
+                className="ml-auto flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 font-medium text-muted-foreground transition-colors hover:text-foreground aria-selected:bg-muted aria-selected:text-foreground"
               >
                 在全部工具中搜索「{trimmed}」
                 <ArrowRight className="h-3 w-3" aria-hidden="true" />

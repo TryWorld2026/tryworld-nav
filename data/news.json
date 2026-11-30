@@ -1,5 +1,44 @@
 [
   {
+    "id": "r3f8aytjk9svfgx0zrtk5psp2",
+    "title": "澳大利亚央行警告：AI 技术进步助长网络攻击，金融体系运营风险上升",
+    "originalTitle": "澳大利亚央行警告：AI 为澳金融体系带来的风险日益增长",
+    "summary": "澳大利亚央行金融稳定部副主管克莱尔·努恩在演讲中警告，AI 技术进步让网络攻击更易实施，可能引发更大范围的金融压力。她同时指出，AI 也能增强网络防御能力、提高金融体系韧性，而金融机构大规模改造老旧技术系统同样带来新风险。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/034/387.htm",
+    "aihotUrl": "https://aihot.news/items/r3f8aytjk9svfgx0zrtk5psp2",
+    "publishedAt": "2026-11-30T04:17:35.867Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "hmoh4jf8a71hxseap18g47eji",
+    "title": "韩国税务师考试“满分状元”AI 作弊全过程曝光",
+    "originalTitle": "韩国“满分状元”作弊全过程曝光：微型摄像头拍题、生成式 AI 解题，衣服上还有微型显示屏看答案",
+    "summary": "韩国税务师资格考试满分考生韩元锡自首，承认用藏在修正带里的微型摄像头拍题，经改装计算器传题，由家中电脑上的生成式 AI 解题，再通过衣服上的微型显示屏看答案，四名监考人员均未发现异常。韩国教育部数据显示，2027 学年度高考已查处作弊 474 起，同比增长 69.9%，涉智能设备作弊 112 起，是去年的 3.6 倍，教育部已要求校内考试前后接受金属探测器检查。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/034/385.htm",
+    "aihotUrl": "https://aihot.news/items/hmoh4jf8a71hxseap18g47eji",
+    "publishedAt": "2026-11-30T04:15:57.213Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "nb4t1ijettogbypr0fbcfcy8q",
+    "title": "Google 回应 Antigravity 用户账号封禁事件",
+    "originalTitle": "Thank you for raising this. Confirming it was automated account security signals, not Antigravity usage, that caused this temporary accou...",
+    "summary": "Google 确认一名用户账号被临时封禁源于自动化账号安全信号，与 Antigravity 使用无关，账号已解封。Google 表示将从明天起扩大 SMS 验证在此类场景的使用，让更多人无需等待人工支持即可在数秒内解决问题，并承诺后续还有更多改进。",
+    "source": "X：Sundar Pichai (@sundarpichai)",
+    "originalUrl": "https://x.com/sundarpichai/status/2127253022636130380",
+    "aihotUrl": "https://aihot.news/items/nb4t1ijettogbypr0fbcfcy8q",
+    "publishedAt": "2026-11-30T04:06:57.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
     "id": "tau0328dcimi4xus9bz6hx2wv",
     "title": "微软等机构论文提出 HUB-J，量化 LLM 裁判对文风改写的偏见",
     "originalTitle": "New Microsoft paper finds that LLM judges often side with the answer humans rejected once it is rewritten with a longer list or a more fo...",
@@ -10696,19 +10735,6 @@
     "publishedAt": "2026-11-23T03:55:12.000Z",
     "category": "ai-models",
     "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "mdtisuhmxlr8thbme40x0lwef",
-    "title": "蚂蚁 CEO 韩歆毅：阿福已有 1.5 亿用户成全球最大 AI 健康应用，呼吁医保、商保从“治病”延伸到“健康”",
-    "originalTitle": null,
-    "summary": "蚂蚁集团 CEO 韩歆毅在 2026 蚂蚁阿福医疗健康生态大会上称，蚂蚁阿福上线一年多已有 1.5 亿用户，成为全球最大的 AI 健康应用。他表示 AI 让健康管理从“千人一方”走向“一人一方”，并呼吁医保、商保保障范围从“治病”延伸到“健康”。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/030/799.htm",
-    "aihotUrl": "https://aihot.news/items/mdtisuhmxlr8thbme40x0lwef",
-    "publishedAt": "2026-11-23T03:40:45.337Z",
-    "category": "opinion",
-    "categoryLabel": "观点",
     "reason": null
   },
   {
