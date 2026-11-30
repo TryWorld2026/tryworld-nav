@@ -57,7 +57,7 @@ test('Markdown 结构与示例逐字一致', () => {
     md,
     [
       '# 我的 AI 工具栈',
-      '> 来自试界导航 · 2026-10-23 · 共 1 个工具',
+      '> 来自试界 TryWorld · 2026-10-23 · 共 1 个工具',
       '',
       '## AI视频/动画',
       '- **可灵 AI** — 免费增值 · Web · 2025 年 8 月更新',
@@ -193,7 +193,7 @@ test('纯文本导出：没有 Markdown 标记，分类用【】', () => {
 
 test('空栈导出只有标题与 0 条，不抛错', () => {
   const md = buildStackMarkdown([], META);
-  assert.equal(md, '# 我的 AI 工具栈\n> 来自试界导航 · 2026-10-23 · 共 0 个工具\n');
+  assert.equal(md, '# 我的 AI 工具栈\n> 来自试界 TryWorld · 2026-10-23 · 共 0 个工具\n');
   assert.deepEqual(buildStackCompareRows([]).map((r) => r.cells.length), Array(9).fill(0));
 });
 

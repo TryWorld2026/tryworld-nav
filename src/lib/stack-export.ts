@@ -55,7 +55,7 @@ export type StackTool = {
 export type StackMeta = {
   /** `YYYY-MM-DD`。调用方按 `Asia/Shanghai` 算好，这里不做时区换算。 */
   date: string;
-  /** 站名，默认「试界导航」。 */
+  /** 站名，默认「试界 TryWorld」。 */
   siteName?: string;
 };
 
@@ -155,7 +155,7 @@ function bulletLines(t: StackTool, markdown: boolean): string[] {
  *
  * ```
  * # 我的 AI 工具栈
- * > 来自试界导航 · 2026-10-23 · 共 5 个工具
+ * > 来自试界 TryWorld · 2026-10-23 · 共 5 个工具
  *
  * ## AI视频/动画
  * - **可灵 AI** — 免费增值 · Web · 2025 年 8 月更新
@@ -167,7 +167,7 @@ function bulletLines(t: StackTool, markdown: boolean): string[] {
  * 缺事实的字段直接不出现（而不是 `—`）—— 导出件是给人读的，不是数据表。
  */
 export function buildStackMarkdown(tools: StackTool[], meta: StackMeta): string {
-  const site = meta.siteName ?? '试界导航';
+  const site = meta.siteName ?? '试界 TryWorld';
   const lines = ['# 我的 AI 工具栈', `> 来自${site} · ${meta.date} · 共 ${tools.length} 个工具`];
   for (const group of groupByCategory(tools)) {
     lines.push('', `## ${group.category}`);
@@ -183,7 +183,7 @@ export function buildStackMarkdown(tools: StackTool[], meta: StackMeta): string 
  * 在中文语境下天然是「标题」。
  */
 export function buildStackPlainText(tools: StackTool[], meta: StackMeta): string {
-  const site = meta.siteName ?? '试界导航';
+  const site = meta.siteName ?? '试界 TryWorld';
   const lines = ['我的 AI 工具栈', `来自${site} · ${meta.date} · 共 ${tools.length} 个工具`];
   for (const group of groupByCategory(tools)) {
     lines.push('', `【${group.category}】`);

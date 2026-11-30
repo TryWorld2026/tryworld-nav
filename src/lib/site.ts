@@ -14,17 +14,18 @@
  * sitemap、robots.txt 以及各路由的 generateMetadata）。
  *
  * 品牌取面试界 TryWorld（`~/.claude/skills/tryworld-brand`，v1.4.0）。站名是
- * 「主品牌 + 品类后缀」的形式，`name` 与 `url` 是唯一事实来源。
+ * 「试界 TryWorld」；`name` 与 `url` 是唯一事实来源。
  */
 export const SITE = {
-  name: '试界导航',
+  name: '试界 TryWorld',
   url: 'https://nav.tryworld.com.cn',
-  title: '试界导航 - 探索发现热门的智能体和AI工具',
+  title: '试界 TryWorld - AI 工具导航',
   description:
-    '试界导航是试界 TryWorld 社区的工具底座，收录智能体与 AI 工具，帮助青年与所有用户快速找到适合自己的学习、工作和生活 AI 利器。我们相信：尝试，即世界。',
+    '试界 TryWorld 是一个 AI 工具导航，写清每个工具适合谁、不适合谁、和谁二选一。尝试，即世界。',
   keywords: [
-    '试界导航',
-    '试界导航官网',
+    '试界 TryWorld',
+    '试界 TryWorld 官网',
+    '试界 TryWorld 导航',
     'tryworld.com.cn',
     '试界',
     'TryWorld',

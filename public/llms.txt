@@ -1,4 +1,4 @@
-# 试界导航
+# 试界 TryWorld
 探索发现最新热门的智能体和AI工具，助力高效学习、工作与生活。
 
 ## 核心内容
@@ -19,8 +19,8 @@
 - [AI内容检测工具](https://nav.tryworld.com.cn/categories/ai-content-detection)：提供2026年热门AI内容检测工具，如Studycorgi ChatGPT Detector等，检测内容生成来源。
 
 ## 常用资源
-- [试界导航官网](https://nav.tryworld.com.cn/)：浏览最新热门智能体和AI工具。
-- [关于我们](https://nav.tryworld.com.cn/about)：了解试界导航的使命、愿景与核心价值观。
+- [试界 TryWorld 官网](https://nav.tryworld.com.cn/)：浏览最新热门智能体和AI工具。
+- [关于我们](https://nav.tryworld.com.cn/about)：了解试界 TryWorld 的使命、愿景与核心价值观。
 - [所有工具](https://nav.tryworld.com.cn/tools)：查看全部智能体和AI工具。
 - [所有分类](https://nav.tryworld.com.cn/categories)：按分类查找所需智能体和AI工具。
 - [精选集合](https://nav.tryworld.com.cn/collections)：探索编辑推荐的精选智能体和AI工具集合。
@@ -32,7 +32,7 @@
 - [免费使用的AI产品集合](https://nav.tryworld.com.cn/collections)：完全免费的AI产品。
 - [初创公司推出的AI产品集合](https://nav.tryworld.com.cn/collections)：新兴AI初创公司推出的创新产品。
 - [独立开发者推出的AI产品集合](https://nav.tryworld.com.cn/collections)：独立开发者设计、开发的AI产品。
-- [编辑推荐的AI产品集合](https://nav.tryworld.com.cn/collections)：试界导航编辑精选推荐的AI产品。
+- [编辑推荐的AI产品集合](https://nav.tryworld.com.cn/collections)：试界 TryWorld 编辑精选推荐的 AI 产品。
 
 ## 最新更新
 - [Muse](https://nav.tryworld.com.cn/tools/muse-meta)：Meta推出的个人AI智能体

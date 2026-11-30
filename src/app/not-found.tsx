@@ -18,12 +18,12 @@ import { navCategories } from '@/lib/nav';
  *   3. 回首页。
  *
  * 标题也修了：原先 `out/404.html` 的 `<title>` 是首页标题
- * （「试界导航 - 探索发现热门的智能体和AI工具」），因为 not-found 不参与
+ * （「试界 TryWorld - AI 工具导航」），因为 not-found 不参与
  * metadata 继承。这里显式导出 metadata，让标签页与分享卡片都能看出这是 404。
  */
 export const metadata: Metadata = {
   title: '页面未找到',
-  description: '这个地址在试界导航上不存在。可以从搜索、分类或首页继续。',
+  description: '这个地址在试界 TryWorld 上不存在。可以从搜索、分类或首页继续。',
   robots: { index: false, follow: true },
 };
 

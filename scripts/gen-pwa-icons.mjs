@@ -1,127 +1,137 @@
 #!/usr/bin/env node
 /**
- * 生成 PWA 的三张位图图标 —— 写进 `public/assets/site/`。
+ * 从品牌母版 `public/assets/site/logo.png` 生成全站图标（2026-11-30 改）。
  *
- * 为什么需要它们：Chrome 判定「可安装」（地址栏出现安装图标、能添加到主屏幕）
- * 要求 manifest 里至少有一张 192×192 与一张 512×512 的**位图**。原清单只有
- * `icon.svg`（`sizes: any`，Chrome 不算数）和一张声明成 256×256 的 PNG，
- * 所以添加到主屏幕的入口一直是灰的。
+ * 旧版是从 `icon.svg` 的罗盘矢量重新栅格化；现在的标志是用户提供的蓝色 T 标
+ * 位图（渐变，无法无损重绘成单色 SVG），所以统一从 512×512 的 `logo.png`
+ * 派生：
  *
- * 为什么母版用 `icon.svg` 而不是那张 PNG：`apple-touch-icon.png` 实际是
- * 180×180（不是注释里以为的 256）。180 → 512 是 2.84 倍放大，绿色笔画边缘
- * 会糊出一圈灰晕；`icon.svg` 是同一个标的矢量版（同一块 #161D1B 圆角底 +
- * 同一条 #F2693C 笔画，64 单位 viewBox），按目标尺寸重新栅格化，512 下依旧
- * 锐利。PNG 只作为 SVG 缺失时的兜底，保证脚本在任何检出上都能跑。
+ *   logo-64.png            页眉 / 页脚（22px 显示，3x 余量）
+ *   favicon-32.png         浏览器标签
+ *   favicon.ico            16 / 32 / 48 / 64 四档
+ *   apple-touch-icon.png   180×180，直角底（iOS 自己加圆角）
+ *   icon-192.png            PWA
+ *   icon-512.png            PWA
+ *   icon-maskable-512.png   PWA maskable，内容占 80%，白底不透明
+ *   icon.svg（src/app 与 public/assets/site 两份一致）：
+ *                          内嵌 192px PNG 的 SVG 包装，保留 /icon.svg 路由
  *
- * maskable 那张：Android 会把图标裁成圆形 / 水滴形 / 圆角方形，内容必须落在
- * 中心 80% 的安全区里，否则笔画会被切掉一圈。做法是把标缩到画布的 80% 居中，
- * 四周用墨色 #161D1B 铺满。**必须不透明** —— 透明边被遮罩后会露出桌面壁纸，
- * 看起来像图标破了个洞。
- *
- * 输出进 `public/assets/site/`：这个目录在 git 里（`public/assets/` 的其它
- * 子目录被 gitignore），因为浏览器与部分抓取器不喜欢跨域取站点图标。
- *
- *   node scripts/gen-pwa-icons.mjs
- *
- * 依赖 sharp（已在 node_modules；注意它目前不是 package.json 的显式依赖，
- * 若要进构建流水线需先 `npm i -D sharp`）。
+ * 换标时：替换 `logo.png`，再跑 `npm run gen:pwa-icons`。
+ * 注意 maskable 必须不透明；标准图标允许透明，但这里统一压白底，和站点一致。
  */
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'public', 'assets', 'site');
-const SVG = join(SITE, 'icon.svg');
-const PNG = join(SITE, 'apple-touch-icon.png');
+const MASTER = join(SITE, 'logo.png');
+const WHITE = '#FFFFFF';
 
-/** 画布底色。maskable 的安全边必须与 body 底同色，接缝才看不出来。 */
-const INK = '#FFFFFF';
-
-/** `icon.svg` 的 viewBox 边长。栅格化密度要按它反算。 */
-const VIEWBOX = 64;
-
-const TARGETS = [
-  { file: 'icon-192.png', size: 192 },
-  { file: 'icon-512.png', size: 512 },
-];
-
-if (!existsSync(SVG) && !existsSync(PNG)) {
-  console.error('找不到 public/assets/site/icon.svg 或 apple-touch-icon.png，无法生成图标');
+if (!existsSync(MASTER)) {
+  console.error('找不到 public/assets/site/logo.png（品牌母版），无法生成图标');
   process.exit(1);
 }
 
-const svgBuffer = existsSync(SVG) ? readFileSync(SVG) : null;
+mkdirSync(SITE, { recursive: true });
 
-/**
- * 把母版栅格化成边长 `size` 的 PNG buffer（透明圆角保留，与现有的
- * apple-touch-icon 一致）。
- */
-async function raster(size) {
-  if (svgBuffer) {
-    // 关键在 `density`：librsvg 默认按 72dpi 渲染，64 单位的 viewBox 只会
-    // 出 64px 的图，再 resize 到 512 就是「小位图放大」，等于白用矢量。
-    // 按目标尺寸反算 dpi，让 SVG 直接渲染在目标分辨率上，笔画边缘才干净。
-    const density = Math.max(72, Math.ceil((size / VIEWBOX) * 72));
-    return sharp(svgBuffer, { density })
-      .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-      .png({ compressionLevel: 9 })
-      .toBuffer();
-  }
-  // 兜底：位图母版（180×180）放大，边缘会软一点，但不会让脚本失败。
-  return sharp(PNG)
-    .resize(size, size, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png({ compressionLevel: 9 })
+/** 把母版缩进白底画布，`padRatio` 是四周留白占边长的比例。 */
+async function raster(size, padRatio = 0.1) {
+  const inner = Math.max(1, Math.round(size * (1 - padRatio * 2)));
+  const art = await sharp(MASTER)
+    .resize(inner, inner, { fit: 'contain', background: WHITE })
+    .png()
     .toBuffer();
-}
-
-/**
- * maskable：80% 内容 + 四边墨色。内层那圈透明圆角在墨色底上完全看不出接缝，
- * 因为 `icon.svg` 自己的底就是同一个 #161D1B。
- */
-async function rasterMaskable(size, contentRatio = 0.8) {
-  const inner = Math.round(size * contentRatio);
-  const art = await raster(inner);
   return sharp({
-    create: { width: size, height: size, channels: 4, background: INK },
+    create: { width: size, height: size, channels: 3, background: WHITE },
   })
     .composite([{ input: art, gravity: 'center' }])
-    // `flatten` 把透明像素压成墨色，`removeAlpha` 再把 alpha 通道整个去掉：
-    // maskable 图标允许透明，但个别启动器会把带 alpha 通道的图标垫灰再裁，
-    // 露出一圈灰边。两者都做，输出才是纯 RGB。
-    .flatten({ background: INK })
+    .flatten({ background: WHITE })
     .removeAlpha()
     .png({ compressionLevel: 9 })
     .toBuffer();
 }
 
-mkdirSync(SITE, { recursive: true });
-
 const written = [];
 
-for (const { file, size } of TARGETS) {
-  const buf = await raster(size);
-  const path = join(SITE, file);
-  await sharp(buf).toFile(path);
-  written.push({ file, size, bytes: buf.length });
+// 页眉/页脚：紧一点，避免 22px 下图形显得太小。
+const logo64 = await raster(64, 0.02);
+await sharp(logo64).toFile(join(SITE, 'logo-64.png'));
+written.push('logo-64.png');
+
+// 浏览器标签与 iOS 主屏。
+const fav32 = await raster(32, 0.06);
+await sharp(fav32).toFile(join(SITE, 'favicon-32.png'));
+written.push('favicon-32.png');
+
+const apple = await raster(180, 0.1);
+await sharp(apple).toFile(join(SITE, 'apple-touch-icon.png'));
+written.push('apple-touch-icon.png');
+
+// PWA：标准图标留 10%，maskable 的内容占 80%（10% 安全边）。
+for (const [file, size] of [
+  ['icon-192.png', 192],
+  ['icon-512.png', 512],
+]) {
+  const buf = await raster(size, 0.1);
+  await sharp(buf).toFile(join(SITE, file));
+  written.push(file);
 }
+const maskable = await raster(512, 0.1);
+await sharp(maskable).toFile(join(SITE, 'icon-maskable-512.png'));
+written.push('icon-maskable-512.png');
 
-const maskablePath = join(SITE, 'icon-maskable-512.png');
-const maskableBuf = await rasterMaskable(512);
-await sharp(maskableBuf).toFile(maskablePath);
-written.push({ file: 'icon-maskable-512.png', size: 512, bytes: maskableBuf.length });
+// favicon.ico：16/32/48/64 四档，PNG 帧 + ICO 头。
+const icoSizes = [16, 32, 48, 64];
+const icoPngs = [];
+for (const size of icoSizes) icoPngs.push(await raster(size, 0.06));
+const header = Buffer.alloc(6);
+header.writeUInt16LE(0, 0);
+header.writeUInt16LE(1, 2);
+header.writeUInt16LE(icoPngs.length, 4);
+const dirs = Buffer.alloc(16 * icoPngs.length);
+let offset = 6 + 16 * icoPngs.length;
+icoPngs.forEach((buf, i) => {
+  const o = i * 16;
+  dirs[o] = icoSizes[i];
+  dirs[o + 1] = icoSizes[i];
+  dirs.writeUInt16LE(1, o + 4);
+  dirs.writeUInt16LE(32, o + 6);
+  dirs.writeUInt32LE(buf.length, o + 8);
+  dirs.writeUInt32LE(offset, o + 12);
+  offset += buf.length;
+});
+writeFileSync(join(SITE, 'favicon.ico'), Buffer.concat([header, dirs, ...icoPngs]));
+written.push('favicon.ico');
 
-// 读回 metadata 而不是打印「我以为写了什么」：上一版 manifest 的尺寸声明
-// （256 vs 实际 180）就是只在读文件时才会暴露的那类错误。
-for (const { file } of written) {
-  const meta = await sharp(join(SITE, file)).metadata();
-  const bytes = readFileSync(join(SITE, file)).length;
+// /icon.svg：内嵌 128px PNG 的包装。保留这个路由，但不再维护罗盘矢量。
+const svgPng = await raster(128, 0.04);
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" fill="${WHITE}"/>
+<image width="64" height="64" href="data:image/png;base64,${svgPng.toString('base64')}"/>
+</svg>
+`;
+writeFileSync(join(ROOT, 'src', 'app', 'icon.svg'), svg);
+writeFileSync(join(SITE, 'icon.svg'), svg);
+written.push('src/app/icon.svg', 'icon.svg');
+
+// 读回真实尺寸，避免又出现「manifest 写 256、文件实际 180」那类问题。
+for (const file of written) {
+  const path = file.startsWith('src/') ? join(ROOT, file) : join(SITE, file);
+  if (file.endsWith('.ico')) {
+    console.log(`${file.padEnd(30)} ${(readFileSync(path).length / 1024).toFixed(1)} KB (ico)`);
+    continue;
+  }
+  if (file.endsWith('.svg')) {
+    console.log(`${file.padEnd(30)} ${(readFileSync(path).length / 1024).toFixed(1)} KB (svg)`);
+    continue;
+  }
+  const meta = await sharp(path).metadata();
   console.log(
-    `${file.padEnd(24)} ${String(meta.width).padStart(4)}×${String(meta.height).padEnd(4)} ` +
-      `${meta.format.padEnd(4)} alpha=${meta.hasAlpha ? 'yes' : 'no '} ` +
-      `${(bytes / 1024).toFixed(1)} KB`,
+    `${file.padEnd(30)} ${String(meta.width).padStart(4)}×${String(meta.height).padEnd(4)} ` +
+      `${(readFileSync(path).length / 1024).toFixed(1)} KB`,
   );
 }
 
-console.log(`\n写出 ${written.length} 张图标 → public/assets/site/`);
+console.log(`\n写出 ${written.length} 个品牌图标资源`);

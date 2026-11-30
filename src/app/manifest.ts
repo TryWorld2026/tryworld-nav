@@ -30,7 +30,7 @@ export const dynamic = 'force-static';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${SITE.name} · 智能体与 AI 工具导航`,
+    name: SITE.name,
     short_name: SITE.name,
     description: SITE.description,
     start_url: '/',

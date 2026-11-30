@@ -69,7 +69,7 @@ function argValue(flag) {
  * 无关的行。
  */
 const renderSw = (version) => `/*
- * 试界导航 Service Worker。
+ * 试界 TryWorld Service Worker。
  *
  * 由 scripts/generate-sw.mjs 生成 —— 不要直接编辑这个文件，改脚本再重跑。
  * 版本：${version}

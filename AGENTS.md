@@ -4,7 +4,7 @@ This file provides guidance to Codex (claude.ai/code) when working with code in 
 
 ## 项目
 
-「试界导航」(tryworld-nav)：AI 工具导航站，2081 个工具 / 26 个分类 / 2642 个预渲染页面。
+「试界 TryWorld」(tryworld-nav)：AI 工具导航站，2081 个工具 / 26 个分类 / 2600+ 个预渲染页面。
 Next.js 15.5 App Router + React 19 + Tailwind 3.4，**纯静态导出**，部署到 Cloudflare Workers
 Static Assets。<https://nav.tryworld.com.cn>
 
@@ -259,37 +259,24 @@ TSC 的 `moduleResolution: bundler` 又不接受 `.ts` 后缀。两边都要成�
 - 分类色 safelist（4 个 `text-category-*`）保留；`tailwind.config.ts` 里的分类色仍是暗底派生档，旧组件在用，新页面不依赖它。
 - 透明度修饰符仍只能用 5 的倍数；动态色相 safelist 逻辑不变。
 - 字体仍为 Noto Sans SC 可变字体；标题默认 600（大标题 `tracking-[-0.035em]`），正文 400/500；等宽 caption 用系统 mono 栈，不新增字体文件。
-- **壳层**：页眉 68px，五个一级入口（工具 / 场景 / 怎么选 / 资讯 / 社区）+ 收藏 + 搜索；没有常驻侧栏、没有底部 Tab 栏；移动端走页眉的菜单面板。分类下拉已删除，26 个场景交给首页索引与 `/categories`。
+- **壳层**：页眉 68px，六个一级入口（工具 / 场景 / 怎么选 / 资讯 / 羊毛 / 社区）+ 收藏 + 搜索；没有常驻侧栏、没有底部 Tab 栏；移动端走页眉的菜单面板。分类下拉已删除，26 个场景交给首页索引与 `/categories`。
 
-### 标志：导航站用**子品牌图形**，不是母品牌 tw 主标
+### 标志：试界 TryWorld 的蓝色 T 标
 
-2026-10-23 起全站标志是**罗盘**（`src/components/nav-mark.tsx`），不是试界的 tw 连写主标。
-**这不是违规改动，不要改回去。**
+2026-11-30 起全站标志是用户提供的蓝色 T 标（`src/components/nav-mark.tsx` 渲染
+`public/assets/site/logo.png`）。旧的罗盘 SVG 已退役，不要改回去。
 
-母品牌主标（唯一几何在品牌包 `assets/identity/mark.json`）已用在作者的个人网站上，
-导航站需要与它区分。试界品牌规范《标志与子品牌》明确写着：
-
-> 主标直接复用；**子品牌允许独立图形与联合署名**……保持简洁、单色成立、轮廓清楚、
-> 圆润转折；**不强迫所有产品都变成 tw 字母变体**。
-
-所以：
-- **主标几何仍然只属于 `mark.json`** —— 任何人不要描摹或重绘它；本仓库也不再有它的副本
-  （旧的 `src/components/site-logo.tsx` 已删除，因为它已用于别处、留在这里是死代码）。
-- 罗盘是导航站的子品牌图形：`圆环 + 纵向长菱形针`，viewBox 48，
-  `NavMark`（≥32px，strokeWidth 4.5）与 `NavMarkBold`（16px favicon 专用，6.5）两档。
-- **尺寸与字号成固定比例 0.75**，不要单独跳档：hero 里曾经是「40px 图形 + 36px 字」，
-  图形比站名还高、视觉重心倒向图标。
-- 四档视口实测比例：390→0.78 / 768→0.75 / 1440→0.75 / 1920→0.75。
-
-被排除的方案（都实测过 16px，`work/logo-explore/` 有对比图）：
-**45° 斜箭头**读成「外链」（= 离开本站）；**斜指针**读成「禁止」符号；**单向朝上的针**
-像「播放/上传」；**四角星**是 AI 通用装饰、无语义；**无环纯菱形**只剩一条竖缝。
-纵向布局是刻意选择 —— 它同时避开「禁止」与「播放」两种误读。
-
-图标母版 `src/app/icon.svg`（与 `public/assets/site/icon.svg` 必须一致），
-`favicon.ico` 的 16px 档用加粗版、32/48/64 档用主图形。两处踩过的坑写在
-`work/gen-favicons.mjs` 顶部：**图形占画布 78%**（不是 59%，否则 16px 下缩成一点）、
-**apple-touch 必须直角底**（iOS 自己加圆角，再画一次会出现双层圆角缝）。
+- 母版是 `public/assets/site/logo.png`（512×512，白底）；页眉/页脚用
+  `logo-64.png`（22px 显示，3x 余量），OG 用母版缩到 56px。
+- `NavMark` 输出 `<img>`，不再用内联 SVG：原标是深蓝到亮蓝的渐变位图，
+  重绘成单色 SVG 会丢渐变与笔画细节。`alt` 默认留空，因为页眉/页脚的文字
+  已经读出「试界 TryWorld」，图标不重复朗读。
+- `src/app/icon.svg` 与 `public/assets/site/icon.svg` 是内嵌 128px PNG 的 SVG
+  包装（保留 `/icon.svg` 路由）；favicon/PWA 位图由
+  `scripts/gen-pwa-icons.mjs` 从 `logo.png` 生成，`favicon.ico` 含 16/32/48/64。
+- 换标流程：替换 `logo.png` → `npm run gen:pwa-icons` → `npm run gen:og`。
+- `apple-touch-icon` 仍是直角底（iOS 自己加圆角）；maskable 内容占 80% 白底。
+- 旧的罗盘设计稿与排除方案保留在 git 历史与 `work/logo-explore/`，不再使用。
 
 ### buildId 与部署
 

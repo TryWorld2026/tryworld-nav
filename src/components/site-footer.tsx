@@ -18,7 +18,7 @@ export function SiteFooter() {
             href="/"
             className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-foreground"
           >
-            <NavMark className="h-[22px] w-[22px] text-gongke-orange" />
+            <NavMark className="h-[22px] w-[22px]" />
             {SITE.name}
           </Link>
 
@@ -57,7 +57,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-9 flex flex-col justify-between gap-2 text-[12px] text-foreground/45 sm:flex-row">
-          <span>© 2026 {SITE.name} · TryWorld Index</span>
+          <span>© 2026 {SITE.name}</span>
           <span>尝试，即世界。Explore by trying.</span>
         </div>
       </div>

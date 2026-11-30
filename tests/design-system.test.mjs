@@ -56,8 +56,8 @@ test('布局只保留页眉、主内容、页脚；不再挂侧栏与 Tab 栏', 
   assert.match(layout, /<main id="main-content"/);
 });
 
-test('页眉五个一级入口，不再有分类下拉触发点', () => {
-  for (const href of ['/tools', '/categories', '/decide', '/news', '/community']) {
+test('页眉六个一级入口，不再有分类下拉触发点', () => {
+  for (const href of ['/tools', '/categories', '/decide', '/news', '/free-tokens', '/community']) {
     assert.ok(header.includes(`href="${href}"`) || header.includes(`'${href}'`), `页眉缺少 ${href}`);
   }
   assert.doesNotMatch(header, /tools-nav-trigger/);
@@ -82,9 +82,13 @@ test('图标、manifest 与离线兜底页使用浅色画布', () => {
   const publicIcon = readFileSync('public/assets/site/icon.svg', 'utf8');
   assert.equal(publicIcon, icon);
   assert.match(icon, /fill="#FFFFFF"/);
-  assert.match(icon, /stroke="#0B0B0C"/);
-  assert.match(icon, /fill="#F2693C"/);
+  assert.match(icon, /<image[^>]+href="data:image\/png;base64,/);
   assert.doesNotMatch(icon, /#161D1B|#F2EEE6/);
+
+  for (const file of ['logo.png', 'logo-64.png', 'favicon-32.png', 'apple-touch-icon.png']) {
+    const png = readFileSync(`public/assets/site/${file}`);
+    assert.equal(png.subarray(1, 4).toString('ascii'), 'PNG', `${file} 不是 PNG`);
+  }
 
   const sw = readFileSync('scripts/generate-sw.mjs', 'utf8');
   assert.match(sw, /background:#FFFFFF/);

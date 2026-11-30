@@ -24,7 +24,7 @@ export const metadata: Metadata = withOg(
   {
   ...canonical('/offline'),
   title: '当前离线',
-  description: '网络连接已断开，恢复网络后刷新页面即可继续浏览试界导航。',
+  description: '网络连接已断开，恢复网络后刷新页面即可继续浏览试界 TryWorld。',
   robots: { index: false },
   },
   '/offline',

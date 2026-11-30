@@ -324,7 +324,7 @@ describe('移动端交互', () => {
     }
   });
 
-  test('移动菜单含五个一级入口，社区可达', async (t) => {
+  test('移动菜单含六个一级入口，社区可达', async (t) => {
     if (!ready(t)) return;
     const { browser, page } = await openPage({ width: 390, height: 844 }, true);
     try {
@@ -333,7 +333,7 @@ describe('移动端交互', () => {
       await page.locator(MENU_BUTTON).first().click();
       await page.waitForTimeout(400);
 
-      for (const href of ['/tools', '/categories', '/decide', '/news', '/community', '/favorites']) {
+      for (const href of ['/tools', '/categories', '/decide', '/news', '/free-tokens', '/community', '/favorites']) {
         const link = page.locator(`a[href='${href}']:visible`).first();
         assert.ok(await link.isVisible(), `移动菜单缺少 ${href}`);
       }
@@ -350,7 +350,7 @@ describe('移动端交互', () => {
     }
   });
 
-  test('汉堡菜单能打开、含五个一级入口、能关闭', async (t) => {
+  test('汉堡菜单能打开、含六个一级入口、能关闭', async (t) => {
     if (!ready(t)) return;
     const { browser, page, errors } = await openPage({ width: 390, height: 844 }, true);
     try {
@@ -364,7 +364,7 @@ describe('移动端交互', () => {
       assert.equal(await close.count(), 1, '菜单应出现');
       assert.ok(await close.first().isVisible(), '菜单面板应可见');
 
-      for (const href of ['/tools', '/categories', '/decide', '/news', '/community', '/favorites']) {
+      for (const href of ['/tools', '/categories', '/decide', '/news', '/free-tokens', '/community', '/favorites']) {
         assert.ok(
           (await page.locator(`a[href='${href}']:visible`).count()) > 0,
           `菜单应含 ${href}`,
@@ -622,7 +622,7 @@ describe('桌面端交互', () => {
     }
   });
 
-  test('页眉五个一级入口都可达', async (t) => {
+  test('页眉六个一级入口都可达', async (t) => {
     if (!ready(t)) return;
     const { browser, page, errors } = await openPage({ width: 1440, height: 900 }, false);
     try {
@@ -641,6 +641,7 @@ describe('桌面端交互', () => {
       }
       assert.ok(await page.locator("header a[href='/tools']").first().isVisible(), '页眉应有工具入口');
       assert.ok(await page.locator("header a[href='/categories']").first().isVisible(), '页眉应有场景入口');
+      assert.ok(await page.locator("header a[href='/free-tokens']").first().isVisible(), '页眉应有羊毛入口');
 
       assert.deepEqual(realErrors(errors), [], '桌面端首页不应有 console 错误');
     } finally {

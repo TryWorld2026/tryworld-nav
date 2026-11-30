@@ -2,7 +2,7 @@
   "name": "tryworld-portal",
   "version": "1.0.0",
   "private": true,
-  "description": "试界导航 — 智能体与 AI 工具导航门户",
+  "description": "试界 TryWorld — AI 工具导航站",
   "scripts": {
     "dev": "next dev",
     "fetch:free-tokens": "node scripts/fetch-free-tokens.mjs",
@@ -15,6 +15,7 @@
     "gen:check": "node scripts/generate-nav.mjs --check && node scripts/generate-search-index.mjs --check && node scripts/gen-verdict-index.mjs --check",
     "gen:thumbs": "node scripts/gen-thumbs.mjs",
     "gen:pwa-icons": "node scripts/gen-pwa-icons.mjs",
+    "gen:og": "node scripts/gen-og.mjs",
     "verdicts:check": "node scripts/check-verdicts.mjs",
     "extras:check": "node scripts/check-extras.mjs",
     "verdicts:draft": "node scripts/draft-verdicts.mjs --limit 200",

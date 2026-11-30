@@ -22,7 +22,7 @@ export const metadata: Metadata = withOg(
   {
   ...canonical('/favorites'),
   title: '我的收藏',
-  description: '你在试界导航收藏的 AI 工具，保存在本机浏览器里，不需要账号。',
+  description: '你在试界 TryWorld 收藏的 AI 工具，保存在本机浏览器里，不需要账号。',
   robots: { index: false, follow: false },
   },
   '/favorites',

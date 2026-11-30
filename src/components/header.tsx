@@ -74,7 +74,7 @@ export function Header() {
               href="/"
               className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
             >
-              <NavMark className="h-[22px] w-[22px] text-gongke-orange" />
+              <NavMark className="h-[22px] w-[22px]" />
               {SITE.name}
             </Link>
 
@@ -129,7 +129,7 @@ export function Header() {
         <div className="fixed inset-0 z-50 flex flex-col bg-background md:hidden">
           <div className="content-container flex h-[68px] shrink-0 items-center justify-between">
             <Link prefetch={false} href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 text-[15px] font-semibold">
-              <NavMark className="h-[22px] w-[22px] text-gongke-orange" />
+              <NavMark className="h-[22px] w-[22px]" />
               {SITE.name}
             </Link>
             <button

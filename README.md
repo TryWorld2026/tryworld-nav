@@ -1,15 +1,15 @@
-# 试界导航 · tryworld-nav
+# 试界 TryWorld · tryworld-nav
 
 > 2081 个 AI 工具，26 个场景，363 条编辑判断。  
 > 不按热度排，按你要做的事找。
 
 [线上站点](https://nav.tryworld.com.cn) · [怎么选](https://nav.tryworld.com.cn/decide) · [资讯](https://nav.tryworld.com.cn/news) · [Token 羊毛](https://nav.tryworld.com.cn/free-tokens) · [仓库](https://github.com/TryWorld2026/tryworld-nav)
 
-![试界导航首页：白底、大字「尝试，即世界」、下方是产品截图工具墙](docs/assets/home.jpg)
+![试界 TryWorld 首页：白底、大字「尝试，即世界」、下方是产品截图工具墙](docs/assets/home.jpg)
 
 ## 这是什么
 
-试界导航是试界 TryWorld 维护的 AI 工具导航站。它不追求把工具排成一个热度榜，而是尽量回答三个问题：
+试界 TryWorld 是一个 AI 工具导航站。它不追求把工具排成一个热度榜，而是尽量回答三个问题：
 
 - **这个工具适合谁、不适合谁？**
 - **同类里它和谁真的构成二选一？**
@@ -144,7 +144,7 @@ CI（`.github/workflows/deploy.yml`）每天定时构建并部署；媒体从 Gi
 | 7 | **搜索按任务语展开**：中文复合词拆分 + 意图词 + 覆盖率排序；筛选状态写进 URL。 |
 | 8 | **唯一的服务端例外**：`/api/free-tokens.md` 的同源代理；Next 侧没有任何 request-time 路由。 |
 | 9 | **PWA / 离线**：Service Worker、`/offline`、192/512/maskable 图标；不缓存 HTML，避免部署后白屏。 |
-| 10 | **标志是导航站子品牌图形（罗盘）**：不与母品牌 tw 主标混用；图标母版在 `src/app/icon.svg`。 |
+| 10 | **标志是蓝色 T 标**：用户提供的品牌图形（`public/assets/site/logo.png`）；页眉/页脚用 `logo-64.png`，PWA / favicon 由 `gen:pwa-icons` 生成。 |
 
 ## 合规与来源
 
@@ -162,6 +162,6 @@ CI（`.github/workflows/deploy.yml`）每天定时构建并部署；媒体从 Gi
 
 ## 最近更新
 
-**2026-11-30**：全站浅色极简改版；资讯客户端直连 AIHOT；搜索面板重做；首页工具墙跑马灯；新增 Token 羊毛页与同源 Worker 代理；页眉六入口。
+**2026-11-30**：全站浅色极简改版；品牌名统一为「试界 TryWorld」；标志换为蓝色 T 标；资讯客户端直连 AIHOT；搜索面板重做；首页工具墙跑马灯；新增 Token 羊毛页与同源 Worker 代理；页眉六入口。
 
 数字会随抓取变化。以 `npm run census` 与 `npm run gen:check` 的输出为准，不要手抄。

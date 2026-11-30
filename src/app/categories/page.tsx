@@ -9,7 +9,7 @@ export const metadata: Metadata = withOg(
     ...canonical('/categories'),
     title: '所有场景',
     description:
-      '试界导航的 26 个 AI 场景：从图像、视频、写作到办公、营销、法务。按你想做的事开始，而不是按它用了什么技术开始。',
+      '试界 TryWorld 的 26 个 AI 场景：从图像、视频、写作到办公、营销、法务。按你想做的事开始，而不是按它用了什么技术开始。',
   },
   '/categories',
 );

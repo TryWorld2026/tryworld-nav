@@ -1,12 +1,12 @@
 /*
- * 试界导航 Service Worker。
+ * 试界 TryWorld Service Worker。
  *
  * 由 scripts/generate-sw.mjs 生成 —— 不要直接编辑这个文件，改脚本再重跑。
- * 版本：f0a7dba3
+ * 版本：936735e6
  */
 'use strict';
 
-const VERSION = 'f0a7dba3';
+const VERSION = '936735e6';
 const PREFIX = 'tw-';
 const CACHE = PREFIX + VERSION;
 

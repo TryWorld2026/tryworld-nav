@@ -9,7 +9,7 @@ export const metadata: Metadata = withOg(
     ...canonical('/tools'),
     title: '全部工具',
     description:
-      '浏览试界导航收录的所有 AI 工具与智能体，支持按分类、标签、价格、平台筛选，可按最近更新排序。',
+      '浏览试界 TryWorld 收录的所有 AI 工具与智能体，支持按分类、标签、价格、平台筛选，可按最近更新排序。',
   },
   '/tools',
 );

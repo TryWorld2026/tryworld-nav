@@ -24,7 +24,7 @@
     "slug": "editors-picks",
     "name": "编辑推荐",
     "title": "编辑推荐的AI产品",
-    "intro": "试界导航编辑精选推荐的AI产品",
+    "intro": "试界 TryWorld 编辑精选推荐的 AI 产品",
     "seo_description": "",
     "icon": "editor_picks_tagicon_1_6rt1qnjncc.svg",
     "iconUrl": "/assets/tags/editors-picks.svg"
@@ -85,7 +85,7 @@
     "name": "AI数字人",
     "title": "AI数字人生成工具",
     "intro": "AI数字人克隆、生成和制作工具",
-    "seo_description": "试界导航整理了数十个AI虚拟数字人克隆、生成和制作工具，帮助你无需真人出镜即可制作逼真的视频。",
+    "seo_description": "试界 TryWorld 整理了数十个 AI 虚拟数字人克隆、生成和制作工具，帮助你无需真人出镜即可制作逼真的视频。",
     "icon": "digital_human_tagicon_6xv241scqs.svg",
     "iconUrl": "/assets/tags/ai-digital-human-tools.svg"
   }
