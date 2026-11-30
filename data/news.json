@@ -1,5 +1,57 @@
 [
   {
+    "id": "gboxv1y6ltaj6t6w1k6i4fhbu",
+    "title": "火山引擎发布 Seed Audio 1.5：新增视频参考、6分钟生成与音频分轨",
+    "originalTitle": "Seed Audio 1.5：看懂画面，更懂配音",
+    "summary": "火山引擎推出新一代音频创作模型 Seed Audio 1.5，首次支持视频参考输入，可根据画面生成匹配的对白、音效与音乐。单次生成时长从约2分钟提升至6分钟、最多支持6个声音参考，支持按内容类型或角色拆分音频分轨，并针对30个语种的视频翻译配音做了定向优化。模型已登陆即梦、剪映等应用，Seed Audio 1.5 API 将于本周上线火山方舟。",
+    "source": "公众号：火山引擎",
+    "originalUrl": "https://mp.weixin.qq.com/s/uwwYZN_zCVQyOt0Y9pEZwA",
+    "aihotUrl": "https://aihot.news/items/gboxv1y6ltaj6t6w1k6i4fhbu",
+    "publishedAt": "2026-11-30T07:04:14.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "cclr49i7v4yk8gi5nwjsei98b",
+    "title": "阿里发布全双工实时语音模型 Qwen-Audio-3.1-Live",
+    "originalTitle": "阿里发布 Qwen-Audio-3.1-Live 模型：支持边听边说边办事",
+    "summary": "阿里 11 月 30 日发布面向实时通话与任务协作的全双工实时语音模型 Qwen-Audio-3.1-Live，支持边听、边说、边办事。模型采用 A/S 双流交错架构，语音前台负责倾听回应，后台可接入用户模型或业务系统做推理和工具调用，实时协作 Harness 负责任务管理、上下文衔接和音频处理。模型已上线千问 AI 平台并提供 API 服务，适用客服、同声传译、车载语音等场景。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/034/426.htm",
+    "aihotUrl": "https://aihot.news/items/cclr49i7v4yk8gi5nwjsei98b",
+    "publishedAt": "2026-11-30T06:48:12.573Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "bhdl1wme0b0xpjlrpl10z715c",
+    "title": "匿名模型 HungerG 现身 Qoder，实为阶跃星辰 Step5 早期版本",
+    "originalTitle": null,
+    "summary": "匿名模型 HungerG 近日现身阿里 Qoder 平台，Qoder 确认其来自阶跃星辰，是 Step 5 的早期版本。该模型在今晚 24:00 前于 Qoder 和 Qoder IDE 限时免费开放，模型列表仍显示为 HungerG。阶跃星辰同步发布预热视频指向 HungerG，并称 Step 5 即将到来，但尚未公布正式上线时间。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/034/425.htm",
+    "aihotUrl": "https://aihot.news/items/bhdl1wme0b0xpjlrpl10z715c",
+    "publishedAt": "2026-11-30T06:46:06.913Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "p429mlkiui66phpsffandl7j2",
+    "title": "阿里云虚拟数字人今起停止新购，2027 年 11 月 30 日全面停服",
+    "originalTitle": "阿里云虚拟数字人今起不再支持新购，明年 11 月底全面停止服务",
+    "summary": "阿里云虚拟数字人自 11 月 30 日起停止新购服务，已购客户可用至服务到期，官方将于明年 5 月 31 日停止续订及版本更新。自 2027 年 11 月 30 日起该产品全面停止服务，控制台、支持服务和工单服务同步下线，退款服务也于该日期截止。官方建议用户迁移至蚂蚁灵境数字人、相芯数字人、一知智能 AI 直播数字人等云市场产品。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/034/414.htm",
+    "aihotUrl": "https://aihot.news/items/p429mlkiui66phpsffandl7j2",
+    "publishedAt": "2026-11-30T06:24:06.940Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
     "id": "cujx2apx0xq8vywchu2ousxpq",
     "title": "MIT 新框架揭示人类与 AI 协作何时失效、如何校准信任",
     "originalTitle": "A new model helps AI and humans team up effectively",
@@ -634,6 +686,19 @@
     "publishedAt": "2026-11-29T08:19:49.287Z",
     "category": "industry",
     "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "dees9ka9t0eakhv9z08ywbwi9",
+    "title": "Beren Millidge：AI 安全担忧在普通美国人中已明显主流化",
+    "originalTitle": "AI Safety Seems Dramatically More Mainstream Now",
+    "summary": "Beren Millidge 在田纳西乡村的感恩节聚会上发现，AI 安全担忧已明显主流化：往年亲友对 AI 反应平淡，今年几乎每次提到从事 AI 工作，对方都会主动谈及 AI 风险、监管缺失甚至生存风险。这些对话对象多为退休专业人士、90% 以上是共和党支持者，说明 AI 放缓与监管存在跨党派共识；最常被自发提及的是子孙就业、可控性和滥用风险。",
+    "source": "Beren Millidge 研究博客（RSS）",
+    "originalUrl": "https://www.beren.io/2026-11-29-AI-Safety-Seems-Dramatically-More-Mainstream-Now/",
+    "aihotUrl": "https://aihot.news/items/dees9ka9t0eakhv9z08ywbwi9",
+    "publishedAt": "2026-11-29T08:00:00.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
     "reason": null
   },
   {
@@ -10673,58 +10738,6 @@
     "reason": null
   },
   {
-    "id": "edmf4gjl80s2neuc4w0vjgsbp",
-    "title": "Thinking Machines Lab 发布循环 Transformer 模型 Inkling 2 Mini",
-    "originalTitle": "TML 发布循环 Transformer 模型 Inkling 2 Mini，多项表现在 100B 以内领先",
-    "summary": "Thinking Machines Lab（TML）于当地时间本月 20 日发布循环 Transformer 架构模型 Inkling 2 Mini。模型共 24 层，分四个 6 层模块，中间两个模块运行 3 次，并对专家节点从 384 个剪枝至 128 个；整体为 26.4B-A3.4B，考虑循环后每个词元激活权重 5.4B。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/030/907.htm",
-    "aihotUrl": "https://aihot.news/items/edmf4gjl80s2neuc4w0vjgsbp",
-    "publishedAt": "2026-11-23T06:55:25.030Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "znl2o8fx2o5uru8nigmau6cgi",
-    "title": "Mistral AI 在新加坡设立亚太总部，为政府机构开发定制主权 AI 模型",
-    "originalTitle": "法国人工智能企业 Mistral AI 在新加坡设立亚太总部，为政府开发定制 AI 模型",
-    "summary": "法国 AI 企业 Mistral AI 于 11 月 20 日宣布在新加坡设立亚太总部，计划 2027 年将该区域员工增至 200 人以上。新加坡办公室将作为扩展科学中心，围绕公共部门、高科技制造和机器人三大领域开发主权 AI 模型。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/030/904.htm",
-    "aihotUrl": "https://aihot.news/items/znl2o8fx2o5uru8nigmau6cgi",
-    "publishedAt": "2026-11-23T06:43:36.073Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": null
-  },
-  {
-    "id": "y5za724b59wakmnuc8pwfhak9",
-    "title": "中国气象局与上海人工智能实验室推出地球系统智能科研平台“ZHU·GE”",
-    "originalTitle": "我国研发的地球系统智能科研平台“ZHU·GE”推出",
-    "summary": "地球系统智能科研平台“ZHU·GE”在2026雄安气象人工智能国际研讨会上正式推出，由中国气象局与上海人工智能实验室共同牵头研发。平台汇集约10PB公共科学数据、首批1PB中国气象局授权数据及约200万条文献记录，内置5,000余项代码工具和10多项通用科学研究技能，可由自然语言目标自主规划研究路线并开展实验。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/030/899.htm",
-    "aihotUrl": "https://aihot.news/items/y5za724b59wakmnuc8pwfhak9",
-    "publishedAt": "2026-11-23T06:33:00.833Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "wn818rc2jythqe2yngvulo15t",
-    "title": "SpaceXAI 论文介绍 X 社区笔记 AI Writer 的设计与产出占比",
-    "originalTitle": "SpaceXAI paper: AI note writers on X now supply a large share of helpful Community Notes, yet every note still needs human raters to deci...",
-    "summary": "SpaceXAI 团队发布论文，介绍 X Community Notes 自 9 月 2 日开放的 AI Note Writer API 及最大 AI 客户端 Community Writer 的设计，后者用 2 个 Grok 模型起草、过滤弱稿并删除早期评分不佳的笔记，所有笔记仍需人工评分决定是否展示。",
-    "source": "X：Rohan Paul (@rohanpaul_ai)",
-    "originalUrl": "https://x.com/rohanpaul_ai/status/2124735210214568371",
-    "aihotUrl": "https://aihot.news/items/wn818rc2jythqe2yngvulo15t",
-    "publishedAt": "2026-11-23T05:22:04.000Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": null
-  },
-  {
     "id": "jmwvt06m28bn5v5mek14llnlx",
     "title": "蚂蚁 inclusionAI 发布开源权重多模态模型 Ling-3.2-air",
     "originalTitle": "inclusionAI/Ling-3.2-air",
@@ -10735,19 +10748,6 @@
     "publishedAt": "2026-11-23T03:55:12.000Z",
     "category": "ai-models",
     "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "ieyb9ul94lhhe75vqo5mxlny5",
-    "title": "特朗普发帖呼吁 Nvidia 董事会重新雇用黄仁勋",
-    "originalTitle": "President Trump just posted.",
-    "summary": "特朗普在 Truth Social 发帖称，希望 Nvidia 董事会重新雇用黄仁勋，并称这对公司和美国都是最好的事情。Rohan Paul 转发了这条帖文截图，帖子显示 812 次 ReTruths 和 3.18k 点赞。",
-    "source": "X：Rohan Paul (@rohanpaul_ai)",
-    "originalUrl": "https://x.com/rohanpaul_ai/status/2124708759255843188",
-    "aihotUrl": "https://aihot.news/items/ieyb9ul94lhhe75vqo5mxlny5",
-    "publishedAt": "2026-11-23T03:36:58.000Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
     "reason": null
   },
   {

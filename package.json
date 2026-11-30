@@ -5,7 +5,8 @@
   "description": "试界导航 — 智能体与 AI 工具导航门户",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/fetch-aihot.mjs && node scripts/fetch-aihot-daily.mjs && node scripts/generate-llms-full.mjs && npm run gen:all && node scripts/generate-sw.mjs && npm run gen:thumbs && next build",
+    "fetch:free-tokens": "node scripts/fetch-free-tokens.mjs",
+    "build": "node scripts/fetch-aihot.mjs && node scripts/fetch-aihot-daily.mjs && node scripts/fetch-free-tokens.mjs && node scripts/generate-llms-full.mjs && npm run gen:all && node scripts/generate-sw.mjs && npm run gen:thumbs && next build",
     "start": "next start",
     "lint": "eslint .",
     "gen:nav": "node scripts/generate-nav.mjs",

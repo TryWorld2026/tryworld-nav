@@ -133,6 +133,17 @@
 `tests/interaction.test.mjs` 的 `realErrors()` 明确过滤 `aihot.news` 与 `ERR_FAILED`，
 不把它算作本站的 console 错误。
 
+## 5.2 Token 羊毛（2026-11-30 追加）
+
+- `scripts/fetch-free-tokens.mjs` 在构建前抓 `https://aihot.news/free-tokens.md`
+  （AIHOT 公开规则给出的机读入口；网页 /free-tokens 对程序 403），解析成
+  `data/free-tokens.json`：67 条 / 每天 14、每周 1、每月 8、其他 44。抓取失败保留旧数据。
+- `/free-tokens`：按频率分组；每条含额度、领取方式、能用在、门槛、有效期、截止、
+  核实日期与提供方官方链接；详情默认折叠，列表两列扫读。
+- 来源：页面写「数据来源：AIHOT（仅作整理）」，**不链 AIHOT**；数据保留
+  `sourceUrl` / `sourceMd`，遵守其「不得删除来源与 canonical」的规则。
+- 入口：页眉第六项「羊毛」、移动菜单、页脚、sitemap 均已接入。
+
 ## 6. 验证
 
 - `npm run build` 通过；`npm test` **187/187**。

@@ -27,6 +27,7 @@ const NAV = [
   { href: '/categories', label: '场景' },
   { href: '/decide', label: '怎么选', testId: 'decide-nav-link' },
   { href: '/news', label: '资讯', testId: 'news-nav-link' },
+  { href: '/free-tokens', label: '羊毛' },
   { href: '/community', label: '社区', testId: 'community-nav-link' },
 ];
 
@@ -152,6 +153,9 @@ export function Header() {
             </Link>
             <Link prefetch={false} href="/news" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
               资讯
+            </Link>
+            <Link prefetch={false} href="/free-tokens" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
+              羊毛
             </Link>
             <Link prefetch={false} href="/community" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
               社区

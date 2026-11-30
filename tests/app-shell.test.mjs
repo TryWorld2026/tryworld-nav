@@ -88,17 +88,31 @@ test('页脚有关于页与收藏，且不再有侧栏 / Tab 栏', (t) => {
   }
 });
 
-test('页眉五个一级目的地，工具 / 场景 / 怎么选 / 资讯 / 社区', (t) => {
+test('页眉六个一级目的地，工具 / 场景 / 怎么选 / 资讯 / 羊毛 / 社区', (t) => {
   if (skipIfNoBuild(t)) return;
   const html = page('index.html');
   assert.ok(html);
   for (const id of ['decide-nav-link', 'news-nav-link', 'community-nav-link']) {
     assert.ok(html.includes(id), `页眉缺少一级入口 ${id}`);
   }
-  for (const href of ['/tools', '/categories', '/decide', '/news', '/community']) {
+  for (const href of ['/tools', '/categories', '/decide', '/news', '/free-tokens', '/community']) {
     assert.ok(html.includes(`href="${href}"`), `页眉缺少 ${href}`);
   }
   assert.ok(!html.includes('community-sidebar-link'), '侧栏不应重复社区入口');
+});
+
+test('Token 羊毛页生成：四组、来源说明与领取出口都在', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const html = page('free-tokens.html');
+  assert.ok(html, 'free-tokens.html 应存在');
+  assert.match(html, /Token 羊毛/, '缺少页面标题');
+  for (const label of ['每天都能领', '每周都能领', '每月都能领', '其他福利']) {
+    assert.match(html, new RegExp(label), `缺少分组「${label}」`);
+  }
+  assert.match(html, /数据来源：AIHOT/, '缺少来源说明');
+  assert.match(html, /去领/, '缺少领取出口');
+  const rows = (html.match(/核实于/g) ?? []).length;
+  assert.ok(rows >= 60, `核实日期应逐条出现，实际 ${rows}`);
 });
 
 test('首页 hero 保留工具主入口与帮我选次入口', (t) => {

@@ -71,6 +71,7 @@ function contentBuildId() {
     'data/latest-additions.json',
     'data/collections.json',
     'data/news.json',
+  'data/free-tokens.json',
     'data/aihot-daily.json',
     'data/home-rails.json',
     'data/category-order.json',

@@ -35,6 +35,9 @@ export function SiteFooter() {
             <Link prefetch={false} href="/news" data-testid="news-footer-link" className="transition-colors hover:text-foreground">
               资讯
             </Link>
+            <Link prefetch={false} href="/free-tokens" className="transition-colors hover:text-foreground">
+              羊毛
+            </Link>
             <Link prefetch={false} href="/community" data-testid="community-footer-link" className="transition-colors hover:text-foreground">
               社区
             </Link>
