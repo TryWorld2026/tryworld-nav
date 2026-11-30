@@ -1,5 +1,44 @@
 [
   {
+    "id": "ej1bax8ts52k6z2fjqan7n20r",
+    "title": "韩国 GS Group 江原道开建号称亚洲最大的 GW 级 AI 数据中心，消息称 Anthropic 有意租赁",
+    "originalTitle": "韩国“亚洲最大”GW 级数据中心动工，消息称 Anthropic 有意租赁",
+    "summary": "GS Group 在江原道东海市举行东海 GS AI 数据中心开工仪式，这是韩国三大超级项目下首个动工的 GW 级数据中心，号称亚洲最大，韩国总统李在明出席。项目计划分 2 阶段建成共 2.4GW，建筑与算力投资合计 120 万亿韩元（约 5,958 亿元人民币），首座 100MW 设施预计 2028Q2 投运，2029 年完整竣工。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/034/465.htm",
+    "aihotUrl": "https://aihot.news/items/ej1bax8ts52k6z2fjqan7n20r",
+    "publishedAt": "2026-11-30T07:40:15.427Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "ge2w94svjbf53muuazgib4qh9",
+    "title": "豆包工作独家接入即梦插件，对话即可创作视频",
+    "originalTitle": "豆包工作独家接入即梦插件：对话就能创作视频，电脑、手机端均可用",
+    "summary": "豆包工作于 11 月 30 日宣布独家接入即梦插件，用户可通过对话直连即梦 Web 专业画布，支持 3D 导演台、深度动作捕捉、智能粗剪等专业能力，电脑和手机端均可使用。调用即梦短剧创作插件可一键使用短剧工作流，内置剧本模型 DreamScript，支持批量生成多集内容。此前 11 月 27 日豆包工作已独家接入剪映官方插件，实现一句话剪辑视频。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/034/451.htm",
+    "aihotUrl": "https://aihot.news/items/ge2w94svjbf53muuazgib4qh9",
+    "publishedAt": "2026-11-30T07:33:35.330Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "qrke9btwjvb2xfbqsdradw949",
+    "title": "字节火山引擎发布音频创作模型 Seed Audio 1.5：首次支持视频参考与音频分轨",
+    "originalTitle": "字节火山引擎发布音频创作模型 Seed Audio 1.5：支持视频参考、音频分轨",
+    "summary": "字节火山引擎发布新一代音频创作模型 Seed Audio 1.5，首次支持视频参考，单次生成时长从约 2 分钟提升至 6 分钟，最多支持 6 个声音参考。模型支持音频分轨，可独立输出人声、音乐、音效并按角色灵活拆分，对接专业混音流程；已上线即梦、剪映、LibTV 等应用，API 将于本周上线火山方舟。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/034/440.htm",
+    "aihotUrl": "https://aihot.news/items/qrke9btwjvb2xfbqsdradw949",
+    "publishedAt": "2026-11-30T07:15:38.390Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
     "id": "gboxv1y6ltaj6t6w1k6i4fhbu",
     "title": "火山引擎发布 Seed Audio 1.5：新增视频参考、6分钟生成与音频分轨",
     "originalTitle": "Seed Audio 1.5：看懂画面，更懂配音",
@@ -10,6 +49,19 @@
     "publishedAt": "2026-11-30T07:04:14.000Z",
     "category": "ai-models",
     "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "iqqbztacjrcp2gha750uugypy",
+    "title": "前 OpenAI 研究员阿申布伦纳称 SK 海力士将是强化学习时代的英伟达",
+    "originalTitle": "前 OpenAI 研究员、“AI 预言家”阿申布伦纳：SK 海力士将是强化学习时代的英伟达",
+    "summary": "据韩媒 Chosun Daily 报道，前 OpenAI 研究员利奥波德·阿申布伦纳在旗下对冲基金 Situational Awareness 24 日公布的 167 页投资者信中称 SK 海力士是强化学习时代的英伟达，其中 10 页专门分析该公司。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/034/434.htm",
+    "aihotUrl": "https://aihot.news/items/iqqbztacjrcp2gha750uugypy",
+    "publishedAt": "2026-11-30T07:00:33.570Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
     "reason": null
   },
   {
@@ -10634,32 +10686,6 @@
     "reason": null
   },
   {
-    "id": "e5donglkuiwlw0bly79066brh",
-    "title": "Meta 发布 TLX 报告：为 Triton 在 Hopper、Blackwell 和 AMD GPU 上带来 warp 组级控制",
-    "originalTitle": "Meta TLX Brings Warp-Group GPU Control to Triton on Hopper, Blackwell, AMD",
-    "summary": "Meta 发布 TLX（Triton Low-Level Extensions）详细报告，该扩展让 Python 级 Triton 内核可直接使用 warp group、mbarrier、TMA、TMEM 和 cluster 等硬件能力。",
-    "source": "MarkTechPost（RSS）",
-    "originalUrl": "https://www.marktechpost.com/2026/11/23/meta-tlx-triton-low-level-extensions/",
-    "aihotUrl": "https://aihot.news/items/e5donglkuiwlw0bly79066brh",
-    "publishedAt": "2026-11-23T08:24:57.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "deb7wuqjahf76ljatgw2608rn",
-    "title": "Arena 第 47 周大模型周榜：谷歌 Gemini 4 Neon 空降综合第 3，阿里 Qwen4-Max 智能体榜首秀第 18",
-    "originalTitle": "AI 大模型周榜：谷歌 Gemini 4 Neon 新登综合第 3，阿里 Qwen4-Max 智能体首秀第 18",
-    "summary": "Arena 第 47 周榜单中，谷歌 Gemini 4 Neon (High) 以 ELO 1513 分空降综合榜第 3，Anthropic Claude Fable 5.2 (Max) 以 1503 分列第 7，Gemini 4 Hydrogen (High) 以 1490 分并列第 18。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/030/935.htm",
-    "aihotUrl": "https://aihot.news/items/deb7wuqjahf76ljatgw2608rn",
-    "publishedAt": "2026-11-23T08:01:38.940Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
     "id": "e6cnywuzdmufc00ihef8h29w2",
     "title": "Ai2 发布 RoboTrack 点跟踪基准与数据集，并推出 RoboTracker 模型",
     "originalTitle": "RoboTrack: Point tracking for real-world robotic manipulation",
@@ -10670,45 +10696,6 @@
     "publishedAt": "2026-11-23T08:00:00.000Z",
     "category": "paper",
     "categoryLabel": "论文",
-    "reason": null
-  },
-  {
-    "id": "lgcrttk7qrmhcjlrenjpvpoh0",
-    "title": "阿里云 AgentLoop 记忆库、经验库及优化任务功能 12 月 7 日起收费，按 AI Credits 实际消耗量计费",
-    "originalTitle": "阿里云：AgentLoop 记忆库、经验库及优化任务功能 12 月 7 日起收费，按 AI Credits 实际消耗量计费",
-    "summary": "阿里云宣布 AgentLoop 的记忆库、经验库及优化任务三项功能将于北京时间 2026 年 12 月 7 日 00:00:00 起正式收费，用户使用这些功能产生的模型资源消耗按 AI Credits 实际消耗量计费。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/030/926.htm",
-    "aihotUrl": "https://aihot.news/items/lgcrttk7qrmhcjlrenjpvpoh0",
-    "publishedAt": "2026-11-23T07:36:19.557Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": null
-  },
-  {
-    "id": "qn7g89zaoh4cudd1lrd2o1wl8",
-    "title": "X Square Robot 发布 WALL-OSS-1.0 具身基础模型",
-    "originalTitle": "What if robots could go beyond predefined tasks? 🤖",
-    "summary": "X Square Robot 发布具身基础模型 WALL-OSS-1.0，采用原生 VLA 预训练，融合视觉、语言与动作，使机器人适应未预先定义的任务。模型在 312 个真实机器人任务上实现 55.1% 零样本成功率，无需任务专属演示或微调。配套的 XR Harness 可将「收拾桌子」这类高层指令转化为多步骤协调动作，技术博客、GitHub 仓库和 API 均已公开。",
-    "source": "X：自变量 X Square (@XSquareRobot)",
-    "originalUrl": "https://x.com/XSquareRobot/status/2124767551959757162",
-    "aihotUrl": "https://aihot.news/items/qn7g89zaoh4cudd1lrd2o1wl8",
-    "publishedAt": "2026-11-23T07:30:35.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "pvclbruxifwwyuxfirox3nujx",
-    "title": "Perplexity CEO 披露 Gemini 4 Neon 上线后 Ask 与 Computer 使用量增速",
-    "originalTitle": "Gemini 4 Neon has compounded at +10.6%/day in Ask (fast search) queries and +15.0%/day in Computer (agentic tasks) user-generated on Perp...",
-    "summary": "Aravind Srinivas 称，Gemini 4 Neon 在 Perplexity 上自首个完整日（11月19日至22日，按22小时匹配口径）以来，Ask（快速搜索）查询量以每日 +10.6% 复合增长，Computer（智能体任务）用户生成量以每日 +15.0% 复合增长。",
-    "source": "X：Aravind Srinivas（Perplexity CEO） (@AravSrinivas)",
-    "originalUrl": "https://x.com/AravSrinivas/status/2124765417378099414",
-    "aihotUrl": "https://aihot.news/items/pvclbruxifwwyuxfirox3nujx",
-    "publishedAt": "2026-11-23T07:22:06.000Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
     "reason": null
   },
   {
@@ -10868,19 +10855,6 @@
     "reason": null
   },
   {
-    "id": "tyttdr5y25gds6ojfo7ti6wdm",
-    "title": "vLLM 上用 AMD MoRI UMBP 把 KV 缓存池直接放到 NVMe，同容量吞吐追平 DRAM",
-    "originalTitle": "Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe",
-    "summary": "AMD 与 vLLM 团队在 AgentX 和 kvlab 智能体负载上实测，1.8 TB NVMe KV 池（基于 AMD 开源 MoRI 库的 UMBP）在 Kimi-K3 上吞吐与同容量 1.8 TB DRAM 池差距保持在 1% 以内，48、70、96 并发会话下分别为 +0.3%、+0.8%、−0.2%。",
-    "source": "vLLM 官方博客（RSS）",
-    "originalUrl": "https://vllm.ai/blog/2026-11-23-skip-the-dram-tier",
-    "aihotUrl": "https://aihot.news/items/tyttdr5y25gds6ojfo7ti6wdm",
-    "publishedAt": "2026-11-23T00:00:00.000Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": null
-  },
-  {
     "id": "tl8v9gto8rd3e4x40xfbljj13",
     "title": "AISI 红队论文：攻击策略选择会让 LLM 监视器评估结果失真",
     "originalTitle": "Attack policy selection can make monitor evaluations misleading",
@@ -10982,32 +10956,6 @@
     "publishedAt": "2026-11-22T00:00:00.000Z",
     "category": "opinion",
     "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "q0jpjfgyy1mkaupvp0j18y127",
-    "title": "蚂蚁开源 LingSante-3.1-air-VL 医疗多模态模型",
-    "originalTitle": "LingSante-3.1-air-VL 正式发布：面向真实医疗任务的原生多模态模型",
-    "summary": "蚂蚁集团发布并开源 LingSante-3.1-air-VL，是其首个开源多模态医疗大模型，基于 Ling-3.0-flash-VL 构建，总参数量 124B、激活参数 5.5B，支持文本与图像输入和最高 256K token 上下文窗口。",
-    "source": "蚂蚁百灵：Developer Blog（网页）",
-    "originalUrl": "https://developer.ant-ling.com/zh-CN/blogs/lingsante-3.1-air-vl",
-    "aihotUrl": "https://aihot.news/items/q0jpjfgyy1mkaupvp0j18y127",
-    "publishedAt": "2026-11-21T16:00:00.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "hzy9ajwl8139dnxk4sh56kjon",
-    "title": "蚂蚁百灵发布开源医疗模型 LingSante-3.1-flash",
-    "originalTitle": "LingSante：从医学推理到真实工作流，推动开放医学智能前沿",
-    "summary": "蚂蚁百灵推出 LingSante-3.1-flash，以 560B 总参数、每 token 激活约 25B 的 Hybrid-linear MoE 架构（最长 1M 上下文）原生融合医学推理与工作流执行能力。",
-    "source": "蚂蚁百灵：Developer Blog（网页）",
-    "originalUrl": "https://developer.ant-ling.com/zh-CN/blogs/lingsante-3.1-flash",
-    "aihotUrl": "https://aihot.news/items/hzy9ajwl8139dnxk4sh56kjon",
-    "publishedAt": "2026-11-21T16:00:00.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
     "reason": null
   }
 ]
