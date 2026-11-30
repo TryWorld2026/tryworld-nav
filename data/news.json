@@ -1,5 +1,18 @@
 [
   {
+    "id": "cujx2apx0xq8vywchu2ousxpq",
+    "title": "MIT 新框架揭示人类与 AI 协作何时失效、如何校准信任",
+    "originalTitle": "A new model helps AI and humans team up effectively",
+    "summary": "MIT 研究团队提出一个建模框架，刻画人类的行为偏差与 AI 模型机制如何共同决定人机协作效果。框架指出，当人类未意识到 AI 只是在重复自己已有（甚至错误）的判断时，团队表现会低于人或 AI 单独工作，且 AI 越强损害越大；对 AI 信任过度或不足同样会拖累表现。该框架可用于设计界面以校准信任，并指导训练能弥补人类知识缺口的模型。",
+    "source": "MIT News（RSS）",
+    "originalUrl": "https://news.mit.edu/2026/new-model-helps-ai-and-humans-team-up-effectively-1130",
+    "aihotUrl": "https://aihot.news/items/cujx2apx0xq8vywchu2ousxpq",
+    "publishedAt": "2026-11-30T05:00:00.000Z",
+    "category": "paper",
+    "categoryLabel": "论文",
+    "reason": null
+  },
+  {
     "id": "r3f8aytjk9svfgx0zrtk5psp2",
     "title": "澳大利亚央行警告：AI 技术进步助长网络攻击，金融体系运营风险上升",
     "originalTitle": "澳大利亚央行警告：AI 为澳金融体系带来的风险日益增长",
@@ -387,6 +400,19 @@
     "publishedAt": "2026-11-29T18:02:52.000Z",
     "category": "ai-products",
     "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "ez3ufxo39al5j8esal7drcuq2",
+    "title": "PFN 与 Starlight Engine 合作构建核聚变发电厂设计 AI 技术，助力 FAST 示范电厂发电验证",
+    "originalTitle": "PFNとStarlight Engine、トカマク型統合実証プラント「FAST」によるフュージョン（核融合）エネルギーの発電実証に向け、 物理シミュレーションとAIを融合し、発電プラント設計AI技術の構築で協業",
+    "summary": "Preferred Networks（PFN）与 Starlight Engine 宣布合作，为托卡马克型集成示范电厂 FAST 构建核聚变发电厂设计 AI 技术。",
+    "source": "Preferred Networks：AI 研究与产品",
+    "originalUrl": "https://www.preferred.jp/ja/news/pr20261130",
+    "aihotUrl": "https://aihot.news/items/ez3ufxo39al5j8esal7drcuq2",
+    "publishedAt": "2026-11-29T16:00:00.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
     "reason": null
   },
   {
@@ -10699,32 +10725,6 @@
     "reason": null
   },
   {
-    "id": "w8kr7sjj4g5yycg409g2rnojt",
-    "title": "MIT 提出模拟芯片设计方法 SLIC，小模型可本地部署接近 GPT-6-Astra 性能",
-    "originalTitle": "AI-driven technique could help engineers design analog chips faster and with less expense",
-    "summary": "MIT 研究者提出 SLIC（Small LM Iterating on Circuits）训练方法，通过带可验证奖励的多轮强化学习，把数十亿参数的小语言模型训练得能设计模拟集成电路，性能接近最新 GPT-6-Astra，但计算资源只占其很小一部分。",
-    "source": "MIT News（RSS）",
-    "originalUrl": "https://news.mit.edu/2026/ai-driven-technique-could-help-engineers-design-analog-chips-faster-and-less-expensive-1123",
-    "aihotUrl": "https://aihot.news/items/w8kr7sjj4g5yycg409g2rnojt",
-    "publishedAt": "2026-11-23T05:00:00.000Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": null
-  },
-  {
-    "id": "dusrrvphsk2lm8qswivm4s0vs",
-    "title": "智谱 GLM-5.4 上线 Coding Plan，新增视觉能力",
-    "originalTitle": "智谱 GLM-5.4 模型发布，已上线 Coding Plan",
-    "summary": "智谱官方运营人员宣布 GLM-5.4 模型已上线 Coding Plan，用户将模型名设置为 glm-5.4 即可使用。该模型新增视觉能力与更强的泛 Coding 能力，模型列表显示“1M”和“视觉”字样。V2、V3 及团队版用户的 GLM-5.4 使用额度提升至 1.5 倍，模型具体介绍信息暂未公布。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/030/809.htm",
-    "aihotUrl": "https://aihot.news/items/dusrrvphsk2lm8qswivm4s0vs",
-    "publishedAt": "2026-11-23T04:49:30.313Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
     "id": "jmwvt06m28bn5v5mek14llnlx",
     "title": "蚂蚁 inclusionAI 发布开源权重多模态模型 Ling-3.2-air",
     "originalTitle": "inclusionAI/Ling-3.2-air",
@@ -10956,19 +10956,6 @@
     "publishedAt": "2026-11-22T16:00:00.000Z",
     "category": "ai-products",
     "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "oy7x10mjisqtthcrhmu67wopv",
-    "title": "LlamaIndex 开源 8.1M 参数文档解析模型 OCRia-nano-1",
-    "originalTitle": "Introducing OCRia-nano-1",
-    "summary": "LlamaIndex 发布 OCRia-nano-1 的开放权重，一个 8.1M 参数的轻量文档解析模型，可在本地 CPU 上运行，权重托管在 Hugging Face，配套开源解析器 LiteParse（Apache 2.0）。",
-    "source": "LlamaIndex：产品、工程与评测",
-    "originalUrl": "https://www.llamaindex.ai/blog/introducing-ocria-nano-1",
-    "aihotUrl": "https://aihot.news/items/oy7x10mjisqtthcrhmu67wopv",
-    "publishedAt": "2026-11-22T16:00:00.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
     "reason": null
   },
   {

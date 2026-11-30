@@ -792,3 +792,37 @@
 :is(.tool-details, .article-content) ul > li::marker { color: #8a8a8e; }
 :is(.tool-details, .article-content) h2 { padding-left: 0; }
 :is(.tool-details, .article-content) h2::before { content: none; }
+
+/* ── 首页工具墙：无缝横向滚动 ─────────────────────────────────────────── */
+.wall-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+@keyframes wall-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.wall-track {
+  animation: wall-marquee 110s linear infinite;
+  will-change: transform;
+}
+
+.wall-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-track {
+    animation: none;
+  }
+  .wall-viewport {
+    overflow-x: auto;
+  }
+}

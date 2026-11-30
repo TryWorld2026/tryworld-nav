@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { asset } from '@/lib/assets';
 import {
   friendLinks,
+  hotTools,
   newestTools,
   newsItems,
   sections,
@@ -16,6 +17,7 @@ import { DATA_EPOCH } from '@/lib/catalog-index';
 import { priceShortLabel } from '@/lib/pricing';
 import { HeroSearch } from './hero-search';
 import { HomeNewsLive } from './home-news-live';
+import { shotSrcSet } from './tool-card';
 
 /**
  * 首页（2026-11-29 浅色极简版）。
@@ -28,7 +30,20 @@ import { HomeNewsLive } from './home-news-live';
  */
 
 const PICKS = ['cursor', 'jimeng-ai', 'gamma'];
-const WALL = ['lovart-ai', 'cursor', 'gamma'];
+/** 首页工具墙播放的数量。两个副本 → 无缝循环；28 张在 110s 内走完。 */
+const WALL_SIZE = 28;
+
+function wallTools() {
+  const seen = new Set<string>();
+  const out: typeof newestTools = [];
+  for (const t of [...hotTools, ...newestTools]) {
+    if (!t.image || seen.has(t.slug)) continue;
+    seen.add(t.slug);
+    out.push(t);
+    if (out.length >= WALL_SIZE) break;
+  }
+  return out;
+}
 
 function Label({ no, children }: { no: string; children: React.ReactNode }) {
   return (
@@ -74,7 +89,8 @@ function SectionHead({
 }
 
 export function HomeHero() {
-  const wall = WALL.map((slug) => toolBySlug.get(slug)).filter((t): t is NonNullable<typeof t> => Boolean(t?.image));
+  const wall = wallTools();
+  const loop = [0, 1];
 
   return (
     <section className="content-container pt-16 text-center md:pt-24 lg:pt-28">
@@ -124,29 +140,39 @@ export function HomeHero() {
         </Link>开始 ↓
       </p>
       <div className="mt-14 rounded-[28px] bg-muted p-3 ring-1 ring-inset ring-foreground/[0.03]">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {wall.map((t, i) => (
-            <figure
-              key={t.slug}
-              className={`overflow-hidden rounded-[18px] bg-background shadow-[0_1px_2px_rgba(11,11,12,0.06),0_12px_32px_-18px_rgba(11,11,12,0.25)] ${
-                i > 0 ? 'hidden sm:block' : ''
-              }`}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={asset(t.image!)}
-                alt={`${t.name} 界面`}
-                className="aspect-[4/3] w-full object-cover object-top"
-                loading="eager"
-                decoding="async"
-              />
-            </figure>
-          ))}
+        <div className="wall-viewport" aria-hidden="true">
+          <div className="wall-track flex w-max">
+            {loop.map((copy) => (
+              <div
+                key={copy}
+                className="flex shrink-0 gap-3 pr-3"
+                aria-hidden={copy === 1 ? 'true' : undefined}
+              >
+                {wall.map((t, i) => (
+                  <figure
+                    key={`${t.slug}-${copy}`}
+                    className="block w-[220px] shrink-0 overflow-hidden rounded-[16px] bg-background shadow-[0_1px_2px_rgba(11,11,12,0.06),0_12px_32px_-18px_rgba(11,11,12,0.25)] md:w-[300px]"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={asset(t.image!)}
+                      srcSet={shotSrcSet(t.image!)}
+                      sizes="(min-width: 768px) 300px, 220px"
+                      alt=""
+                      className="aspect-[4/3] w-full object-cover object-top"
+                      loading={copy === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
       <div className="mt-3 flex justify-between px-1 text-[12px] text-muted-foreground">
         <span>真实界面，不是渲染图</span>
-        <span>{wall.map((t) => t.name).join(' · ')}</span>
+        <span>滚动播放 · {wall.length} 个产品</span>
       </div>
     </section>
   );
