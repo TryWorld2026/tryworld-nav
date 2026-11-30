@@ -31,7 +31,6 @@ export function NewsLive({
   const [items, setItems] = useState(initial);
   const [state, setState] = useState<'syncing' | 'live' | 'loaded' | 'fallback'>('syncing');
   const [syncedAt, setSyncedAt] = useState('');
-  const [loadedCount, setLoadedCount] = useState(initial.length);
 
   useEffect(() => {
     let cancelled = false;
@@ -56,7 +55,6 @@ export function NewsLive({
         String(b.publishedAt ?? '').localeCompare(String(a.publishedAt ?? '')),
       );
       setItems(next);
-      setLoadedCount(next.length);
 
       if (live.length > 0) {
         setSyncedAt(
@@ -82,7 +80,7 @@ export function NewsLive({
     state === 'syncing'
       ? '正在同步 AIHOT…'
       : state === 'live'
-        ? `已同步最新 · ${syncedAt} · 共 ${loadedCount} 条`
+        ? `已同步最新 · ${syncedAt}`
         : state === 'loaded'
           ? `已加载 ${total} 条（实时同步失败，显示构建快照）`
           : '显示构建快照（同步失败，可刷新重试）';
