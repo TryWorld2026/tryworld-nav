@@ -42,11 +42,18 @@ export default function PrivacyPage() {
         发起请求。资讯条目由 AIHOT 提供，卡片直接链接到原文，点击后适用对方网站的政策。
       </p>
 
-            <p>
+      <p>
         资讯页与首页的「今日资讯」在打开时会向 <code>aihot.news</code> 请求最新条目
         （跨域 GET，不带 Cookie、不带账号信息）。这会让 AIHOT 收到你的 IP 与浏览器 UA；
-        请求失败时页面退回构建时的快照，不影响其余功能。除此之外，站内不发起任何
-        第三方运行时请求。
+        请求失败时页面退回构建时的快照，不影响其余功能。
+      </p>
+
+      <p>
+        「Token 羊毛」页在打开时会请求本站的 <code>/api/free-tokens.md</code>，
+        由本站的 Cloudflare Worker 转发到 <code>aihot.news/free-tokens.md</code>。
+        请求同样不带 Cookie、不带账号信息；AIHOT 收到的是 Worker 的 IP 与 UA，
+        而不是你的浏览器 IP。转发结果只在边缘缓存 5 分钟，本站不记录请求内容。
+        除此之外，站内不发起任何第三方运行时请求。
       </p>
 
 <h2>四、外部链接</h2>

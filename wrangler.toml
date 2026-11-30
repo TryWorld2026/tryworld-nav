@@ -1,9 +1,8 @@
-# Cloudflare Workers Static Assets.
+# Cloudflare Workers Static Assets + 一条同源代理（2026-11-30）。
 #
-# There is no `main` entry point: this is an assets-only Worker. Every route in
-# the app is either prerendered HTML or a client component that filters in the
-# browser, so there is no server code to run — which is why `next.config.mjs`
-# sets `output: 'export'`.
+# 页面仍是 `output: 'export'` 的纯静态产物，`worker/index.mjs` 只处理
+# `/api/free-tokens.md`（转发 AIHOT 的 Token 羊毛 Markdown，绕开 CORS）；
+# `run_worker_first = ["/api/*"]` 保证静态资源不会因为 Worker 而多走一跳。
 #
 #   npm run build      → out/   (static files)
 #   npm run prune      → drops the R2-hosted media out of out/
@@ -15,6 +14,7 @@
 # Enabling R2 and setting NEXT_PUBLIC_ASSET_BASE moves the media out of the
 # deploy entirely — see DEPLOY.md.
 name = "tryworld-nav"
+main = "worker/index.mjs"
 compatibility_date = "2026-10-13"
 
 # Custom domains. The zone (tryworld.com.cn) must already be in this Cloudflare
@@ -25,6 +25,9 @@ routes = [
 
 [assets]
 directory = "./out"
+binding = "ASSETS"
+# 只有 /api/* 先交给 Worker；其余请求仍由 Static Assets 直接返回。
+run_worker_first = ["/api/*"]
 # Serve out/404.html for unknown paths, so the replica's own 404 page (with the
 # origin's hand-drawn illustration) is what visitors see instead of a
 # Cloudflare-branded error.

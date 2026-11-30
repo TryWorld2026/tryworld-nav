@@ -144,6 +144,22 @@
   `sourceUrl` / `sourceMd`，遵守其「不得删除来源与 canonical」的规则。
 - 入口：页眉第六项「羊毛」、移动菜单、页脚、sitemap 均已接入。
 
+## 5.3 Token 羊毛实时同步（2026-11-30 追加）
+
+- 为什么不能像资讯一样直连：`https://aihot.news/free-tokens.md` **没有**
+  `Access-Control-Allow-Origin`，浏览器直连被 CORS 拦下（实测 `TypeError: Failed to fetch`）。
+- 同源代理：`worker/index.mjs` 只处理 `/api/free-tokens.md`，服务端转发 AIHOT
+  的 Markdown，边缘缓存 5 分钟；上游失败返回 502。`wrangler.toml` 用
+  `run_worker_first = ["/api/*"]`，其余请求仍由 Static Assets 直接命中，
+  页面依旧是 `output: 'export'` 的纯静态产物。
+- 一份解析器：`src/lib/free-tokens-parse.ts`（零 import）同时被构建脚本
+  `scripts/fetch-free-tokens.mjs` 与浏览器实时层使用，字段规则不会漂移。
+- 页面：`FreeTokensView` 首屏渲染构建快照；挂载后请求 `/api/free-tokens.md`，
+  成功则整页替换并显示「已同步最新 · HH:MM」，失败保留快照并说明。
+  5 分钟内存缓存 + in-flight 去重，8 秒超时。
+- 隐私：Token 羊毛的请求由本站 Worker 转发，AIHOT 收到的是 Worker 的 IP/UA，
+  不是读者浏览器 IP；隐私政策已同步写明。
+
 ## 6. 验证
 
 - `npm run build` 通过；`npm test` **187/187**。

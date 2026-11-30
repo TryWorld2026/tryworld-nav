@@ -170,6 +170,12 @@ node --test --test-name-pattern="汉堡菜单" tests/interaction.test.mjs   # �
 `next.config.mjs` 设 `output: 'export'`：**没有服务端**。任何路由碰到
 `searchParams` / `cookies()` / `headers()` / Node 内建模块都会让构建失败。
 
+> **唯一例外（2026-11-30）**：`worker/index.mjs` 在 Cloudflare 边缘代理
+> `/api/free-tokens.md`（把 AIHOT 的 Token 羊毛 Markdown 转成同源响应，绕开
+> 对方的 CORS 限制）。`wrangler.toml` 用 `run_worker_first = ["/api/*"]`，
+> 其余请求仍由 Static Assets 直接命中；Next 侧没有任何 request-time 路由，
+> `npm run build` 依旧是纯静态导出。
+
 - 客户端筛选读 `location.search`，见 `src/components/tools-explorer.tsx` 的 `useUrlFilter`。
 - 动态路由（`/tools/[slug]`、`/news/daily/[date]` 等）必须导出 `generateStaticParams`。
 - `src/app/sitemap.ts`、`src/app/manifest.ts`、`src/app/robots.txt/route.ts` 需要
