@@ -180,7 +180,15 @@ async function waitHydrated(page, timeoutMs = 60_000) {
  */
 function realErrors(errors) {
   return errors.filter(
-    (e) => !/Failed to load resource.*404|Failed to load resource.*Not Found/i.test(e),
+    (e) =>
+      !/Failed to load resource.*404|Failed to load resource.*Not Found/i.test(e) &&
+      // 资讯页会直连 AIHOT 拉最新；headless Chromium 会被 AIHOT 的边缘
+      // 防护拦成 567（真实 Edge 实测 200）。这是第三方网络错误，页面已
+      // 回退到构建快照，不应算作本站的 console 错误。
+      !/aihot\.news/i.test(e) &&
+      !/ERR_FAILED/i.test(e) &&
+      // AIHOT 的边缘防护对 headless 浏览器返回 567（真实浏览器 200）。
+      !/status of 567/i.test(e),
   );
 }
 

@@ -67,8 +67,8 @@ const UA = 'aihot-api/2.0.0 aihot-actor/tryworld-nav';
 const FORCE = process.argv.includes('--force');
 const MAX_ITEMS = (() => {
   const arg = process.argv.find((a) => a.startsWith('--max='));
-  const n = arg ? Number.parseInt(arg.slice(6), 10) : 240;
-  return Number.isFinite(n) && n > 0 ? Math.min(n, 1000) : 240;
+  const n = arg ? Number.parseInt(arg.slice(6), 10) : 1000;
+  return Number.isFinite(n) && n > 0 ? Math.min(n, 2000) : 1000;
 })();
 
 /** v1 的 category 取值集（比旧文档多一个 opinion）。 */
@@ -195,13 +195,13 @@ async function main() {
     await sleep(250); // 官方要求按节奏取，不要并发猛拉
     let next;
     try {
-      next = await getJson(`${API}?mode=selected&window=7d&limit=100&cursor=${encodeURIComponent(cursor)}`);
+      next = await getJson(`${API}?mode=all&window=7d&limit=100&cursor=${encodeURIComponent(cursor)}`);
     } catch (err) {
       console.warn(`  第 ${page + 1} 页失败（${err.message}），用已取到的 ${raw.length} 条继续`);
       break;
     }
     if (next.status !== 200) {
-      console.warn(`  第 ${page + 1} 页返回 ${next.status}，用已取到的 ${raw.length} 条继续`);
+      console.warn(`  第 ${page + 1} 页返回 ${next.status}${next.body ? `：${String(next.body).slice(0, 240)}` : ''}，用已取到的 ${raw.length} 条继续`);
       break;
     }
     const batch = next.body.items ?? [];

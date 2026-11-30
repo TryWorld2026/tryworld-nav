@@ -14,8 +14,8 @@ import { cardFromTool } from '@/lib/card-server';
 import { freshLabel } from '@/lib/card';
 import { DATA_EPOCH } from '@/lib/catalog-index';
 import { priceShortLabel } from '@/lib/pricing';
-import { formatDateShort } from '@/lib/news';
 import { HeroSearch } from './hero-search';
+import { HomeNewsLive } from './home-news-live';
 
 /**
  * 首页（2026-11-29 浅色极简版）。
@@ -305,35 +305,7 @@ export function HomeIndex() {
 export function HomeNews() {
   const items = newsItems.slice(0, 3);
   if (items.length === 0) return null;
-
-  return (
-    <section className="content-container pt-24 md:pt-36">
-      <SectionHead no="05" label="Daily · 今日资讯" title="AIHOT 今天在讨论什么" href="/news" more="进入资讯频道" />
-      <div className="mt-7 grid gap-10 md:grid-cols-3 md:gap-12">
-        {items.map((it) => (
-          <a
-            key={it.id}
-            href={it.originalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block"
-          >
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
-              <span className="text-[#B8401C]">{it.categoryLabel}</span>
-              <span aria-hidden="true">·</span>
-              <span>{formatDateShort(it.publishedAt)}</span>
-              <span aria-hidden="true">·</span>
-              <span className="min-w-0 truncate">{it.source}</span>
-            </div>
-            <h3 className="mt-3 text-[clamp(18px,1.6vw,22px)] font-semibold leading-[1.5] tracking-[-0.02em] transition-colors group-hover:text-[#B8401C]">
-              {it.title}
-            </h3>
-            <p className="mt-2.5 line-clamp-3 text-sm leading-[1.75] text-muted-foreground">{it.summary}</p>
-          </a>
-        ))}
-      </div>
-    </section>
-  );
+  return <HomeNewsLive initial={items} />;
 }
 
 export function HomeCloser() {

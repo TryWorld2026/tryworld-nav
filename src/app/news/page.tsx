@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { LayoutList, Newspaper } from 'lucide-react';
 import { NewsTabs } from '@/components/news-tabs';
-import { NewsFeed } from '@/components/news-feed';
+import { NewsLive } from '@/components/news-live';
 import { MastheadMeta, NewsMasthead } from '@/components/news-masthead';
 import { newsItems } from '@/lib/data';
 import { newsToolLinks } from '@/lib/news-links';
@@ -85,7 +85,7 @@ export default function NewsIndexPage() {
             暂时没有资讯。数据由构建前的 <code>scripts/fetch-aihot.mjs</code> 抓取。
           </p>
         ) : (
-          <NewsFeed items={newsItems} toolLinks={newsToolLinks(newsItems)} buildTime={buildTime} />
+          <NewsLive initial={newsItems.slice(0, 40)} total={newsItems.length} toolLinks={newsToolLinks(newsItems)} buildTime={buildTime} />
         )}
       </div>
     </div>

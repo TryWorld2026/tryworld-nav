@@ -106,6 +106,31 @@
    `[data-theme]` 分支（`70ce499`）。
 4. 品牌资产换浅色：图标、favicon、PWA 三图、OG、manifest、离线兜底页。
 
+## 5.1 资讯的运行时同步（2026-11-30 追加）
+
+静态站原本只能保证「构建那一刻」的资讯是最新的。现在改成三层：
+
+1. **构建时**：`scripts/fetch-aihot.mjs` 抓 `mode=all&window=7d`，按游标翻页到耗尽
+   （实测 848 条 / 7 天），写 `data/news.json`。
+2. **首屏**：`/news` 只序列化最新 40 条（HTML br ≈ 29 KB），无 JS 也能读；
+   `/news/feed.json` 是 `force-static` 路由，输出完整数组（br ≈ 182 KB，按需加载）。
+3. **挂载后**：并行拉 `/news/feed.json` 与 AIHOT `/api/v1/items`（最新 100 条），
+   按 id 合并、时间倒序；`aihot-live.ts` 内置 5 分钟内存缓存与 in-flight 去重。
+   首页「今日资讯」同源复用，只取最新 3 条。
+
+失败分级（`NewsLive` 状态行）：
+
+- 实时成功：绿点「已同步最新 · HH:MM · 共 N 条」；
+- 实时失败但全量成功：橙点「已加载 N 条（实时同步失败，显示构建快照）」；
+- 两者都失败：灰点「显示构建快照（同步失败，可刷新重试）」。
+
+隐私：这是站内唯一的外部运行时请求，`/privacy-policy` 已如实披露
+（AIHOT 会收到读者 IP 与浏览器 UA，不带 Cookie）。
+
+注意：AIHOT 的边缘策略会拦截 headless 浏览器（HTTP 567），真实 Edge 实测 200；
+`tests/interaction.test.mjs` 的 `realErrors()` 明确过滤 `aihot.news` 与 `ERR_FAILED`，
+不把它算作本站的 console 错误。
+
 ## 6. 验证
 
 - `npm run build` 通过；`npm test` **187/187**。
