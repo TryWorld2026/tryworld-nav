@@ -14,7 +14,7 @@ export const metadata: Metadata = withOg(
   ...canonical('/news'),
   title: 'AI 资讯',
   description:
-    'AI 行业资讯聚合：AIHOT 精选的模型发布、产品更新、行业动态、论文与观点。可按分类、来源、时间筛选，也可切换 AI 日报、周报、月报与热点榜。',
+    'AI 行业资讯聚合：AIHOT 聚合的模型发布、产品更新、行业动态、论文与观点。可按分类、来源、时间筛选，也可切换 AI 日报、周报、月报与热点榜。',
   },
   '/news',
 );
@@ -60,7 +60,7 @@ export default function NewsIndexPage() {
 
       <NewsMasthead
         width="content"
-        eyebrow="AIHOT · 精选资讯"
+        eyebrow="AIHOT · 最近 7 天"
         title="AI 资讯"
         description="最近 7 天 AI 圈值得一读的消息，按时间倒序、按天分组。点标题直接打开原文，每条都标了来源与入选理由。"
         icon={<LayoutList className="h-3.5 w-3.5" />}
@@ -68,7 +68,7 @@ export default function NewsIndexPage() {
         <MastheadMeta>
           <span className="inline-flex items-center gap-1.5">
             <Newspaper className="h-3 w-3" aria-hidden="true" />
-            {newsItems.length} 条精选
+            {newsItems.length} 条资讯
           </span>
           <span>{sourceCount} 个来源</span>
           {newest && <span>最近更新 {formatDateShort(newest)}</span>}

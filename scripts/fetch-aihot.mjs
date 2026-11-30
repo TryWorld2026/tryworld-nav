@@ -166,11 +166,11 @@ async function main() {
   const etag = FORCE ? null : meta.etag ?? null;
 
   console.log(`AIHOT 抓取：${API}`);
-  console.log(`  mode=selected window=7d  上限 ${MAX_ITEMS} 条${etag ? '  （带 ETag）' : ''}`);
+  console.log(`  mode=all window=7d  上限 ${MAX_ITEMS} 条${etag ? '  （带 ETag）' : ''}`);
 
   let first;
   try {
-    first = await getJson(`${API}?mode=selected&window=7d&limit=100`, { etag });
+    first = await getJson(`${API}?mode=all&window=7d&limit=100`, { etag });
   } catch (err) {
     return degrade(err.message, existingCount);
   }
@@ -244,6 +244,7 @@ async function main() {
         fetchedAt: new Date().toISOString(),
         etag: first.etag ?? null,
         count: capped.length,
+        mode: 'all',
         window: '7d',
       },
       null,
