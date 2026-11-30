@@ -210,7 +210,7 @@ async function assertOrangeInk(locator, label) {
   }));
   assert.deepEqual(
     colors,
-    { backgroundColor: 'rgb(242, 105, 60)', color: 'rgb(27, 37, 35)' },
+    { backgroundColor: 'rgb(242, 105, 60)', color: 'rgb(11, 11, 12)' },
     `${label} 应为品牌橙底 + 墨字`,
   );
 }
@@ -226,7 +226,7 @@ async function assertSolidOrangeHover(locator, label) {
   }));
   assert.deepEqual(
     colors,
-    { backgroundColor: 'rgb(242, 105, 60)', color: 'rgb(27, 37, 35)' },
+    { backgroundColor: 'rgb(242, 105, 60)', color: 'rgb(11, 11, 12)' },
     `${label} hover 应保持实心品牌橙底 + 墨字`,
   );
 }

@@ -81,23 +81,23 @@ const config: Config = {
         // dark theme. `dark` deliberately stays brand ink (#1B2523): it is the text
         // colour on orange/paper buttons, not the default text colour on dark surfaces.
         gongke: {
-          muted: '#8FA398', // 灰绿 —— 深底辅助文字（未迁移页面）
-          gray: '#3A4744', // 深灰绿 —— 深底细线与 chip 边框
-          dark: '#1B2523', // 品牌墨 —— 橙底/纸底上的文字
-          accent: '#F2693C', // 品牌橙 —— 深底链接、焦点环、主操作
-          paper: '#F2EEE6', // 纸白 —— 深底正文与纸色按钮
-          onInk: '#F2A07F', // 暖砂 —— 墨底眉标/图标
-          darkHover: '#253230', // 墨的 hover 档
-          earth: '#B54826', // 陶土 smallAccent
-          orange: '#F2693C', // 品牌橙
-          glow: '#F2693C', // 与主强调同源，供辉光工具类使用
+          muted: '#6B6B70', // 浅底次级文字
+          gray: '#E6E6E2', // 浅底细线与 chip 边框
+          dark: '#0B0B0C', // 近黑 —— 正文与实心按钮底
+          accent: '#B8401C', // 朱橙 —— 浅底可读的强调文字
+          paper: '#FFFFFF', // 纸白 —— 浅底表面
+          onInk: '#A83A1A', // 深朱 —— 价格/判断徽章的文字
+          darkHover: '#F4F4F2', // 浅一档的 hover 面
+          earth: '#A83A1A', // 陶土
+          orange: '#F2693C', // 品牌橙 —— 标记 / 焦点 / hover
+          glow: '#F2693C',
         },
         // 分类色：暗底派生档（未迁移页面）。
         category: {
           create: '#F2693C', // 品牌橙 —— 创作与表达
-          research: '#3E9B7A', // 提亮绿 —— 检索与研究
-          work: '#F2EEE6', // 纸白 —— 办公与效率
-          business: '#F2A07F', // 暖砂 —— 生意与专业
+          research: '#1C7A5E', // 深绿 —— 检索与研究
+          work: '#0B0B0C', // 近黑 —— 办公与效率
+          business: '#B8401C', // 朱橙 —— 生意与专业
         },
       },
       // ── 字号阶梯：14 档，覆盖 11–72px，无半像素档 ──────────────────────

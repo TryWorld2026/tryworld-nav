@@ -38,7 +38,7 @@ test('gongke 文字色在浅底上可读', () => {
   assert.ok(css.includes('.text-gongke-accent { color: #b8401c; }'));
   assert.ok(css.includes('.text-gongke-orange { color: #b8401c; }'));
   assert.match(tw, /orange:\s*'#F2693C'/);
-  assert.match(tw, /research:\s*'#3E9B7A'/);
+  assert.match(tw, /research:\s*'#1C7A5E'/);
 });
 
 test('长正文按浅底规范覆盖链接、引用与代码', () => {

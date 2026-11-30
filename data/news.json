@@ -780,32 +780,6 @@
     "reason": "原文给出三个组件的分工、审批策略文件和计费细节，读者可据此评估如何把 PR 流程交给智能体托管。"
   },
   {
-    "id": "jub44k9eeq0vdw8c37lcpbzwp",
-    "title": "OpenRouter 实测用 MCP 连接器让 Claude 生成图像并对比四款模型",
-    "originalTitle": "Can Claude Generate Images? Yes, with a Connector",
-    "summary": "OpenRouter 发布教程演示如何通过 OpenRouter MCP 服务器（https://mcp.openrouter.ai/mcp）作为连接器让 Claude 调用图像模型生成真实图片，覆盖截至 2026 年 11 月 19 日的 74 款图像模型。",
-    "source": "OpenRouter：Announcements（RSS）",
-    "originalUrl": "https://openrouter.ai/blog/tutorials/can-claude-generate-images/",
-    "aihotUrl": "https://aihot.news/items/jub44k9eeq0vdw8c37lcpbzwp",
-    "publishedAt": "2026-11-23T00:00:00.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
-    "reason": "OpenRouter 实测演示了让 Claude 借 MCP 连接器调用图像模型的完整流程，并给出四款模型的价格与耗时对比。"
-  },
-  {
-    "id": "hz782dpcwhurj6584rtd13eaf",
-    "title": "卡兹克分享 Claude、GPT、Gemini 三模型协同调度方法",
-    "originalTitle": "毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的。",
-    "summary": "自媒体作者卡兹克分享自己让 Claude、GPT 和 Gemini 协同工作的方法：把 Claude Opus 5.5 当总指挥负责沟通、拆解和验收，Gemini 4 Neon 当军师出方案和改界面文案，GPT 负责后端、算法、修 BUG 和代码审查。",
-    "source": "公众号：数字生命卡兹克",
-    "originalUrl": "https://mp.weixin.qq.com/s/gwj0xLNHPfToQnQJN7IkMA",
-    "aihotUrl": "https://aihot.news/items/hz782dpcwhurj6584rtd13eaf",
-    "publishedAt": "2026-11-22T23:56:00.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
-    "reason": "作者以自己半个月的多模型使用实践为基础，给出按模型性格分工的调度结构和可复制的 CLAUDE.md 规则。"
-  },
-  {
     "id": "tl8v9gto8rd3e4x40xfbljj13",
     "title": "AISI 红队论文：攻击策略选择会让 LLM 监视器评估结果失真",
     "originalTitle": "Attack policy selection can make monitor evaluations misleading",
