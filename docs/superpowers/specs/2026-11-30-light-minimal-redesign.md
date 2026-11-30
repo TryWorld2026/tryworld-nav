@@ -1,0 +1,121 @@
+# 试界导航 · 浅色极简全站重设计
+
+> 日期：2026-11-30
+> 状态：已实施并上线（版本 `3e54cfc1-ddd6-43cf-872a-77fad6498013`）
+> 取代：`2026-11-28-hackathon-redesign-design.md`（深色能量风）与
+> `2026-10-26-full-frontend-redesign.md`（「择器」方向，未实施）
+
+## 0. 背景
+
+2026-11-28 上线的深色能量风（墨绿底 + 贴纸 + 辉光 + 网格 + 终端语言）在
+实际密度下读起来吵、薄、廉价：首页 4.2 屏、145 个描边、326 个圆角、
+144 处橙色文字，画布与卡片的明度差只有 1.09:1。用户的原话是
+「太丑了，而且没有质感，组件也垃圾」。
+
+这一版的目标不是「再调调样式」，而是换一套视觉语法：**海报语言 → 产品语言**。
+用户在三个方向里选了「极简 + 大字 + 留白」（参照 Notion / Apple）。
+
+## 1. 不可变约束
+
+- 静态导出：`output: 'export'`、`generateStaticParams`、sitemap/robots/manifest 不变。
+- 三份生成物契约：`nav.json` / `search-index.json` v2 / `verdict-index.json` 不动。
+- 客户端数据边界：客户端组件不 import `data.ts` / `tool-verdicts.ts` / `daily-data.ts`。
+- 收藏 v1 兼容、`mergeFavorites` 只加不删。
+- 全站 `<Link prefetch={false}>`。
+- 分类色 safelist 保留；禁紫色；透明度修饰符只用 5 的倍数。
+- 不新增字体文件：仍用现有 Noto Sans SC 可变字体切片。
+
+## 2. 视觉系统
+
+### 2.1 Token（`globals.css` `:root`）
+
+| 变量 | 值 | 用途 |
+|---|---|---|
+| `--background` | `0 0% 100%` | 画布 |
+| `--foreground` | `0 0% 4%` | 正文（#0B0B0C） |
+| `--muted` | `60 5% 97%` | 浅灰面（搜索框、判断带、封面卡） |
+| `--muted-foreground` | `240 2% 42%` | 次级文字（#6B6B70，6.3:1） |
+| `--border` | `60 5% 90%` | 发丝线（#E6E6E2） |
+| `--accent` | `162 44% 29%` | 免费/开源（#1C7A5E） |
+| `--ring` | `15 87% 59%` | 焦点环（品牌橙） |
+
+品牌橙 `#F2693C` 在浅底只有 2.6:1，**只做标记、焦点、hover 与装饰线**；
+正文强调用深朱 `#B8401C`（5.3:1）。`globals.css` 末尾的 `.text-gongke-*`
+覆盖是给旧组件兜底的浅底可读档。
+
+### 2.2 字体
+
+- 只有 Noto Sans SC（100–900 可变）。
+- 两档字重：400 正文 / 600 标题。
+- 展示标题 `clamp(54px, 9.4vw, 128px)`，`tracking-[-0.035em]`，`leading-[1.02]`。
+- 区块标题 `clamp(32px, 3.4vw, 46px)`。
+- 等宽只用于数字与眉标，系统 mono 栈，不引新字体。
+
+### 2.3 形状
+
+- 圆角三档：6（chip）/ 18（图版、封面）/ 28（大图）与 full（按钮）。
+- 不用阴影做层级；唯一阴影是工具墙与详情截图的外投影。
+- 线只有一种：1px `--border`。
+
+## 3. 信息架构
+
+### 3.1 壳层
+
+- 页眉 68px：罗盘 + 试界导航 + 工具 / 场景 / 怎么选 / 资讯 / 社区 + 收藏 + 搜索。
+- **删除**常驻侧栏与底部 6 格 Tab 栏；移动端走页眉菜单（全屏白面板）。
+- 删除工具分类下拉；26 个场景交给首页索引与 `/categories`。
+
+### 3.2 首页
+
+1. hero：眉标、128px「尝试，即世界。」、一句话、胶囊搜索、两个 CTA、工具墙（3 张真实截图）。
+2. 本期选择（3 条大字号行）。
+3. 编辑判断整屏段落：`363 条判断。适合谁，也写清楚「不适合谁」。`（橙色下划线）。
+4. 26 个场景索引（名字 + 数量，两列/四列）。
+5. 工具索引 8 行。
+6. 今日资讯 3 列。
+7. 黑色收尾 CTA。
+
+### 3.3 目录与详情
+
+- `/tools`：84px 标题 + 胶囊搜索 + 四个筛选下拉 + **行式索引**（不是卡片墙）+ 加载更多。
+- `/tools/[slug]`：面包屑 → 名字/一句话/动作 → 怎么选 → 16:9 截图 → 正文 + 右侧事实栏 → 更多。
+- `/categories`：26 个场景两列索引；`/[slug]` 前 40 条行式 + 交给 `/tools?cat=`。
+
+## 4. 组件
+
+新增/改写：
+
+| 组件 | 职责 |
+|---|---|
+| `tool-row.tsx` | 全站唯一的行式工具条目（`ToolRow` / `ToolRowHead`） |
+| `home-light.tsx` | 首页七个区块（server） |
+| `header.tsx` | 68px 页眉 + 移动菜单 + 命令面板接线 |
+| `site-footer.tsx` | 标志 + 一行链接 + 版权 |
+| `news-masthead.tsx` | token 化报头（五个资讯分区共用） |
+
+删除：`hero.tsx`、`home-collections.tsx`、`home-decide-strip.tsx`、
+`home-news.tsx`、`home-stats.tsx`、`site-sidebar.tsx`、`mobile-tab-bar.tsx`、
+`mobile-nav.tsx`。
+
+## 5. 迁移方式（已完成）
+
+1. 先打 checkpoint（`deb3ddf`），保住深色版。
+2. 用 `data-theme="light"` + 路由白名单逐页迁移：首页 → 工具/详情/场景 →
+   帮我选 → 资讯/社区/收藏 → 长尾。
+3. 全部迁完后把浅色写回 `:root`，删除 `ThemeBoundary`、首屏脚本与
+   `[data-theme]` 分支（`70ce499`）。
+4. 品牌资产换浅色：图标、favicon、PWA 三图、OG、manifest、离线兜底页。
+
+## 6. 验证
+
+- `npm run build` 通过；`npm test` **187/187**。
+- 390 / 768 / 1024 / 1440 无横向溢出；控制台无错误。
+- 线上：首页与 `/tools` 均为白底、`data-theme` 为 null、200。
+
+## 7. 已知债务
+
+- `tailwind.config.ts` 的 `gongke.*` 与分类色仍是深色派生档（旧组件兜底用）；
+  新页面不依赖，后续可清。
+- `.ink-band` / `.sticker` / `.glow-*` / `.grid-texture` 仍是遗留类。
+- `docs/superpowers/baseline/urls.txt` 是旧设计的 URL 基线，可重录。
+- `AGENTS.md` 已同步浅色约定；`COORDINATION.md` 是 2026-10-17 的一次性分工板。

@@ -62,3 +62,6 @@ yarn-error.log*
 # grow the repo and let the committed copy drift from `data/`.
 /work
 /public/llms-full.txt
+
+# Local hook state from the design hook — never committed.
+/.mimosa/
