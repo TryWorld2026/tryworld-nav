@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { PageHeader } from '@/components/page-header';
 import { categoryCards, tools, toolsByCategory } from '@/lib/data';
 import { canonical } from '@/lib/canonical';
 import { withOg } from '@/lib/og';
@@ -26,18 +27,12 @@ export default function CategoriesPage() {
 
   return (
     <main className="content-container">
-      <header className="pt-14 md:pt-24">
-        <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-          <span className="mr-2.5 tabular-nums text-[#c2c2c4]">02</span>
-          Scenes · 场景
-        </span>
-        <h1 className="mt-3 text-[clamp(48px,6.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.04em]">
-          按场景找
-        </h1>
-        <p className="mt-4 max-w-[36em] text-[17px] leading-[1.7] text-foreground/70">
-          {sorted.length} 个场景，{tools.length} 个工具。按你想做的事开始，而不是按它用了什么技术开始。
-        </p>
-      </header>
+      <PageHeader
+        className="pt-14 md:pt-24"
+        eyebrow="Scenes · 场景"
+        title="按场景找"
+        description={`${sorted.length} 个场景，${tools.length} 个工具。按你想做的事开始，而不是按它用了什么技术开始。`}
+      />
 
       <div className="mt-12 grid gap-x-12 md:grid-cols-2">
         {sorted.map((c) => (

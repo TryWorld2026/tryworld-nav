@@ -4,13 +4,13 @@
  *
  * Two things get removed, both optional:
  *
- *   1. R2-hosted media (`assets/{icons,shots,tags,news}`) — only with
+ *   1. R2-hosted media (`assets/{icons,shots,tags,news,thumbs}`) — only with
  *      `--prune-media`, and only when `NEXT_PUBLIC_ASSET_BASE` is set. The
- *      build copies everything from `public/`, and locally that is 327 MB of
- *      product screenshots. Until R2 is enabled those files are the live
- *      site's only copy, because Workers Static Assets replaces the whole
- *      asset manifest on deploy — so the default is now to keep them, and
- *      dropping them is an explicit opt-in.
+ *      build copies everything from `public/`, and locally that is 400 MB
+ *      across 11,295 originals + generated thumbnails. Until R2 is
+ *      enabled those files are the live site's only copy, because Workers
+ *      Static Assets replaces the whole asset manifest on deploy — so the
+ *      default is to keep them, and dropping them is an explicit opt-in.
  *
  *   2. RSC payloads (`**\/*.txt`) — only with `--lean`. Next emits one next to
  *      every page so its client router can navigate without a full page load.
@@ -53,7 +53,15 @@ if (PRUNE_MEDIA && !process.env.NEXT_PUBLIC_ASSET_BASE) {
   process.exit(1);
 }
 
-const MEDIA = ['assets/icons', 'assets/shots', 'assets/tags', 'assets/news'];
+const MEDIA = [
+  'assets/icons',
+  'assets/shots',
+  'assets/tags',
+  'assets/news',
+  // 缩略图也是媒体：4,506 张 webp（约 49MB）。只移原图不移缩略图，
+  // 部署包仍然带着一半媒体，20,000 文件上限只省一半。
+  'assets/thumbs',
+];
 
 // Hand-written text files that live in `out/` by design. A `**/*.txt` glob
 // catches them by accident, and they are indistinguishable from RSC payloads

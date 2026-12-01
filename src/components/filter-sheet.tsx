@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { Button } from './ui/button';
 import { useBodyScrollLock } from '@/lib/use-body-scroll-lock';
@@ -42,6 +43,10 @@ export function FilterSheet({
   resultCount: number;
   children: ReactNode;
 }) {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
+
   useBodyScrollLock(open);
 
   useEffect(() => {
@@ -100,9 +105,9 @@ export function FilterSheet({
     }
   };
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  return createPortal(
     <>
       <div
         className="fixed inset-0 z-50 animate-[sheet-fade_0.2s_ease-out] bg-gongke-dark/40 lg:hidden"
@@ -135,7 +140,7 @@ export function FilterSheet({
             type="button"
             onClick={onClose}
             aria-label="关闭筛选"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground/80 transition-colors duration-200 hover:bg-gongke-orange/10 hover:text-gongke-orange"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground/80 transition-colors duration-200 hover:bg-gongke-orange/10 hover:text-gongke-accent"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -156,6 +161,7 @@ export function FilterSheet({
           </Button>
         </div>
       </div>
-    </>
+    </>,
+    document.body,
   );
 }

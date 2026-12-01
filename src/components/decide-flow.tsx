@@ -116,7 +116,7 @@ function Row({
           {label}
         </span>
         {note ? (
-          <span className="text-2xs leading-snug text-muted-foreground md:mt-0.5">{note}</span>
+          <span className="text-xs leading-snug text-muted-foreground md:mt-0.5">{note}</span>
         ) : null}
       </div>
       <div className="min-w-0 flex-1">{children}</div>
@@ -147,9 +147,9 @@ function Segmented<T extends string>({
             aria-pressed={on}
             onClick={() => onChange(o.id)}
             className={
-              'inline-flex min-h-9 items-center rounded-full border px-3 py-1.5 text-xs transition-colors md:min-h-8 ' +
+              'inline-flex min-h-10 items-center rounded-full border px-3 py-1.5 text-xs transition-colors md:min-h-8 ' +
               (on
-                ? 'border-gongke-accent/40 bg-orange/10 font-medium text-gongke-orange'
+                ? 'border-gongke-accent/40 bg-orange/10 font-medium text-gongke-accent'
                 : 'border-foreground/15 bg-card text-foreground/70 hover:border-foreground/25 hover:text-foreground')
             }
           >
@@ -209,7 +209,7 @@ function PickCard({
           decoding="async"
           className="h-10 w-10 shrink-0 rounded-lg bg-white object-contain ring-1 ring-inset ring-foreground/5"
         />
-        <h3 className="min-w-0 truncate font-display text-lg font-semibold leading-tight text-foreground transition-colors group-hover:text-gongke-orange">
+        <h3 className="min-w-0 truncate font-display text-lg font-semibold leading-tight text-foreground transition-colors group-hover:text-gongke-accent">
           {entry.name}
         </h3>
       </Link>
@@ -221,7 +221,7 @@ function PickCard({
         <ul className="space-y-1">
           {entry.bestFor.slice(0, 2).map((b) => (
             <li key={b} className="flex gap-1.5 text-sm leading-relaxed text-foreground/85">
-              <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-gongke-orange" aria-hidden="true" />
+              <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-gongke-accent" aria-hidden="true" />
               <span className="min-w-0">{b}</span>
             </li>
           ))}
@@ -303,7 +303,7 @@ function RejectRow({ reject }: { reject: DecideReject }) {
           <Link
             prefetch={false}
             href={`/tools/${slug}`}
-            className="text-sm font-medium text-foreground hover:text-gongke-orange"
+            className="text-sm font-medium text-foreground hover:text-gongke-accent"
           >
             {entry.name}
           </Link>
@@ -427,12 +427,12 @@ export function DecideFlow() {
                   className={
                     'flex min-h-11 items-center gap-1.5 rounded-lg border px-2.5 py-2 text-left text-xs leading-tight transition-colors ' +
                     (on
-                      ? 'border-gongke-accent/40 bg-orange/10 font-medium text-gongke-orange'
+                      ? 'border-gongke-accent/40 bg-orange/10 font-medium text-gongke-accent'
                       : 'border-foreground/10 bg-background text-foreground/75 hover:border-foreground/20 hover:text-foreground')
                   }
                 >
                   <span className="min-w-0 flex-1">{t.label}</span>
-                  <span className="shrink-0 text-2xs tabular-nums text-foreground/70">
+                  <span className="shrink-0 text-xs tabular-nums text-foreground/70">
                     {TASK_COUNTS[t.id] ?? 0}
                   </span>
                 </button>
@@ -511,7 +511,7 @@ export function DecideFlow() {
                   className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-foreground/15 px-3 text-xs text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
                 >
                   {linkCopied ? (
-                    <Check className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
                   ) : (
                     <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
@@ -543,7 +543,7 @@ export function DecideFlow() {
                   <button
                     type="button"
                     onClick={() => update({ plat: 'any' })}
-                    className="inline-flex min-h-9 items-center rounded-full border border-gongke-accent/30 bg-card px-3 text-xs font-medium text-gongke-orange hover:bg-orange/10"
+                    className="inline-flex min-h-9 items-center rounded-full border border-gongke-accent/30 bg-card px-3 text-xs font-medium text-gongke-accent hover:bg-orange/10"
                   >
                     不限平台
                   </button>
@@ -554,7 +554,7 @@ export function DecideFlow() {
                     onClick={() =>
                       update({ budget: prefs.budget === 'free' ? 'free-tier' : 'any' })
                     }
-                    className="inline-flex min-h-9 items-center rounded-full border border-gongke-accent/30 bg-card px-3 text-xs font-medium text-gongke-orange hover:bg-orange/10"
+                    className="inline-flex min-h-9 items-center rounded-full border border-gongke-accent/30 bg-card px-3 text-xs font-medium text-gongke-accent hover:bg-orange/10"
                   >
                     放宽预算
                   </button>
@@ -578,7 +578,7 @@ export function DecideFlow() {
                   ? 'max-w-[30rem] grid-cols-1'
                   : result.picks.length === 2
                     ? 'grid-cols-1 md:grid-cols-2'
-                    : 'grid-cols-1 md:grid-cols-3')
+                    : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3')
               }
               data-testid="decide-picks"
             >
@@ -591,8 +591,10 @@ export function DecideFlow() {
           {/* 决策 → 工具栈：这一页给的是「临时结论」，下一步通常是「留着、比一比、
               发给别人」。没有这一步，读者得自己点进三个详情页分别收藏一次。
               只在本机写 localStorage，不涉及账号（与 /favorites 同一份存储）。 */}
+          {/* 320 实测：说明文字与「把这三个加进我的工具栈」挤在同一行时，
+              文字只剩 51px（整句溢出到按钮下面）。手机上改为上下两段。 */}
           {!result.empty ? (
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-foreground/10 bg-foreground/[0.02] px-4 py-3">
+            <div className="mt-4 flex flex-col gap-3 rounded-xl border border-foreground/10 bg-foreground/[0.02] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="min-w-0 flex-1 text-xs leading-relaxed text-muted-foreground">
                 把这三个一起存进「我的工具栈」，就能并排对比价格与平台、导出成 Markdown
                 —— 或者生成一条链接发给同事。
@@ -601,7 +603,7 @@ export function DecideFlow() {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                   <span
                     role="status"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-gongke-orange"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-gongke-accent"
                   >
                     <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     {saved.added > 0
@@ -621,7 +623,7 @@ export function DecideFlow() {
                 <button
                   type="button"
                   onClick={saveAll}
-                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-gongke-accent/30 bg-card px-3.5 text-xs font-medium text-gongke-orange transition-colors hover:border-gongke-accent/50 hover:bg-orange/10"
+                  className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-gongke-accent/30 bg-card px-3.5 text-xs font-medium text-gongke-accent transition-colors hover:border-gongke-accent/50 hover:bg-orange/10"
                 >
                   <BookmarkPlus className="h-3.5 w-3.5" aria-hidden="true" />
                   把这三个加进我的工具栈

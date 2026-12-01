@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, Search, X } from 'lucide-react';
 import { CommandDialog } from './command-dialog';
 import { NavMark } from './nav-mark';
 import { SITE } from '@/lib/site';
-import { useModKey } from '@/lib/use-mod-key';
 
 /**
  * 全站页眉（2026-11-29 浅色极简版）。
@@ -16,11 +16,8 @@ import { useModKey } from '@/lib/use-mod-key';
  * 与 `/categories`，页眉只回答「这是哪、我能去哪」。
  */
 
-const LINK_CLASS =
-  'py-2 text-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4';
-
 const MOBILE_LINK_CLASS =
-  'flex items-baseline justify-between border-b border-border py-4 text-2xl font-medium tracking-tight text-foreground';
+  'flex items-baseline justify-between border-b border-border py-4 text-2xl font-medium tracking-tight';
 
 const NAV = [
   { href: '/tools', label: '工具' },
@@ -34,7 +31,13 @@ const NAV = [
 export function Header() {
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const modKey = useModKey();
+  const pathname = usePathname();
+
+  const isActive = (href: string) =>
+    pathname === href || pathname.startsWith(`${href}/`);
+
+  const mobileClass = (href: string) =>
+    `${MOBILE_LINK_CLASS} ${isActive(href) ? 'text-gongke-accent' : 'text-foreground'}`;
 
   const openPalette = useCallback((v: boolean) => {
     setOpen(v);
@@ -85,7 +88,12 @@ export function Header() {
                   prefetch={false}
                   href={item.href}
                   data-testid={item.testId}
-                  className={LINK_CLASS}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className={`relative py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 ${
+                    isActive(item.href)
+                      ? 'text-foreground after:absolute after:inset-x-0 after:-bottom-0.5 after:h-[2px] after:rounded-full after:bg-gongke-orange'
+                      : 'text-foreground/70 hover:text-foreground'
+                  }`}
                 >
                   {item.label}
                 </Link>
@@ -142,25 +150,25 @@ export function Header() {
             </button>
           </div>
           <nav className="content-container flex-1 overflow-y-auto pt-6" aria-label="移动导航">
-            <Link prefetch={false} href="/tools" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
+            <Link prefetch={false} href="/tools" onClick={() => setMenuOpen(false)} aria-current={isActive('/tools') ? 'page' : undefined} className={mobileClass('/tools')}>
               工具<span className="text-sm text-muted-foreground">2081</span>
             </Link>
-            <Link prefetch={false} href="/categories" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
+            <Link prefetch={false} href="/categories" onClick={() => setMenuOpen(false)} aria-current={isActive('/categories') ? 'page' : undefined} className={mobileClass('/categories')}>
               场景<span className="text-sm text-muted-foreground">26</span>
             </Link>
-            <Link prefetch={false} href="/decide" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
+            <Link prefetch={false} href="/decide" onClick={() => setMenuOpen(false)} aria-current={isActive('/decide') ? 'page' : undefined} className={mobileClass('/decide')}>
               怎么选<span className="text-sm text-muted-foreground">363</span>
             </Link>
-            <Link prefetch={false} href="/news" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
+            <Link prefetch={false} href="/news" onClick={() => setMenuOpen(false)} aria-current={isActive('/news') ? 'page' : undefined} className={mobileClass('/news')}>
               资讯
             </Link>
-            <Link prefetch={false} href="/free-tokens" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
+            <Link prefetch={false} href="/free-tokens" onClick={() => setMenuOpen(false)} aria-current={isActive('/free-tokens') ? 'page' : undefined} className={mobileClass('/free-tokens')}>
               羊毛
             </Link>
-            <Link prefetch={false} href="/community" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
+            <Link prefetch={false} href="/community" onClick={() => setMenuOpen(false)} aria-current={isActive('/community') ? 'page' : undefined} className={mobileClass('/community')}>
               社区
             </Link>
-            <Link prefetch={false} href="/favorites" onClick={() => setMenuOpen(false)} className={MOBILE_LINK_CLASS}>
+            <Link prefetch={false} href="/favorites" onClick={() => setMenuOpen(false)} aria-current={isActive('/favorites') ? 'page' : undefined} className={mobileClass('/favorites')}>
               收藏
             </Link>
             <button
@@ -170,9 +178,6 @@ export function Header() {
             >
               <Search className="h-[17px] w-[17px]" aria-hidden="true" />
               搜工具、场景，或直接说你想做什么
-              <kbd className="ml-auto rounded-md border border-border bg-background px-1.5 py-0.5 font-mono text-[11px]">
-                {modKey}K
-              </kbd>
             </button>
           </nav>
         </div>

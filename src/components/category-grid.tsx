@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { TOOL_GRID, ToolMiniCard } from './tool-card';
 import { Button } from './ui/button';
 import { sortCards, type CardTool } from '@/lib/card';
+import { asset } from '@/lib/assets';
 
 /**
  * 分类页 / 集合页的工具网格 —— 排序 + 加载更多。
@@ -98,7 +99,7 @@ export function CategoryGrid({
                 aria-pressed={sort === s.value}
                 className={
                   sort === s.value
-                    ? 'rounded bg-orange/10 px-1.5 py-0.5 text-xs font-medium text-gongke-orange'
+                    ? 'rounded bg-orange/10 px-1.5 py-0.5 text-xs font-medium text-gongke-accent'
                     : 'rounded px-1.5 py-0.5 text-xs text-muted-foreground transition-colors hover:text-foreground'
                 }
               >
@@ -136,7 +137,7 @@ export function CategoryGrid({
                             >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
-                                src={g.icon}
+                                src={asset(g.icon)}
                                 alt=""
                                 width={14}
                                 height={14}

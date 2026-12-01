@@ -45,7 +45,7 @@ const TONES = {
   free: {
     label: '免费',
     className:
-      'bg-orange/10 bg-opacity-50 text-gongke-orange ring-gongke-orange/25',
+      'bg-orange/10 bg-opacity-50 text-gongke-accent ring-gongke-orange/25',
   },
   /*
    * 原站的四档用的是 Tailwind 的 purple / yellow 色相。免费增值是**最常见**
@@ -66,7 +66,7 @@ const TONES = {
   open: {
     label: '免费开源',
     className:
-      'text-gongke-orange ring-gongke-orange/30',
+      'text-gongke-accent ring-gongke-orange/30',
   },
   unknown: {
     label: '',

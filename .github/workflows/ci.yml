@@ -159,7 +159,12 @@ jobs:
             if curl -sf -o /dev/null http://localhost:3100/; then break; fi
             sleep 1
           done
+          set +e
           npm run test:interaction
           STATUS=$?
+          # 2026-12-01 的 768 断点 bug：tsc / eslint / build 全过，只有量列宽
+          # 才看得见。layout.test.mjs 守 320–1440 无横向滚动与 768 的关键列宽。
+          npm run test:layout
+          LAYOUT_STATUS=$?
           kill $SERVER_PID 2>/dev/null || true
-          exit $STATUS
+          exit $((STATUS + LAYOUT_STATUS))

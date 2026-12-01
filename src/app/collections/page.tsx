@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { PageHeader } from '@/components/page-header';
 import { collections } from '@/lib/data';
+import { asset } from '@/lib/assets';
 import { canonical } from '@/lib/canonical';
 import { withOg } from '@/lib/og';
 
@@ -35,46 +37,21 @@ export const metadata: Metadata = withOg(
  */
 export default function CollectionsPage() {
   return (
-    <div className="content-container py-10 md:py-12">
-      <header className="mb-8 md:mb-10 4xl:mb-12">
-        {/* 集合数并进眉标。原先它单独挂在标题行右侧（`justify-between`），
-            1440 下被推到容器最右，与标题隔开 600px 空白，既不像副标题也不像
-            度量衡，像是页面上的残留。基数很小（9），放进眉标读起来更顺。 */}
-        <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-          编辑精选 · <span className="tabular-nums">{collections.length} 个集合</span>
-        </p>
-        <h1 className="font-display text-3xl leading-tight text-foreground md:text-4xl 4xl:text-6xl 4xl:leading-tight">
-          精选AI利器集合
-        </h1>
-        {/* 一行写完：JSX 在 `，` 后换行会插进一个空格，中文里等于凭空多出
-            半个字。56ch 在 15px 下只有约 470px，这句话会被折成两行、末行只剩
-            「完整名单。」；放宽到 40em 后 2560 下也是一行。
-            2026-10-18 实测：这句话自然宽 611px，而 40em = 600px —— 差 11px 就
-            刚好折成第二行，末行只有一个「单」字，比原先 56ch 还难看。改成
-            41em（615px）才真的一行；窄屏（≤768）仍然折行，所以配 `text-balance`
-            把两行拉平。
-
-            2026-10-22 措辞校正：原文「每个集合六个代表工具，点进去是完整名单」
-            承诺的是**六张工具卡**，而卡片上实际给的是**六个成员图标**（无名称、
-            无简介）。图标确实是六个代表工具的图标，所以这句话不算假，但它让
-            读者以为能在这页看到六个带名字的工具 —— 实测读者第一反应是「卡呢」。
-            改成如实描述「六个成员图标」，并保留「点进去是完整名单」这个出口。
-
-            为什么**不加**54 张卡（9 × 6）：这一页的职责是「挑一个集合进去」，
-            不是「在集合里挑工具」。铺 54 张卡会把它变成第二个 `/tools`，而
-            「九个集合各是什么」这件事会被卡海淹掉。真要比较工具，每个集合页
-            里已经是完整名单 + 全站卡片。 */}
-        <p className="mt-2 max-w-[41em] text-balance text-base leading-relaxed text-gongke-muted">
-          按公司、按场景、按使用人群整理的工具清单。每张卡上是六个成员图标与收录总数，点进去是完整名单。
-        </p>
-      </header>
+    <div className="content-container pt-14 pb-10 md:pt-24">
+      <PageHeader
+        size="compact"
+        className="mb-8 md:mb-10"
+        eyebrow={`编辑精选 · ${collections.length} 个集合`}
+        title="精选AI利器集合"
+        description="按公司、按场景、按使用人群整理的工具清单。每张卡上是六个成员图标与收录总数，点进去是完整名单。"
+      />
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 4xl:grid-cols-5">
         {collections.map((c) => (
           <Link prefetch={false}
             key={c.slug}
             href={`/collections/${c.slug}`}
-            className="group relative flex flex-col overflow-hidden rounded-2xl border border-foreground/10 bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg hover:shadow-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 active:scale-[0.995]"
+            className="group relative flex flex-col overflow-hidden rounded-xl border border-foreground/10 bg-card p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-lg hover:shadow-foreground/[0.04] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:translate-y-0 active:scale-[0.995]"
           >
             {/* 底晕常驻而不是只在 hover 出现：九张卡平铺时原来是一模一样的
                 九块白，扫读时没有任何可抓的结构。常驻一档很淡的绿（0.05 ×
@@ -91,7 +68,7 @@ export default function CollectionsPage() {
               <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-foreground/[0.035] ring-1 ring-inset ring-foreground/5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={c.tagIcon}
+                  src={asset(c.tagIcon)}
                   alt=""
                   width={32}
                   height={32}
@@ -124,7 +101,7 @@ export default function CollectionsPage() {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   key={i}
-                  src={src}
+                  src={asset(src)}
                   alt=""
                   width={28}
                   height={28}

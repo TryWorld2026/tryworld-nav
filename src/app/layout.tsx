@@ -94,6 +94,11 @@ export default function RootLayout({
       {/* body 只挂 `bg-background`，`min-h-screen` / `font-sans` /
           `text-foreground` 都来自 globals.css 的 body 规则。 */}
       <body className="bg-background">
+        {/* 无 JS 时 `.reveal` 的初始 opacity:0 永远不会被 IntersectionObserver
+            改成 data-in。资讯流/期报因此会整段空白。这里给一个纯 CSS 兜底。 */}
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         {/* 跳转到主内容的链接。 */}
         <a
           href="#main-content"

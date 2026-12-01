@@ -22,6 +22,7 @@ import {
   type FavoriteItem,
   type FavoriteStore,
 } from '@/lib/favorites';
+import { asset } from '@/lib/assets';
 import { CATALOG_BY_SLUG, DATA_EPOCH } from '@/lib/catalog-index';
 import { VERDICTS_BY_SLUG } from '@/lib/verdict-index';
 import { PRICE_LABELS } from '@/lib/search';
@@ -375,7 +376,7 @@ export function FavoritesList() {
           className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/25 hover:text-foreground"
         >
           {copied === 'md' ? (
-            <Check className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
           ) : (
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
           )}
@@ -396,7 +397,7 @@ export function FavoritesList() {
           className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/25 hover:text-foreground"
         >
           {copied === 'link' ? (
-            <Check className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
           ) : (
             <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
           )}
@@ -473,7 +474,7 @@ export function FavoritesList() {
                   {it.icon ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={it.icon}
+                      src={asset(it.icon)}
                       alt=""
                       width={44}
                       height={44}
@@ -489,7 +490,7 @@ export function FavoritesList() {
                 <div className="min-w-0 flex-1">
                   <Link prefetch={false}
                     href={`/tools/${it.slug}`}
-                    className="line-clamp-1 text-base font-semibold text-foreground hover:text-gongke-orange"
+                    className="line-clamp-1 text-base font-semibold text-foreground hover:text-gongke-accent"
                   >
                     {stack.name}
                   </Link>
@@ -556,7 +557,7 @@ export function FavoritesList() {
                   <Link
                     prefetch={false}
                     href={`/tools/${s.slug}`}
-                    className="font-medium text-foreground hover:text-gongke-orange"
+                    className="font-medium text-foreground hover:text-gongke-accent"
                   >
                     {s.name}
                   </Link>
@@ -569,7 +570,7 @@ export function FavoritesList() {
                 <Link
                   prefetch={false}
                   href={`/tools/${s.slug}`}
-                  className="shrink-0 text-2xs text-gongke-orange hover:underline"
+                  className="shrink-0 text-2xs text-gongke-accent hover:underline"
                 >
                   看看
                 </Link>

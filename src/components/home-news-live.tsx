@@ -33,7 +33,6 @@ export function HomeNewsLive({ initial }: { initial: NewsItem[] }) {
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
           <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-            <span className="mr-2.5 tabular-nums text-[#c2c2c4]">05</span>
             Daily · 今日资讯
           </span>
           <h2 className="mt-3 text-[clamp(32px,3.4vw,46px)] font-semibold leading-[1.15] tracking-[-0.03em] text-foreground">
@@ -49,26 +48,26 @@ export function HomeNewsLive({ initial }: { initial: NewsItem[] }) {
         </Link>
       </div>
 
-      <div className="mt-7 grid gap-10 md:grid-cols-3 md:gap-12">
+      <div className="mt-7 grid min-w-0 gap-10 md:grid-cols-3 md:gap-12">
         {items.map((it) => (
           <a
             key={it.id}
             href={it.originalUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group block"
+            className="group block min-w-0"
           >
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-muted-foreground">
               <span className="text-[#B8401C]">{it.categoryLabel}</span>
               <span aria-hidden="true">·</span>
               <span>{formatDateShort(it.publishedAt)}</span>
               <span aria-hidden="true">·</span>
               <span className="min-w-0 truncate">{it.source}</span>
             </div>
-            <h3 className="mt-3 text-[clamp(18px,1.6vw,22px)] font-semibold leading-[1.5] tracking-[-0.02em] transition-colors group-hover:text-[#B8401C]">
+            <h3 className="mt-3 break-words text-[clamp(18px,1.6vw,22px)] font-semibold leading-[1.5] tracking-[-0.02em] transition-colors group-hover:text-[#B8401C]">
               {it.title}
             </h3>
-            <p className="mt-2.5 line-clamp-3 text-sm leading-[1.75] text-muted-foreground">{it.summary}</p>
+            <p className="mt-2.5 line-clamp-3 break-words text-sm leading-[1.75] text-muted-foreground">{it.summary}</p>
           </a>
         ))}
       </div>

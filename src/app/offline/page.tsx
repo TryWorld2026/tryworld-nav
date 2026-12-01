@@ -70,13 +70,13 @@ export default function OfflinePage() {
           <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-gongke-accent/10 text-gongke-accent">
             <WifiOff className="h-6 w-6" aria-hidden="true" />
           </span>
-          <p className="mt-6 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="mt-6 text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
             离线
           </p>
-          <h1 className="mt-3 font-display text-3xl leading-tight tracking-tight text-foreground sm:text-4xl">
+          <h1 className="mt-3 text-[clamp(36px,4.4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground">
             当前处于离线状态
           </h1>
-          <p className="mx-auto mt-4 max-w-[54ch] text-balance text-base leading-relaxed text-gongke-muted">
+          <p className="mx-auto mt-4 max-w-[54ch] text-balance text-base leading-relaxed text-muted-foreground">
             网络连接已断开，这一页没法从服务器取到内容。检查一下 Wi-Fi 或移动数据，
             恢复网络后刷新就能接着看。
           </p>

@@ -151,7 +151,7 @@ export default function MonthlyIndexPage() {
                               {stats.items} 条 · {stats.sections} 栏
                             </span>
                             <ArrowRight
-                              className="h-3.5 w-3.5 text-gongke-orange transition-transform duration-200 group-hover:translate-x-0.5"
+                              className="h-3.5 w-3.5 text-gongke-accent transition-transform duration-200 group-hover:translate-x-0.5"
                               aria-hidden="true"
                             />
                           </span>

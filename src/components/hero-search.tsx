@@ -26,7 +26,7 @@ export function HeroSearch({ className = '' }: { className?: string }) {
     >
       <Search className="h-[18px] w-[18px] shrink-0 text-muted-foreground" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate text-base text-muted-foreground">
-        搜工具、场景，或直接说你想做什么
+        搜工具、场景，或你想做的事
       </span>
       <kbd className="hidden shrink-0 rounded-md border border-border bg-background px-2 py-1 font-mono text-[11px] text-muted-foreground sm:block">
         {modKey} K

@@ -7,6 +7,7 @@ import { ToolMiniCard } from '@/components/tool-card';
 import { CategoryGrid } from '@/components/category-grid';
 import { cardFromTool } from '@/lib/card-server';
 import type { Tool } from '@/lib/types';
+import { asset } from '@/lib/assets';
 import { canonical } from '@/lib/canonical';
 import { withOg } from '@/lib/og';
 
@@ -35,7 +36,7 @@ export async function generateMetadata({
       description: collection.intro,
     },
     `/collections/${slug}`,
-    { image: collection.tagIcon },
+    { image: asset(collection.tagIcon) },
   );
 }
 
@@ -100,7 +101,7 @@ export default async function CollectionDetailPage({
               <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-foreground/[0.035] ring-1 ring-inset ring-foreground/5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={collection.tagIcon}
+                  src={asset(collection.tagIcon)}
                   alt=""
                   width={40}
                   height={40}
@@ -110,13 +111,13 @@ export default async function CollectionDetailPage({
                 />
               </span>
               <div className="min-w-0">
-                <p className="mb-1 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
+                <p className="mb-1 text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                   精选集合
                 </p>
-                <h1 className="font-display text-3xl leading-tight text-foreground md:text-4xl">
+                <h1 className="text-[clamp(36px,4.4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground">
                   {collection.title}
                 </h1>
-                <p className="mt-2.5 max-w-[62ch] text-base leading-relaxed text-gongke-muted">
+                <p className="mt-2.5 max-w-[62ch] text-[16px] leading-relaxed text-muted-foreground">
                   {collection.intro}
                 </p>
               </div>
@@ -176,7 +177,7 @@ export default async function CollectionDetailPage({
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-foreground/[0.035] ring-1 ring-inset ring-foreground/5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={o.tagIcon}
+                      src={asset(o.tagIcon)}
                       alt=""
                       width={32}
                       height={32}

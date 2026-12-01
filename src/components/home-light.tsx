@@ -45,23 +45,20 @@ function wallTools() {
   return out;
 }
 
-function Label({ no, children }: { no: string; children: React.ReactNode }) {
+function Label({ children }: { children: React.ReactNode }) {
   return (
     <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-      <span className="mr-2.5 text-[#c2c2c4] tabular-nums">{no}</span>
       {children}
     </span>
   );
 }
 
 function SectionHead({
-  no,
   label,
   title,
   href,
   more,
 }: {
-  no: string;
   label: string;
   title: string;
   href?: string;
@@ -70,7 +67,7 @@ function SectionHead({
   return (
     <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
       <div>
-        <Label no={no}>{label}</Label>
+        <Label>{label}</Label>
         <h2 className="mt-3 text-[clamp(32px,3.4vw,46px)] font-semibold leading-[1.15] tracking-[-0.03em] text-foreground">
           {title}
         </h2>
@@ -100,16 +97,16 @@ export function HomeHero() {
       </p>
 
       <h1 className="mt-5 text-[clamp(54px,9.4vw,128px)] font-semibold leading-[1.02] tracking-[-0.035em]">
-        尝试<span className="-mr-[0.2em]">，</span>
+        尝试<span className="-mr-[0.35em]">，</span>
         <br className="md:hidden" />
         即世界。
       </h1>
 
       <p className="mx-auto mt-6 max-w-[33em] text-balance text-base leading-[1.75] text-foreground/70 md:text-[18px]">
-        收录 <b className="font-medium text-foreground">{tools.length}</b> 件可上手的工具，写了{' '}
+        收录 <b className="font-medium text-foreground">{tools.length}</b> 个可上手的工具，写了{' '}
         <b className="font-medium text-foreground">{Object.keys(VERDICTS).length}</b> 条编辑判断。
         <br className="hidden sm:block" />
-        每一条都写清楚<span className="whitespace-nowrap">「不适合谁」</span> —— 按你想做的事找，不按热度排行。
+        每一条判断都写清楚<span className="whitespace-nowrap">「不适合谁」</span> —— 按你想做的事找，不按热度排行。
       </p>
 
       <HeroSearch className="mx-auto mt-9 max-w-[640px]" />
@@ -119,7 +116,7 @@ export function HomeHero() {
           prefetch={false}
           href="/tools"
           data-testid="hero-tools-cta"
-          className="inline-flex h-[50px] items-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+          className="inline-flex h-[52px] items-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
         >
           开始尝试 <span aria-hidden="true">→</span>
         </Link>
@@ -127,7 +124,7 @@ export function HomeHero() {
           prefetch={false}
           href="/decide"
           data-testid="hero-decide-cta"
-          className="inline-flex h-[50px] items-center gap-2 rounded-full px-7 text-[15px] font-medium text-foreground ring-1 ring-inset ring-border transition-all hover:-translate-y-px hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+          className="inline-flex h-[52px] items-center gap-2 rounded-full px-7 text-[15px] font-medium text-foreground ring-1 ring-inset ring-border transition-all hover:-translate-y-px hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
         >
           帮我选一个
         </Link>
@@ -139,7 +136,8 @@ export function HomeHero() {
           26 个场景
         </Link>开始 ↓
       </p>
-      <div className="mt-14 rounded-[28px] bg-muted p-3 ring-1 ring-inset ring-foreground/[0.03]">
+      <input type="checkbox" id="wall-pause" className="wall-toggle sr-only" aria-label="暂停工具墙滚动" />
+      <div className="wall-frame mt-14 rounded-3xl bg-muted p-3 ring-1 ring-inset ring-foreground/[0.03]">
         <div className="wall-viewport" aria-hidden="true">
           <div className="wall-track flex w-max">
             {loop.map((copy) => (
@@ -151,7 +149,7 @@ export function HomeHero() {
                 {wall.map((t, i) => (
                   <figure
                     key={`${t.slug}-${copy}`}
-                    className="block w-[220px] shrink-0 overflow-hidden rounded-[16px] bg-background shadow-[0_1px_2px_rgba(11,11,12,0.06),0_12px_32px_-18px_rgba(11,11,12,0.25)] md:w-[300px]"
+                    className="block w-[220px] shrink-0 overflow-hidden rounded-2xl bg-muted shadow-[0_1px_2px_rgba(11,11,12,0.06),0_12px_32px_-18px_rgba(11,11,12,0.25)] md:w-[300px]"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -160,7 +158,7 @@ export function HomeHero() {
                       sizes="(min-width: 768px) 300px, 220px"
                       alt=""
                       className="aspect-[4/3] w-full object-cover object-top"
-                      loading={copy === 0 ? 'eager' : 'lazy'}
+                      loading="eager"
                       decoding="async"
                     />
                   </figure>
@@ -170,9 +168,18 @@ export function HomeHero() {
           </div>
         </div>
       </div>
-      <div className="mt-3 flex justify-between px-1 text-[12px] text-muted-foreground">
+      <div className="wall-caption mt-3 flex items-center justify-between px-1 text-[12px] text-muted-foreground">
         <span>真实界面，不是渲染图</span>
-        <span>滚动播放 · {wall.length} 个产品</span>
+        <span className="flex items-center gap-3">
+          <label
+            htmlFor="wall-pause"
+            className="wall-play -my-2.5 inline-flex min-h-11 cursor-pointer select-none items-center rounded-full text-muted-foreground underline decoration-border underline-offset-4 transition-colors hover:text-foreground"
+          >
+            <span className="wall-play-label">暂停播放</span>
+            <span className="wall-pause-label hidden">继续播放</span>
+          </label>
+          <span>共 {wall.length} 个产品</span>
+        </span>
       </div>
     </section>
   );
@@ -190,7 +197,7 @@ export function HomePicks() {
 
   return (
     <section className="content-container pt-24 md:pt-36">
-      <SectionHead no="01" label="Selected · 本期选择" title="这周值得动手的三件" href="/decide" more="全部判断" />
+      <SectionHead label="Selected · 本期选择" title="这周值得动手的三件" href="/decide" more="全部判断" />
       <div className="mt-8 border-t border-border">
         {picks.map(({ tool, verdict, card }) => (
           <Link
@@ -214,7 +221,7 @@ export function HomePicks() {
                 {card.platforms && card.platforms.length > 0 && <> · {card.platforms.slice(0, 3).join(' · ')}</>}
               </div>
               <div>
-                {freshLabel(card.updated, DATA_EPOCH) || '已收录'}
+                {freshLabel(card.updated, DATA_EPOCH) || '更新较早'}
                 <span className="ml-2 inline-block opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true">
                   →
                 </span>
@@ -231,8 +238,8 @@ export function HomeStatement() {
   return (
     <section className="mt-24 bg-muted py-20 text-center md:mt-36 md:py-32">
       <div className="content-container">
-        <Label no="02">Verdicts · 编辑判断</Label>
-        <p className="mx-auto mt-6 max-w-[20em] text-balance text-[clamp(34px,4.9vw,68px)] font-semibold leading-[1.22] tracking-[-0.035em]">
+        <Label>Verdicts · 编辑判断</Label>
+        <p className="mx-auto mt-6 max-w-[20em] text-balance text-[clamp(34px,4.9vw,68px)] font-semibold leading-[1.22] tracking-[-0.035em] [font-feature-settings:'halt']">
           {Object.keys(VERDICTS).length} 条判断。适合谁，也写清楚
           <span className="underline decoration-gongke-orange decoration-[4px] underline-offset-[10px]">不适合谁</span>。
         </p>
@@ -253,7 +260,7 @@ export function HomeScenes() {
 
   return (
     <section className="content-container pt-24 md:pt-36">
-      <SectionHead no="03" label="Scenes · 按场景" title="从你想做的事开始" href="/categories" more="全部 26 个场景" />
+      <SectionHead label="Scenes · 按场景" title="从你想做的事开始" href="/categories" more="全部 26 个场景" />
       <div className="mt-7 grid grid-cols-2 gap-x-7 md:grid-cols-4 md:gap-x-12">
         {sorted.map((s) => (
           <Link
@@ -279,10 +286,10 @@ export function HomeIndex() {
 
   return (
     <section className="content-container pt-24 md:pt-36">
-      <SectionHead no="04" label="Index · 工具索引" title="最近更新的八个" href="/tools" more={`全部 ${tools.length} 个工具`} />
+      <SectionHead label="Index · 工具索引" title="最近更新的八个" href="/tools" more={`全部 ${tools.length} 个工具`} />
 
       <div className="mt-7 border-t border-border">
-        <div className="hidden grid-cols-[30px_minmax(0,220px)_minmax(0,1fr)_100px_150px_64px] gap-5 border-b border-border py-3 text-[11px] uppercase tracking-[0.08em] text-muted-foreground md:grid">
+        <div className="hidden grid-cols-[30px_minmax(0,220px)_minmax(0,1fr)_100px_150px_80px] gap-5 border-b border-border py-3 text-[11px] uppercase tracking-[0.08em] text-muted-foreground lg:grid">
           <span />
           <span>工具</span>
           <span>一句话</span>
@@ -298,17 +305,17 @@ export function HomeIndex() {
               key={r.slug}
               prefetch={false}
               href={`/tools/${r.slug}`}
-              className="grid grid-cols-[26px_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1 border-b border-border py-4 transition-colors hover:bg-muted/60 md:grid-cols-[30px_minmax(0,220px)_minmax(0,1fr)_100px_150px_64px] md:gap-5"
+              className="grid grid-cols-[26px_minmax(0,1fr)_auto] items-center gap-x-3.5 gap-y-1 border-b border-border py-4 transition-colors hover:bg-muted/60 lg:grid-cols-[30px_minmax(0,220px)_minmax(0,1fr)_100px_150px_80px] lg:gap-5"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.icon} alt="" width={26} height={26} loading="lazy" decoding="async" className="row-start-1 h-[26px] w-[26px] object-contain md:row-auto" />
-              <span className="row-start-1 truncate text-[19px] font-semibold tracking-[-0.02em] md:row-auto">{r.name}</span>
-              <span className="col-span-2 truncate text-sm text-muted-foreground md:col-auto">{r.description}</span>
+              <img src={r.icon} alt="" width={26} height={26} loading="lazy" decoding="async" className="row-start-1 h-[26px] w-[26px] object-contain lg:row-auto" />
+              <span className="row-start-1 truncate text-[19px] font-semibold tracking-[-0.02em] lg:row-auto">{r.name}</span>
+              <span className="col-span-2 truncate text-sm text-muted-foreground lg:col-auto">{r.description}</span>
               <span className={`text-[13px] ${free ? 'text-accent' : 'text-foreground/70'}`}>{priceShortLabel(r.price)}</span>
-              <span className="hidden truncate text-xs text-muted-foreground md:block">
+              <span className="hidden truncate text-xs text-muted-foreground lg:block">
                 {r.platforms && r.platforms.length > 0 ? r.platforms.slice(0, 3).join(' · ') : '—'}
               </span>
-              <span className="col-start-3 row-start-3 text-right text-xs tabular-nums text-muted-foreground md:col-auto md:row-auto">
+              <span className="col-start-3 row-start-3 whitespace-nowrap text-right text-xs tabular-nums text-muted-foreground lg:col-auto lg:row-auto">
                 {freshLabel(r.updated, DATA_EPOCH) || '—'}
               </span>
             </Link>

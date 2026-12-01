@@ -34,7 +34,7 @@ export function StackCompareTable({
 
   return (
     <>
-      <div className="hidden overflow-x-auto rounded-2xl border border-border bg-card lg:block">
+      <div className="hidden overflow-x-auto rounded-xl border border-border bg-card lg:block">
         <table className="w-full min-w-[36rem] table-fixed border-collapse text-xs">
           <caption className="sr-only">
             {caption ?? `${tools.map((t) => t.name).join('、')} 的可比较事实与编辑判断`}
@@ -43,7 +43,7 @@ export function StackCompareTable({
             <tr>
               <th
                 scope="col"
-                className="w-[7.5rem] border-b border-border px-3 py-2.5 text-left font-medium text-muted-foreground"
+                className="w-[8.5rem] border-b border-border px-3 py-2.5 text-left font-medium text-muted-foreground"
               >
                 项目
               </th>
@@ -56,7 +56,7 @@ export function StackCompareTable({
                   <Link
                     prefetch={false}
                     href={`/tools/${t.slug}`}
-                    className="block text-sm font-semibold leading-snug text-foreground hover:text-gongke-orange"
+                    className="block text-sm font-semibold leading-snug text-foreground hover:text-gongke-accent"
                   >
                     {t.name}
                   </Link>
@@ -100,25 +100,25 @@ export function StackCompareTable({
         {tools.map((t) => (
           <section
             key={t.slug}
-            className="rounded-2xl border border-border bg-card p-4"
+            className="rounded-xl border border-border bg-card p-4"
             aria-label={t.name}
           >
             <h3 className="mb-2 flex items-baseline gap-2 border-b border-border pb-2">
               <Link
                 prefetch={false}
                 href={`/tools/${t.slug}`}
-                className="text-sm font-semibold text-foreground hover:text-gongke-orange"
+                className="text-sm font-semibold text-foreground hover:text-gongke-accent"
               >
                 {t.name}
               </Link>
-              <span className="text-2xs text-muted-foreground">详情</span>
+              <span className="text-xs text-muted-foreground">详情</span>
             </h3>
             <dl className="space-y-2">
               {rows.map((row) => {
                 const cell = row.cells[tools.findIndex((x) => x.slug === t.slug)] ?? '—';
                 return (
                   <div key={row.key} className="flex gap-3 text-xs leading-relaxed">
-                    <dt className="w-[5.5rem] shrink-0 text-muted-foreground">{row.label}</dt>
+                    <dt className="w-[7rem] shrink-0 text-muted-foreground">{row.label}</dt>
                     <dd className="min-w-0 flex-1 text-foreground/80">
                       {MULTI_VALUE_ROWS.has(row.key) && cell.includes(LIST_SEP) ? (
                         <ul className="space-y-0.5">

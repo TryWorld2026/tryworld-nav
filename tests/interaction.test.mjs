@@ -506,6 +506,57 @@ describe('移动端交互', () => {
       await browser.close();
     }
   });
+
+  /**
+   * 2026-12-01 回归：`.page-enter` 的 `animation-fill-mode: both` 会在动画
+   * 结束后保留 `transform: matrix(1,0,0,1,0,0)`，为后代建立 containing block。
+   * `#tools-filter-sheet` 是 `position: fixed`，于是被钉在文档底部；点「筛选」
+   * 时页面会滚到最底部，抽屉落在视口外。
+   *
+   * 断言四件事：不滚页、抽屉完整在视口内、已 portal 到 body、Esc 能关。
+   */
+  test('390 /tools 筛选抽屉在视口内打开，不滚动页面', async (t) => {
+    if (!ready(t)) return;
+    const { browser, page } = await openPage({ width: 390, height: 844 }, true);
+    try {
+      await page.goto(BASE + '/tools', { waitUntil: 'domcontentloaded' });
+      await waitHydrated(page);
+      await page.waitForTimeout(500);
+
+      await page.getByRole('button', { name: '筛选', exact: true }).click();
+      await page.waitForTimeout(700);
+
+      const state = await page.evaluate(() => {
+        const sheet = document.querySelector('#tools-filter-sheet');
+        const rect = sheet?.getBoundingClientRect();
+        return {
+          scrollY: window.scrollY,
+          rect: rect ? { top: rect.top, bottom: rect.bottom, height: rect.height } : null,
+          isBodyChild: sheet?.parentElement === document.body,
+        };
+      });
+
+      assert.equal(state.scrollY, 0, `打开筛选不应滚动页面，实际 scrollY=${state.scrollY}`);
+      assert.ok(state.rect, '筛选抽屉应存在');
+      assert.ok(state.rect.height > 300, `抽屉高度应大于 300px，实际 ${state.rect.height}`);
+      assert.ok(state.rect.top >= 0, `抽屉顶边应在视口内，实际 top=${state.rect.top}`);
+      assert.ok(
+        state.rect.bottom <= 845,
+        `抽屉底边应不超出视口，实际 bottom=${state.rect.bottom}`,
+      );
+      assert.ok(state.isBodyChild, '抽屉应 portal 到 document.body，脱离 .page-enter');
+
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(300);
+      assert.equal(
+        await page.locator('#tools-filter-sheet').count(),
+        0,
+        'Esc 应关闭筛选抽屉',
+      );
+    } finally {
+      await browser.close();
+    }
+  });
 });
 
 describe('品牌橙主 CTA 可读性', () => {
@@ -527,6 +578,7 @@ describe('品牌橙主 CTA 可读性', () => {
       {
         label: '404「搜索全部工具」',
         path: '/no-such-page-xyz',
+        ink: true,
         locate: (page) => page.getByRole('link', { name: '搜索全部工具', exact: true }),
       },
       {
@@ -680,6 +732,43 @@ describe('桌面端交互', () => {
         assert.ok(box, `移动页眉按钮 ${name} 应可见`);
         assert.ok(box.width >= 44 && box.height >= 44, `${name} 点击目标应至少 44×44，实际 ${box.width}×${box.height}`);
       }
+    } finally {
+      await browser.close();
+    }
+  });
+
+  test('页眉当前页有 aria-current 与可见下划线', async (t) => {
+    if (!ready(t)) return;
+    const { browser, page } = await openPage({ width: 1440, height: 900 }, false);
+    try {
+      await page.goto(BASE + '/tools', { waitUntil: 'domcontentloaded' });
+      await waitHydrated(page);
+
+      const tools = page.locator("header nav a[href='/tools']");
+      const news = page.locator("header nav a[href='/news']");
+      assert.equal(await tools.getAttribute('aria-current'), 'page', '/tools 当前项应有 aria-current');
+      assert.equal(await news.getAttribute('aria-current'), null, '/news 非当前项不应有 aria-current');
+
+      const deco = await tools.evaluate((el) => {
+        const cs = getComputedStyle(el, '::after');
+        return { bg: cs.backgroundColor, height: parseFloat(cs.height), content: cs.content };
+      });
+      assert.notEqual(deco.bg, 'rgba(0, 0, 0, 0)', '当前项应有可见的下划线');
+      assert.ok(deco.height >= 1.5, `当前项下划线应至少 1.5px，实际 ${deco.height}`);
+      assert.ok(deco.content !== 'none', '当前项 ::after 应存在');
+
+      await page.goto(BASE + '/news', { waitUntil: 'domcontentloaded' });
+      await waitHydrated(page);
+      assert.equal(
+        await page.locator("header nav a[href='/news']").getAttribute('aria-current'),
+        'page',
+        '/news 当前项应有 aria-current',
+      );
+      assert.equal(
+        await page.locator("header nav a[href='/tools']").getAttribute('aria-current'),
+        null,
+        '/tools 在 /news 上不应是当前项',
+      );
     } finally {
       await browser.close();
     }

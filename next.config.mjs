@@ -59,6 +59,11 @@ function contentBuildId() {
   // `src/` 全量参与：任何代码改动都应该换 buildId。
   walk(join(ROOT, 'src'));
 
+  // 媒体主机是构建期注入的（`NEXT_PUBLIC_ASSET_BASE`），切 R2 时 HTML 里的
+  // 每一个图标/截图 URL 都会变。它不在 src/ 里，必须显式进哈希，否则切主机
+  // 不会换 buildId，浏览器/边缘缓存可能继续引用旧路径。
+  h.update(`asset-base:${process.env.NEXT_PUBLIC_ASSET_BASE ?? ''}`);
+
   // `data/` 里只有真正渲染进页面的文件参与。逐个列出而不是整个目录遍历，
   // 正是为了把 `aihot-meta.json` 这类「每次构建都变、但不影响产物」的元数据挡在外面。
   for (const rel of [

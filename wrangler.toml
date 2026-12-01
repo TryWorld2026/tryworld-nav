@@ -10,9 +10,10 @@
 #
 # NOTE ON MEDIA: this deployment currently carries the media inside the Worker
 # itself (public/assets is copied into out/), because R2 is not enabled on the
-# account. That works but makes the first upload ~1.2 GB / 8.7k files (~20 min).
-# Enabling R2 and setting NEXT_PUBLIC_ASSET_BASE moves the media out of the
-# deploy entirely — see DEPLOY.md.
+# account. On 2026-12-01 the payload was 14,370 files / ~350 MB; media alone is
+# 11,295 files (originals + thumbnails). Enabling R2 and setting
+# NEXT_PUBLIC_ASSET_BASE moves the media out of the deploy entirely — see
+# docs/MAINTENANCE.md §5.
 name = "tryworld-nav"
 main = "worker/index.mjs"
 compatibility_date = "2026-10-13"

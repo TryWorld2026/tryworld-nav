@@ -65,6 +65,10 @@ export function withOg(
   const title = plainTitle(meta.title);
   const description = plainDescription(meta.description);
   const cover = opts?.image || SITE.ogImage;
+  // Open Graph / Twitter 的图片必须是绝对地址：`/assets/...` 在微信、X、
+  // Slack 的抓取器里不会按页面 URL 解析。R2 开启后 `asset()` 已经是绝对地址，
+  // 未开启时补上站点域名。
+  const coverUrl = /^https?:\/\//i.test(cover) ? cover : `${SITE.url}${cover}`;
 
   return {
     ...meta,
@@ -76,13 +80,13 @@ export function withOg(
       siteName: SITE.name,
       locale: 'zh_CN',
       ...(opts?.publishedTime ? { publishedTime: opts.publishedTime } : {}),
-      images: [{ url: cover, width: 1200, height: 630, alt: title }],
+      images: [{ url: coverUrl, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [cover],
+      images: [coverUrl],
     },
   };
 }

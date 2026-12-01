@@ -65,7 +65,7 @@ function rowClass(on: boolean, zero: boolean) {
     ROW_BASE,
     on
       ? // 价格/平台/标签统一用品牌橙；分类身份只保留在图标上。
-        'bg-orange/10 font-medium text-gongke-orange'
+        'bg-orange/10 font-medium text-gongke-accent'
       : 'text-foreground/80 hover:bg-foreground/5 hover:text-foreground',
     // 0 命中不是「禁用」：仍然是按钮、仍然可点，只是视觉上退后一档。
     // 0 命中不是「禁用」，但也不能淡到读不出来：opacity-40 实测只有 1.7–1.9:1，
@@ -84,7 +84,7 @@ function GroupHeading({ children }: { children: ReactNode }) {
 
 /** 「显示全部 / 收起」这类次级动作：桌面上 36px 足够，手机上必须 ≥44px。 */
 const TOGGLE_CLASS =
-  'inline-flex items-center gap-1 rounded-md px-2 text-xs text-gongke-orange transition-colors duration-200 hover:underline h-9 max-lg:min-h-11';
+  'inline-flex items-center gap-1 rounded-md px-2 text-xs text-gongke-accent transition-colors duration-200 hover:underline h-9 max-lg:min-h-11';
 
 function Count({ n, className }: { n: number; className?: string }) {
   return (
@@ -146,10 +146,10 @@ export function FacetPanel({
                   <span className="shrink-0" style={on ? { color: rgb(c.color) } : undefined}>
                     <CategoryIcon name={c.icon} className="h-4 w-4" />
                   </span>
-                  <span className={cn('min-w-0 flex-1 truncate', on && 'font-medium text-gongke-orange')}>
+                  <span className={cn('min-w-0 flex-1 truncate', on && 'font-medium text-gongke-accent')}>
                     {c.name}
                   </span>
-                  <Count n={n} className={on ? 'text-gongke-orange' : 'text-muted-foreground'} />
+                  <Count n={n} className={on ? 'text-gongke-accent' : 'text-muted-foreground'} />
                 </button>
               );
             })}
@@ -186,7 +186,7 @@ export function FacetPanel({
                   className={cn(
                     'inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs transition-colors duration-200 h-7 max-lg:min-h-11 max-lg:px-3',
                     on
-                      ? 'border-gongke-orange/40 bg-orange/10 font-medium text-gongke-orange'
+                      ? 'border-gongke-orange/40 bg-orange/10 font-medium text-gongke-accent'
                       : 'border-border bg-background text-muted-foreground hover:text-foreground',
                     // 同 rowClass：0 命中不再用 opacity-40（实测 1.7:1），改次级文字色。
                     n === 0 && 'text-muted-foreground',
@@ -221,10 +221,10 @@ export function FacetPanel({
                     on ? 'bg-gongke-orange' : 'bg-foreground/25',
                   )}
                 />
-                <span className={cn('min-w-0 flex-1 truncate', on && 'text-gongke-orange')}>
+                <span className={cn('min-w-0 flex-1 truncate', on && 'text-gongke-accent')}>
                   {o.label}
                 </span>
-                <Count n={o.count} className={on ? 'text-gongke-orange' : 'text-muted-foreground'} />
+                <Count n={o.count} className={on ? 'text-gongke-accent' : 'text-muted-foreground'} />
               </button>
             );
           })}
@@ -311,7 +311,7 @@ export function FacetRail({
             <button
               type="button"
               onClick={onClear}
-              className="rounded text-xs text-gongke-orange transition-colors duration-200 hover:underline"
+              className="rounded text-xs text-gongke-accent transition-colors duration-200 hover:underline"
             >
               清除全部
             </button>

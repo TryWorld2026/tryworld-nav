@@ -216,6 +216,26 @@ export type ToolExtras = {
   /** Raw ISO timestamp the origin last touched the entry. */
   updated?: string;
   /**
+   * 来源与核对信息（2026-12-01 起逐步补齐）。
+   *
+   * `updated` 是源站时间，不等于我们核过；`verifiedAt` 只在人工/半自动核对
+   * 官网后写入。`status` 用于停运/更名/被收购的工具，页面据此显示状态横幅。
+   */
+  source?: string;
+  sourceSlug?: string;
+  sourceUpdatedAt?: string;
+  verifiedAt?: string;
+  /** 批量去版本化/文字整理时间；不代表逐条核过官网。 */
+  contentUpdatedAt?: string;
+  status?: 'active' | 'renamed' | 'acquired' | 'dead' | 'shutting-down' | 'distressed' | 'unknown';
+  changeSummary?: string;
+  sources?: string[];
+  /** 最近一次外链巡检结果；不代表工具本身停运。 */
+  linkStatus?: 'ok' | 'cross-host' | 'dead' | 'blocked' | 'rate-limited' | 'server-error' | 'network';
+  linkCheckedAt?: string;
+  externalFinalUrl?: string;
+  externalOriginal?: string;
+  /**
    * The hero badge label — 免费 / 免费增值 / 付费 / 免费开源. Absent for the 39
    * slugs the origin renders no badge for. It cannot be derived from anything
    * else we hold; see `lib/pricing.ts`.

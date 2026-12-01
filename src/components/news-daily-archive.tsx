@@ -61,13 +61,13 @@ export function DailyArchive({
                     aria-current={on ? 'page' : undefined}
                     className={`flex items-start gap-2 rounded-lg px-2 py-1.5 transition-colors ${
                       on
-                        ? 'bg-orange/10 text-gongke-orange'
+                        ? 'bg-orange/10 text-gongke-accent'
                         : 'text-foreground/70 hover:bg-foreground/5 hover:text-foreground'
                     }`}
                   >
                     <span
                       className={`mt-0.5 w-5 shrink-0 text-right text-sm font-semibold tabular-nums ${
-                        on ? 'text-gongke-orange' : 'text-foreground/70'
+                        on ? 'text-gongke-accent' : 'text-foreground/70'
                       }`}
                     >
                       {num}
@@ -184,7 +184,7 @@ export function DailyMiniCalendar({
               className={`flex min-h-6 items-center justify-center rounded-md py-1 tabular-nums transition-colors ${
                 on
                   ? 'bg-orange font-semibold text-gongke-dark'
-                  : 'text-foreground/70 hover:bg-orange/10 hover:text-gongke-orange'
+                  : 'text-foreground/70 hover:bg-orange/10 hover:text-gongke-accent'
               }`}
             >
               {c.day}

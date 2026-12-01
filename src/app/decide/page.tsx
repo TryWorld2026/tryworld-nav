@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { DecideFlow } from '@/components/decide-flow';
+import { PageHeader } from '@/components/page-header';
 import { canonical } from '@/lib/canonical';
 import { withOg } from '@/lib/og';
 import { VERDICT_COUNT } from '@/lib/verdict-index';
@@ -23,19 +24,12 @@ export const metadata: Metadata = withOg(
 export default function DecidePage() {
   return (
     <main className="content-container">
-      <header className="pt-14 md:pt-24">
-        <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-          <span className="mr-2.5 tabular-nums text-[#c2c2c4]">03</span>
-          Decide · 帮我选
-        </span>
-        <h1 className="mt-3 text-[clamp(48px,6.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.04em]">
-          帮我选
-        </h1>
-        <p className="mt-4 max-w-[40em] text-[17px] leading-[1.7] text-foreground/70">
-          三个问题：想做什么、预算、在什么设备上用。我们从人工写过判断的 {VERDICT_COUNT} 个工具里筛出 3 个 ——
-          连同「不适合谁」一起给你。
-        </p>
-      </header>
+      <PageHeader
+        className="pt-14 md:pt-24"
+        eyebrow="Decide · 帮我选"
+        title="帮我选"
+        description={`三个问题：想做什么、预算、在什么设备上用；再加一个可选的偏好。我们从人工写过判断的 ${VERDICT_COUNT} 个工具里筛出 3 个 —— 连同「不适合谁」一起给你。`}
+      />
 
       <div className="mt-11 pb-10">
         <DecideFlow />

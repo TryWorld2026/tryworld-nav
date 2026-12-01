@@ -30,10 +30,12 @@ export const metadata: Metadata = withOg(
 
 export default function SharedStackPage() {
   return (
-    <div className="content-container py-8 md:py-10">
+    <div className="content-container pt-14 pb-10 md:pt-24">
       <PageHeader
+        size="compact"
         eyebrow="分享 · 只读"
         title="一个分享出来的 AI 工具栈"
+        titleClassName="break-keep"
         description="链接里只有工具名，没有分享者的任何个人信息。工具事实来自目录索引，适合与不适合来自编辑判断 —— 收件人的浏览器在本地还原同一份清单，随时可以一键收进自己的收藏。"
       >
         <div className="mt-4 flex flex-wrap items-center gap-3">
@@ -56,7 +58,7 @@ export default function SharedStackPage() {
         </div>
       </PageHeader>
 
-      <div className="mt-6 max-w-4xl">
+      <div className="mt-8">
         <SharedStack />
       </div>
     </div>

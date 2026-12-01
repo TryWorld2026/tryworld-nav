@@ -1,0 +1,103 @@
+name: media-r2
+
+# 手动把 public/assets/** 上传到 R2。
+#
+# 2026-12-01 实测：Cloudflare 账号尚未启用 R2（code 10042），所以这一步
+# 现在**跑不通**。启用 R2、建 bucket、绑自定义域名之后，手动触发本 workflow：
+#
+#   1. Dashboard → Storage & databases → R2 → Enable
+#   2. npx wrangler r2 bucket create tryworld-nav-assets
+#   3. npx wrangler r2 bucket domain add tryworld-nav-assets --domain assets.nav.tryworld.com.cn --zone-id <ZONE_ID>
+#   4. 仓库 Variables 设 ASSET_BASE=https://assets.nav.tryworld.com.cn
+#   5. 本 workflow → Run workflow → dry_run=false
+#
+# 上传是一次性 / 媒体变化时偶尔跑，不是每次部署都跑。上传完成后，
+# deploy.yml 会看到 ASSET_BASE，构建写成绝对地址，Prune 移走 out/assets。
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只探测 R2 是否可用，不上传'
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: media-r2
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      MEDIA_VERSION: ${{ vars.MEDIA_VERSION }}
+      R2_BUCKET: ${{ vars.R2_BUCKET || 'tryworld-nav-assets' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: d59de4a1d41cd3bfce2ce0c459cfe359
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate configuration
+        run: |
+          missing=0
+          if [ -z "$MEDIA_VERSION" ]; then
+            echo "::error::MEDIA_VERSION is not set"; missing=1
+          fi
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not set"; missing=1
+          fi
+          [ "$missing" = 0 ] || exit 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Restore media cache
+        id: media-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            public/assets/icons
+            public/assets/shots
+            public/assets/tags
+            public/assets/news
+          key: ${{ vars.MEDIA_VERSION }}
+
+      - name: Download media snapshot
+        if: steps.media-cache.outputs.cache-hit != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p public/assets
+          gh release download "$MEDIA_VERSION" --pattern assets.tar.gz --dir "$RUNNER_TEMP"
+          tar -xzf "$RUNNER_TEMP/assets.tar.gz" -C public/assets
+
+      - run: npm ci
+
+      - name: Generate thumbnails
+        run: npm run gen:thumbs
+
+      - name: Inventory
+        run: node scripts/sync-assets.mjs --check
+
+      - name: Probe R2
+        run: node scripts/sync-assets.mjs --probe
+
+      - name: Upload to R2
+        if: ${{ !inputs.dry_run }}
+        run: node scripts/sync-assets.mjs
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## media-r2"
+            echo ""
+            echo "- bucket: \`$R2_BUCKET\`"
+            echo "- dry_run: \`${{ inputs.dry_run }}\`"
+            echo "- 上传后把仓库变量 \`ASSET_BASE\` 设为 R2 自定义域名。"
+          } >> "$GITHUB_STEP_SUMMARY"

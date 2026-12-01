@@ -10,6 +10,7 @@ import { cardFromTool } from '@/lib/card-server';
 import { allComparePairs, comparePairBySlug } from '@/lib/compare-server';
 import { VERDICTS, type ToolVerdict } from '@/lib/tool-verdicts';
 import { extrasBySlug, relatedTools, toolBySlug, SITE } from '@/lib/data';
+import { asset } from '@/lib/assets';
 import { priceCodeFromLabel, priceShortLabel } from '@/lib/pricing';
 import { updatedLabel } from '@/lib/search';
 import { canonical } from '@/lib/canonical';
@@ -218,6 +219,7 @@ export default async function ComparePage({
       </div>
 
       <PageHeader
+        size="compact"
         eyebrow="二选一"
         title={`${toolA.name} 还是 ${toolB.name}？`}
         description={
@@ -256,13 +258,13 @@ export default async function ComparePage({
           <table className="w-full text-left text-sm md:min-w-[34rem]">
             <thead className="bg-foreground/[0.03]">
               <tr>
-                <th scope="col" className="px-4 py-2.5 font-medium text-muted-foreground">
+                <th scope="col" className="px-2 py-2.5 font-medium text-muted-foreground sm:px-4">
                   项目
                 </th>
-                <th scope="col" className="px-4 py-2.5 font-semibold text-foreground">
+                <th scope="col" className="px-2 py-2.5 font-semibold text-foreground sm:px-4">
                   {toolA.name}
                 </th>
-                <th scope="col" className="px-4 py-2.5 font-semibold text-foreground">
+                <th scope="col" className="px-2 py-2.5 font-semibold text-foreground sm:px-4">
                   {toolB.name}
                 </th>
               </tr>
@@ -270,16 +272,16 @@ export default async function ComparePage({
             <tbody>
               {facts.map((row) => (
                 <tr key={row.label} className="border-t border-foreground/[0.07]">
-                  <th scope="row" className="px-4 py-2.5 font-normal text-muted-foreground">
+                  <th scope="row" className="px-2 py-2.5 font-normal text-muted-foreground sm:px-4">
                     {row.label}
                   </th>
                   <td
-                    className={`px-4 py-2.5 ${row.differs ? 'font-medium text-foreground' : 'text-foreground/70'}`}
+                    className={`px-2 py-2.5 sm:px-4 ${row.label === '收录更新' ? 'whitespace-nowrap' : ''} ${row.differs ? 'font-medium text-foreground' : 'text-foreground/70'}`}
                   >
                     {row.a}
                   </td>
                   <td
-                    className={`px-4 py-2.5 ${row.differs ? 'font-medium text-foreground' : 'text-foreground/70'}`}
+                    className={`px-2 py-2.5 sm:px-4 ${row.label === '收录更新' ? 'whitespace-nowrap' : ''} ${row.differs ? 'font-medium text-foreground' : 'text-foreground/70'}`}
                   >
                     {row.b}
                   </td>
@@ -405,7 +407,7 @@ function VerdictColumn({
           {tool.icon ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
-              src={tool.icon}
+              src={asset(tool.icon)}
               srcSet={iconSrcSet(tool.icon)}
               sizes="44px"
               alt=""

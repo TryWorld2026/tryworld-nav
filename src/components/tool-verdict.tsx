@@ -1,4 +1,4 @@
-import { Check, Compass, Minus, Wallet } from 'lucide-react';
+import { Check, Minus, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { CATALOG_BY_SLUG, CATALOG_INDEX, DATA_EPOCH } from '@/lib/catalog-index';
 import { extrasBySlug, toolBySlug } from '@/lib/data';
@@ -114,7 +114,7 @@ function ManualVerdict({ verdict }: { verdict: ToolVerdictData }) {
         className="flex flex-wrap items-center gap-3 text-[clamp(30px,3.2vw,44px)] font-semibold tracking-[-0.03em] text-foreground"
       >
         怎么选
-        <span className="sticker ml-1 rounded-sm bg-orange/10 px-2 py-0.5 text-2xs font-medium text-gongke-orange">
+        <span className="sticker ml-1 rounded-sm bg-orange/10 px-2 py-0.5 text-2xs font-medium text-gongke-accent">
           编辑判断
         </span>
       </h2>
@@ -138,13 +138,13 @@ function ManualVerdict({ verdict }: { verdict: ToolVerdictData }) {
         {verdict.notFor && verdict.notFor.length > 0 && (
           <div>
             <h3 className="flex items-center gap-1.5 text-sm font-medium text-foreground/80">
-              <Minus className="h-3.5 w-3.5 text-gongke-earth" aria-hidden="true" />
+              <Minus className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
               不适合
             </h3>
             <ul className="mt-2 space-y-1.5">
               {verdict.notFor.map((s) => (
                 <li key={s} className="flex gap-2 text-sm leading-relaxed text-foreground/80">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-gongke-earth/70" />
+                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-muted-foreground/50" />
                   {s}
                 </li>
               ))}
@@ -251,7 +251,6 @@ function DerivedVerdict({ slug }: { slug: string }) {
         id="verdict-heading"
         className="flex flex-wrap items-center gap-3 text-[clamp(30px,3.2vw,44px)] font-semibold tracking-[-0.03em] text-foreground"
       >
-        <Compass className="h-4 w-4 text-gongke-accent" aria-hidden="true" />
         怎么选
         <span className="sticker ml-1 rounded-sm bg-foreground/[0.06] px-2 py-0.5 text-2xs font-medium text-gongke-onInk">
           目录事实

@@ -56,7 +56,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-9 flex flex-col justify-between gap-2 text-[12px] text-foreground/45 sm:flex-row">
+        <div className="mt-9 flex flex-col justify-between gap-2 text-[12px] text-foreground/60 sm:flex-row">
           <span>© 2026 {SITE.name}</span>
           <span>尝试，即世界。Explore by trying.</span>
         </div>

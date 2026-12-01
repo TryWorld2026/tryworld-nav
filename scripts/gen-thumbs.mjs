@@ -279,7 +279,10 @@ report('shots', shots);
 if (LIMIT) {
   console.log('  --limit 模式不写 src/thumbs.json（清单保持关闭，页面不会引用残缺集合）');
 } else if (icons.failed || shots.failed) {
-  console.log('  有失败项，清单不更新 —— 修掉失败再跑一次');
+  // 失败时不要只打印一句然后 exit 0：清单没更新，但旧清单仍可能让页面
+  // 引用缺失的缩略图。让构建失败，部署就不会带上一张 404 的图。
+  console.error('  有失败项，清单不更新 —— 修掉失败再跑一次');
+  process.exitCode = 1;
 } else {
   writeManifest();
 }

@@ -66,7 +66,7 @@ export function FilterMenus({
     cn(
       TRIGGER_BASE,
       active
-        ? 'border-gongke-orange/45 bg-orange/10 text-gongke-orange'
+        ? 'border-gongke-orange/45 bg-orange/10 text-gongke-accent'
         : 'border-border bg-background text-foreground/75 hover:border-foreground/25 hover:text-foreground',
       open === key && 'border-gongke-orange/60',
     );
@@ -75,7 +75,7 @@ export function FilterMenus({
     cn(
       OPTION_BASE,
       active
-        ? 'bg-orange/10 font-medium text-gongke-orange'
+        ? 'bg-orange/10 font-medium text-gongke-accent'
         : 'text-foreground/75 hover:bg-foreground/5 hover:text-foreground',
       zero && 'text-muted-foreground',
     );
@@ -265,7 +265,7 @@ export function FilterMenus({
             onClear();
             setOpen(null);
           }}
-          className="inline-flex h-9 items-center rounded-full px-2.5 text-xs text-gongke-orange transition-colors hover:underline"
+          className="inline-flex h-9 items-center rounded-full px-2.5 text-xs text-gongke-accent transition-colors hover:underline"
         >
           清除 {activeCount} 项
         </button>

@@ -6,6 +6,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 import { fetchLiveFreeTokens } from '@/lib/free-tokens-live';
 import type { FreeTokenItem, FreeTokensData } from '@/lib/free-tokens-parse';
+import { PageHeader } from './page-header';
 
 /**
  * `/free-tokens` 的视图与实时层（2026-11-30）。
@@ -24,8 +25,8 @@ function displayTitle(item: FreeTokenItem): string {
 function Row({ label, children }: { label: string; children: ReactNode }) {
   if (!children) return null;
   return (
-    <div className="grid grid-cols-[4.5em_minmax(0,1fr)] gap-2">
-      <dt className="text-[10px] uppercase tracking-[0.08em] text-muted-foreground">{label}</dt>
+    <div className="grid grid-cols-[5em_minmax(0,1fr)] gap-2">
+      <dt className="text-[12px] uppercase tracking-[0.08em] text-muted-foreground">{label}</dt>
       <dd className="m-0 text-foreground/75">{children}</dd>
     </div>
   );
@@ -81,19 +82,13 @@ export function FreeTokensView({ initial }: { initial: FreeTokensData }) {
 
   return (
     <main className="content-container">
-      <header className="pt-14 md:pt-24">
-        <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-          <span className="mr-2.5 tabular-nums text-[#c2c2c4]">06</span>
-          Perks · 福利
-        </span>
-        <h1 className="mt-3 text-[clamp(48px,6.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.04em]">
-          Token 羊毛
-        </h1>
-        <p className="mt-4 max-w-[42em] text-[17px] leading-[1.7] text-foreground/70">
-          现在能免费领的大模型额度：每天、每周、每月可领，以及新人、限时与长期免费。
-          每条都写了门槛、截止和核实日期，并按官方价折算成人民币。
-        </p>
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12.5px] text-muted-foreground">
+      <PageHeader
+        className="pt-14 md:pt-24"
+        eyebrow="Perks · 福利"
+        title="Token 羊毛"
+        description="现在能免费领的大模型额度：每天、每周、每月可领，以及新人、限时与长期免费。每条都写了门槛、截止和核实日期，并按官方价折算成人民币。"
+      >
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-muted-foreground">
           <span>
             共 <b className="font-medium text-foreground">{data.total}</b> 条
           </span>
@@ -105,19 +100,21 @@ export function FreeTokensView({ initial }: { initial: FreeTokensData }) {
           </span>
         </div>
 
-        <nav aria-label="按领取频率" className="mt-8 flex flex-wrap gap-2">
+        <nav aria-label="按领取频率跳转" className="mt-8 flex flex-wrap gap-2">
           {data.groups.map((g) => (
             <a
               key={g.key}
               href={`#${g.key}`}
-              className="inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-[13px] text-foreground/75 ring-1 ring-inset ring-border transition-colors hover:bg-muted hover:text-foreground"
+              aria-label={`跳至${g.label}，共 ${g.items.length} 条`}
+              className="inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-[13px] text-foreground/75 ring-1 ring-inset ring-border transition-colors hover:bg-muted hover:text-foreground"
             >
               {g.label}
-              <span className="tabular-nums text-[11px] text-muted-foreground">{g.items.length}</span>
+              <span className="tabular-nums text-[12px] text-muted-foreground">{g.items.length}</span>
+              <span aria-hidden="true" className="text-muted-foreground">↓</span>
             </a>
           ))}
         </nav>
-      </header>
+      </PageHeader>
 
       {data.groups.map((group) => (
         <section key={group.key} id={group.key} className="scroll-mt-24 pt-16">
@@ -130,11 +127,11 @@ export function FreeTokensView({ initial }: { initial: FreeTokensData }) {
             {group.items.map((item) => (
               <article key={`${group.key}-${item.title}`} className="border-b border-border py-6">
                 <div className="flex items-start justify-between gap-4">
-                  <p className="min-w-0 text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+                  <p className="min-w-0 truncate text-[12px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
                     {item.provider || '未知提供方'}
                   </p>
                   {item.deadline && (
-                    <span className="shrink-0 text-[11px] text-[#B8401C]">截止 {item.deadline}</span>
+                    <span className="shrink-0 text-[12px] text-[#B8401C]">截止 {item.deadline}</span>
                   )}
                 </div>
 
@@ -144,11 +141,13 @@ export function FreeTokensView({ initial }: { initial: FreeTokensData }) {
                 <p className="mt-1.5 text-[14px] leading-relaxed text-foreground/80">{item.amount}</p>
 
                 <details className="group mt-3">
-                  <summary className="cursor-pointer list-none text-[12px] text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
+                  {/* 折叠条原先只有 18px 高（一行 12px 字），手机上很难点中。
+                      `-my-3` 把 44px 的触控区收回到原来的行高，不拉长整页。 */}
+                  <summary className="-my-3 inline-flex min-h-11 cursor-pointer list-none items-center text-[12px] text-muted-foreground transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
                     <span className="group-open:hidden">领取方式与门槛 ＋</span>
                     <span className="hidden group-open:inline">领取方式与门槛 －</span>
                   </summary>
-                  <dl className="mt-3 space-y-2 text-[12.5px] leading-relaxed">
+                  <dl className="mt-3 space-y-2 text-[13px] leading-relaxed">
                     <Row label="怎么领">{item.how}</Row>
                     <Row label="能用在">{item.usable}</Row>
                     <Row label="门槛">{item.threshold}</Row>
@@ -157,7 +156,7 @@ export function FreeTokensView({ initial }: { initial: FreeTokensData }) {
                 </details>
 
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-[12px] text-muted-foreground">
                     {item.verifiedAt ? `核实于 ${item.verifiedAt}` : '核实时间未标注'}
                   </span>
                   {item.url && (
@@ -165,7 +164,7 @@ export function FreeTokensView({ initial }: { initial: FreeTokensData }) {
                       href={item.url}
                       target="_blank"
                       rel="nofollow noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[13px] text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[#B8401C]"
+                      className="inline-flex min-h-11 -my-3 items-center gap-1 text-[13px] text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-[#B8401C]"
                     >
                       去领 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>

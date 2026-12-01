@@ -96,7 +96,7 @@ export function NewsLive({
   return (
     <>
       <div className="content-container flex justify-end pb-1">
-        <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           <span className={`h-1.5 w-1.5 rounded-full ${dot}`} aria-hidden="true" />
           {label}
         </span>

@@ -288,7 +288,7 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
     [platformRank, facet],
   );
 
-  const totalPages = Math.max(1, Math.ceil(results.length / PAGE));
+  const totalPages = Math.max(1, Math.ceil(Math.min(results.length, HARD_CAP) / PAGE));
   const page = clampPage(filter.page, totalPages);
   const visible = results.slice(0, Math.min(page * PAGE, HARD_CAP));
 
@@ -406,7 +406,7 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
           <input
             value={filter.q}
             onChange={(e) => update({ q: e.target.value }, false)}
-            placeholder="搜索工具名称、简介，或直接说你想做什么"
+            placeholder="搜索工具名称或你想做的事"
             aria-label="搜索工具名称、简介或分类"
             className="h-[58px] w-full rounded-full bg-muted pl-12 pr-12 text-base text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:bg-background focus-visible:ring-1 focus-visible:ring-foreground"
           />
@@ -464,6 +464,12 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
             aria-live="polite"
           >
             共 <span className="font-medium text-foreground">{results.length}</span> 个工具
+            {/* 手机工具条只有一条 44px 高的行：筛选按钮 + 计数 + 排序下拉。
+                390 实测「· 最多显示 1200」把计数挤成「共 2253 个工具 · 最多显示 1…」。
+                上限说明留在 ≥sm（这一档的计数本来也只在 1200 条以上才出现）。 */}
+            {results.length > HARD_CAP && (
+              <span className="ml-1 max-sm:hidden">· 最多显示 {HARD_CAP}</span>
+            )}
           </p>
           <select
             aria-label="排序方式"
@@ -526,6 +532,9 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3 max-lg:hidden">
         <p className="text-sm text-muted-foreground" aria-live="polite">
           共 <span className="font-medium text-foreground">{results.length}</span> 个工具
+          {results.length > HARD_CAP && (
+            <span className="ml-2 text-xs">（列表最多显示 {HARD_CAP} 个，用筛选收窄更快）</span>
+          )}
           {totalPages > 1 && (
             <span className="ml-2 text-xs">
               第 {page} / {totalPages} 页
@@ -611,7 +620,10 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
                 key={r.s}
                 // 长列表的渲染成本：`content-visibility:auto` 让视口外的行跳过
                 // 渲染，`contain-intrinsic-size` 给一个占位高度避免滚动条抖动。
-                className="[contain-intrinsic-size:auto_61px] [content-visibility:auto]"
+                // 占位高度必须跟**真实行高**同断点：390/768 是三行（109px），
+                // ≥1024 才是单行（62px）。断点写错时视口外的行按 62px 占位，
+                // 但滚进来展开成 109px，滚动条会跳、行还会短暂叠在一起。
+                className="[contain-intrinsic-size:auto_109px] [content-visibility:auto] lg:[contain-intrinsic-size:auto_62px]"
               >
                 <ToolRow tool={cardFromRecord(r)} />
               </div>

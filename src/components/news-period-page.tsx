@@ -52,7 +52,7 @@ export function NewsPeriodPage({
         {/* 报头 */}
         <header className="border-b border-foreground/10 pb-7">
           <p className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
-            <CalendarRange className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
+            <CalendarRange className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
             AIHOT · {subLabel}
           </p>
           <h1 className="font-display text-3xl leading-tight text-foreground md:text-4xl">
@@ -82,7 +82,7 @@ export function NewsPeriodPage({
         {report.headline && (
           <Reveal as="section" className="mt-7">
             <div className="rounded-2xl border border-foreground/10 bg-card p-5 md:p-6">
-              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-gongke-orange">
+              <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-gongke-accent">
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                 本期头条
               </p>
@@ -104,7 +104,7 @@ export function NewsPeriodPage({
               delay={Math.min(si, 4)}
             >
               <div className="mb-4 flex items-baseline gap-3 border-b border-foreground/10 pb-2.5">
-                <span className="font-display text-2xl leading-none text-gongke-orange tabular-nums">
+                <span className="font-display text-2xl leading-none text-gongke-accent tabular-nums">
                   {String(si + 1).padStart(2, '0')}
                 </span>
                 <h2 className="text-lg font-bold text-foreground">{s.label}</h2>
@@ -137,7 +137,7 @@ export function NewsPeriodPage({
                       <p className="text-2xs font-medium text-foreground/70">{it.source}</p>
                       {/* `text-balance`：标题在 390 的窄卡里折成两行，末行常
                           只剩一两个字（实测 4 条里 3 条 <15%）。 */}
-                      <h3 className="mt-0.5 text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-orange md:text-lg">
+                      <h3 className="mt-0.5 text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-accent md:text-lg">
                         <HeadlineText text={it.title} />
                         <ArrowUpRight
                           className="ml-1 inline h-3.5 w-3.5 -translate-y-0.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-60"
@@ -192,14 +192,14 @@ export function NewsPeriodPage({
             <span className="text-xs text-muted-foreground">其他期次</span>
             <Link prefetch={false}
               href={kind === 'weekly' ? '/news/weekly' : '/news/monthly'}
-              className="inline-flex items-center gap-1 rounded-full border border-foreground/10 px-2.5 py-1 text-xs text-foreground/70 transition-colors hover:border-gongke-orange/30 hover:text-gongke-orange"
+              className="inline-flex items-center gap-1 rounded-full border border-foreground/10 px-2.5 py-1 text-xs text-foreground/70 transition-colors hover:border-gongke-orange/30 hover:text-gongke-accent"
             >
               全部{kind === 'weekly' ? '周报' : '月报'}
               <ExternalLink className="h-3 w-3" aria-hidden="true" />
             </Link>
             <Link prefetch={false}
               href="/news/daily"
-              className="inline-flex items-center gap-1 rounded-full border border-foreground/10 px-2.5 py-1 text-xs text-foreground/70 transition-colors hover:border-gongke-orange/30 hover:text-gongke-orange"
+              className="inline-flex items-center gap-1 rounded-full border border-foreground/10 px-2.5 py-1 text-xs text-foreground/70 transition-colors hover:border-gongke-orange/30 hover:text-gongke-accent"
             >
               回到日报
             </Link>
@@ -223,7 +223,7 @@ export function NewsPeriodPage({
           style={{ top: 'calc(var(--site-header-h, 3.5rem) + 1.5rem)' }}
         >
           <p className="mb-3 flex items-center gap-1.5 text-2xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            <List className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
+            <List className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
             本期目录
           </p>
           <ol className="border-l border-foreground/10">
@@ -233,7 +233,7 @@ export function NewsPeriodPage({
                   href={`#${periodAnchor(si)}`}
                   className="-ml-px flex items-baseline gap-2 border-l-2 border-transparent py-1.5 pl-3 pr-1 text-sm text-foreground/65 transition-colors hover:border-gongke-orange/50 hover:text-foreground"
                 >
-                  <span className="shrink-0 text-2xs tabular-nums text-gongke-orange">
+                  <span className="shrink-0 text-2xs tabular-nums text-gongke-accent">
                     {String(si + 1).padStart(2, '0')}
                   </span>
                   <span className="min-w-0 flex-1 truncate">{s.label}</span>

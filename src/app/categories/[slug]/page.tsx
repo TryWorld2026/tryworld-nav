@@ -121,7 +121,7 @@ export default async function CategoryDetailPage({
                 key={c.slug}
                 prefetch={false}
                 href={`/categories/${c.slug}`}
-                className="inline-flex h-9 items-center rounded-full px-3.5 text-[13px] text-foreground/75 ring-1 ring-inset ring-border transition-colors hover:bg-muted hover:text-foreground"
+                className="inline-flex h-10 items-center rounded-full px-3.5 text-[13px] text-foreground/75 ring-1 ring-inset ring-border transition-colors hover:bg-muted hover:text-foreground"
               >
                 {c.name}
               </Link>

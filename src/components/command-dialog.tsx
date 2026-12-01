@@ -162,7 +162,7 @@ export function CommandDialog({
         // `transform: none` 配 `fill-mode: both` 会永久覆盖 `-translate-x-1/2`，
         // 把面板顶到视口中线右侧 —— 移动端 42% 的面板在屏幕外，关闭按钮点不到。
         // 详见 tailwind.config.ts 里 `rise-in` 的注释。
-        className="fixed left-1/2 top-[14vh] w-[92vw] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-[22px] border border-border bg-background text-foreground shadow-[0_30px_80px_-20px_rgba(11,11,12,0.3)] animate-rise-in"
+        className="fixed left-1/2 top-[14vh] w-[92vw] max-w-[640px] -translate-x-1/2 overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-[0_30px_80px_-20px_rgba(11,11,12,0.3)] animate-rise-in"
       >
         <Command shouldFilter={false} loop className="w-full">
           <div className="flex h-[68px] items-center gap-3 border-b border-border px-6">
@@ -234,7 +234,7 @@ export function CommandDialog({
                       key={t.s}
                       value={t.s}
                       onSelect={() => go(`/tools/${t.s}`)}
-                      className="group flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] aria-selected:bg-foreground aria-selected:text-background"
+                      className="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] aria-selected:bg-foreground aria-selected:text-background"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -257,7 +257,7 @@ export function CommandDialog({
                           <span
                             className={
                               showReason
-                                ? 'max-w-[55%] shrink-0 truncate text-[11px] text-foreground/45 group-aria-selected:text-background/60'
+                                ? 'max-w-[55%] shrink-0 truncate text-xs text-foreground/60 group-aria-selected:text-background/60'
                                 : 'max-w-[55%] truncate text-xs text-muted-foreground group-aria-selected:text-background/65'
                             }
                           >
@@ -281,7 +281,7 @@ export function CommandDialog({
                     key={c.slug}
                     value={`cat-${c.slug}`}
                     onSelect={() => go(`/categories/${c.slug}`)}
-                    className="group flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] aria-selected:bg-foreground aria-selected:text-background"
+                    className="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] aria-selected:bg-foreground aria-selected:text-background"
                   >
                     <span className="flex h-7 w-7 items-center justify-center rounded-md bg-muted text-foreground/60 group-aria-selected:bg-white/10 group-aria-selected:text-background/80">
                       <CategoryIcon name={c.icon} className="h-4 w-4" />
@@ -302,11 +302,11 @@ export function CommandDialog({
                     key={t.slug}
                     value={`feat-${t.slug}`}
                     onSelect={() => go(t.href)}
-                    className="group flex cursor-pointer items-center gap-3 rounded-[10px] px-3 py-2.5 text-[15px] aria-selected:bg-foreground aria-selected:text-background"
+                    className="group flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] aria-selected:bg-foreground aria-selected:text-background"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={t.icon}
+                      src={asset(t.icon)}
                       alt=""
                       width={28}
                       height={28}
@@ -323,7 +323,7 @@ export function CommandDialog({
             )}
           </Command.List>
 
-          <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-3 text-[11px] text-muted-foreground">
+          <div className="flex items-center justify-between gap-3 border-t border-border px-5 py-3 text-xs text-muted-foreground">
             <span className="hidden sm:inline">↑↓ 选择 · ↵ 打开 · Esc 关闭</span>
             {trimmed ? (
               // 30 条之外的出口：把原话带进 /tools，那里没有条数上限。

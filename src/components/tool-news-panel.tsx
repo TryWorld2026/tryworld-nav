@@ -21,7 +21,7 @@ export function ToolNewsPanel({ slug, name }: { slug: string; name: string }) {
   return (
     <div className="rounded-lg border border-foreground/10 bg-card p-4">
       <h2 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-        <Newspaper className="h-4 w-4 text-gongke-orange" aria-hidden="true" />
+        <Newspaper className="h-4 w-4 text-gongke-accent" aria-hidden="true" />
         相关资讯
       </h2>
       <ul className="mt-2.5 space-y-2.5">
@@ -31,7 +31,7 @@ export function ToolNewsPanel({ slug, name }: { slug: string; name: string }) {
               href={it.originalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group block rounded-sm text-sm leading-snug text-foreground/80 transition-colors hover:text-gongke-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange"
+              className="group block rounded-sm text-sm leading-snug text-foreground/80 transition-colors hover:text-gongke-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange"
             >
               <span className="line-clamp-2">{it.title}</span>
               <span className="mt-1 flex items-center gap-1 text-2xs text-muted-foreground">
@@ -51,7 +51,7 @@ export function ToolNewsPanel({ slug, name }: { slug: string; name: string }) {
           明明上面刚列出三条相关资讯。 */}
       <Link prefetch={false}
         href={`/news?q=${encodeURIComponent(name)}`}
-        className="mt-3 inline-flex items-center gap-1 rounded-sm text-2xs text-gongke-orange hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange"
+        className="mt-3 inline-flex items-center gap-1 rounded-sm text-2xs text-gongke-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange"
       >
         在资讯频道搜索
         <ArrowUpRight className="h-3 w-3" aria-hidden="true" />

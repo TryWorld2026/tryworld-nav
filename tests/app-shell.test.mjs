@@ -360,7 +360,7 @@ test('客户端 layout chunk 里不再有目录数据（每个页面都付的那
   //
   // 注意不能简单断言「不含某个工具名」—— `nav.json` 里确实有 5 条「常用推荐」
   // 的名称与简介（5 KB / br 1.4 KB），那是页眉与搜索面板的初始推荐，
-  // 属于**有意保留**的客户端数据。要守的是 2081 条完整目录不再进来。
+  // 属于**有意保留**的客户端数据。要守的是全量目录不再进来。
   assert.ok(!js.includes('"prose"'), 'layout chunk 里出现了 prose（14 MB 正文的一部分）');
 
   // 目录里的工具对象都带 `"image"`（截图路径）与 `"variant"` 字段，
@@ -391,7 +391,8 @@ test('搜索索引与导航数据都在产物里，且索引不含 prose', (t) =
   const idx = JSON.parse(readFileSync(join(process.cwd(), 'data', 'search-index.json'), 'utf8'));
   assert.equal(idx.v, 2, '索引必须是 v2 wire 格式（跑 npm run gen:search-index）');
   assert.ok(Array.isArray(idx.rows), '索引应有 rows 数组');
-  assert.equal(idx.rows.length, 2081, `索引应有 2081 条，实际 ${idx.rows?.length}`);
+  const tools = JSON.parse(readFileSync(join(process.cwd(), 'data', 'tools.json'), 'utf8'));
+  assert.equal(idx.rows.length, tools.length, `索引应有 ${tools.length} 条，实际 ${idx.rows?.length}`);
   assert.ok(idx.rows.every((r) => Array.isArray(r) && r.length >= 8), '每行应是定长位置元组');
   // 正文（prose，14 MB）绝不能进索引 —— 它是详情页才需要的东西。
   assert.ok(!JSON.stringify(idx).includes('prose'), '索引不应包含 prose 字段');

@@ -1,0 +1,108 @@
+name: link-check
+
+# 每周一次的全量外链巡检（只读，不改 data/）。
+#
+# 2026-12-01 的一次性巡检发现：1,792 正常 / 138 跨主机 / 27 死链 /
+# 103 反爬 / 18 个 5xx / 168 网络失败。这些数字不会自己消失，所以把它变成
+# 每周任务：
+#   1. 结果写 work/link-health.json，作为 artifact 保存；
+#   2. 在 job summary 里给出摘要；
+#   3. 维护一个固定 issue，人工按 docs/MAINTENANCE.md 的规则处理。
+#
+# 它**不会**自动隐藏入口：404/410 也要连续两周 + 人工确认，见
+# scripts/apply-link-health.mjs（默认 dry-run）。
+on:
+  schedule:
+    # 周一 03:17 UTC = 北京时间 11:17，避开整点排队。
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: link-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 只用 Node 内置 fetch，不需要 npm ci；但仍需要 data/ 与 scripts/。
+      - name: Probe every external link
+        run: node scripts/check-links.mjs --concurrency 8 --timeout 8000
+
+      - name: Build report
+        if: always()
+        run: |
+          if [ ! -f work/link-health.json ]; then
+            echo "## 外链巡检：没有生成报告" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node - <<'NODE' > report.md
+          const fs = require('fs');
+          const h = JSON.parse(fs.readFileSync('work/link-health.json', 'utf8'));
+          const s = h.summary || {};
+          const dead = h.dead || [];
+          const lines = [];
+          lines.push('## 外链巡检 ' + (h.checkedAt || '').slice(0, 10));
+          lines.push('');
+          lines.push('| 状态 | 数量 |');
+          lines.push('|---|---:|');
+          for (const [k, v] of Object.entries(s)) lines.push(`| ${k} | ${v} |`);
+          lines.push('');
+          lines.push(`死链/停放：**${dead.length}**。本 workflow 不自动隐藏入口。`);
+          lines.push('');
+          if (dead.length) {
+            lines.push('| slug | 名称 | HTTP | URL |');
+            lines.push('|---|---|---:|---|');
+            for (const d of dead.slice(0, 80)) {
+              lines.push(`| \`${d.slug}\` | ${(d.name || '').replace(/\|/g, '\\|')} | ${d.status ?? '—'} | ${d.url} |`);
+            }
+            if (dead.length > 80) lines.push(`\n…另有 ${dead.length - 80} 条，见 artifact。`);
+          }
+          lines.push('');
+          lines.push('处理规则：404/410 连续两周才建议隐藏；403/429/5xx/超时不判死；跨主机只记录 finalUrl。');
+          lines.push('确认后运行 `node scripts/apply-link-health.mjs`（默认 dry-run），再 `--apply`。');
+          lines.push('');
+          lines.push(`[本次运行](${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID})`);
+          console.log(lines.join('\n'));
+          NODE
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload link health
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-health
+          path: work/link-health.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Open or update maintenance issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s report.md ]; then exit 0; fi
+          # 没有死链就不开 issue；artifact + summary 已经足够。
+          dead=$(node -e "const h=require('./work/link-health.json'); console.log((h.dead||[]).length)")
+          if [ "$dead" = "0" ]; then
+            echo "no dead/parked links; summary only"
+            exit 0
+          fi
+          num=$(gh issue list --state open --search '外链巡检 in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file report.md
+            echo "updated issue #$num"
+          else
+            gh issue create --title "[maintenance] 外链巡检" --body-file report.md
+          fi

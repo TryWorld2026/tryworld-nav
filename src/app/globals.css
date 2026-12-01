@@ -50,13 +50,13 @@
     --secondary-foreground: 0 0% 4%;
     --muted: 60 5% 97%;
     --muted-foreground: 240 2% 42%;
-    --accent: 162 44% 29%;
+    --accent: 162 63% 29%;
     --accent-foreground: 0 0% 100%;
     --destructive: 12 89% 45%;
     --destructive-foreground: 0 0% 100%;
     --border: 60 5% 90%;
     --input: 60 5% 90%;
-    --ring: 15 87% 59%;
+    --ring: 15 74% 42%;
     --radius: 0.5rem;
     /* 2026-10-27 删掉的三组空转变量 —— 它们定义了但全站 0 处 `var()` 消费：
        · `--magicborder`（shadcn 脚手架残留，`bg-magicborder` 使用 0 次）
@@ -124,8 +124,8 @@
    *     优先级更高，它仍然走自己那套 ring）；
    *   - 没写的元素从「UA 黑框」变成「品牌橙框」，与全站 ring 同色系。
    *
-   * 环色用 `--ring`（= `15 87% 59%`，品牌橙 #F2693C）。深色画布 #161D1B 上
-   * 5.6:1，远超非文本 3:1 的门槛，也是全站唯一「可交互」的强调色。
+   * 环色用 `--ring`（= `15 74% 42%`，深朱 #B8401C）。白底 5.3:1、浅灰底
+   *（#F8F8F7）约 5.2:1，超过非文本 3:1 的门槛，也不与品牌橙的正文用法抢。
    */
   :focus-visible {
     outline: 2px solid hsl(var(--ring));
@@ -199,7 +199,11 @@
   /* 由路由切换的页面入场（`app/template.tsx`）。与 .reveal 分开，
      因为模板每次导航都会重新挂载，这条只播一次且不依赖 JS 观察器。 */
   .page-enter {
-    animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    /* `backwards` 而不是 `both`：动画结束后不保留终帧的 transform。
+       保留 `both` 时计算值是 `matrix(1,0,0,1,0,0)`，仍会为后代建立
+       containing block，`.page-enter` 里的 `position: fixed` 浮层（移动端
+       筛选抽屉）就会被钉在文档底部。 */
+    animation: page-enter 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   }
   @keyframes page-enter {
     from {
@@ -814,15 +818,34 @@
   will-change: transform;
 }
 
-.wall-track:hover {
+/* 2026-12-01：不再用 hover / 触屏自动暂停。
+   原先鼠标停在墙上就停、触屏直接停，读者会以为工具墙坏了。现在默认一直
+   滚动，只有显式点「暂停播放」或 `prefers-reduced-motion` 才停。
+   注意不要在这里把 `.wall-viewport` 改成 `overflow-x:auto`：iOS 的布局视口
+   会被这个横向超宽的子元素撑大（320 实测 layout viewport 变 362），整页
+   出现 42px 的横向滚动。 */
+
+.wall-viewport.is-paused .wall-track {
   animation-play-state: paused;
 }
 
+/* 工具墙的暂停开关（原生 checkbox，无 JS）。input 是 frame 与 caption 的前
+   一个兄弟；label 在 caption 里，所以用兄弟选择器而不是 peer 变体。 */
+.wall-toggle:checked ~ .wall-frame .wall-track {
+  animation-play-state: paused;
+}
+.wall-toggle:checked ~ .wall-caption .wall-play-label {
+  display: none;
+}
+.wall-toggle:checked ~ .wall-caption .wall-pause-label {
+  display: inline;
+}
+.wall-toggle:focus-visible ~ .wall-caption .wall-play {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
 @media (prefers-reduced-motion: reduce) {
   .wall-track {
     animation: none;
-  }
-  .wall-viewport {
-    overflow-x: auto;
   }
 }

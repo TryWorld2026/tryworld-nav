@@ -35,7 +35,7 @@
         "name": "Seko AI"
       }
     ],
-    "plus": 103,
+    "plus": 188,
     "color": "27 37 35",
     "icon": "brain-circuit"
   },
@@ -75,7 +75,7 @@
         "name": "腾讯元宝"
       }
     ],
-    "plus": 53,
+    "plus": 95,
     "color": "27 37 35",
     "icon": "bot-message-square"
   },
@@ -115,7 +115,7 @@
         "name": "Laper"
       }
     ],
-    "plus": 60,
+    "plus": 117,
     "color": "242 105 60",
     "icon": "pen-tool"
   },
@@ -155,7 +155,7 @@
         "name": "堆友AI"
       }
     ],
-    "plus": 133,
+    "plus": 334,
     "color": "242 105 60",
     "icon": "image"
   },
@@ -195,7 +195,7 @@
         "name": "HeyGen"
       }
     ],
-    "plus": 116,
+    "plus": 311,
     "color": "242 105 60",
     "icon": "clapperboard"
   },
@@ -207,7 +207,7 @@
       {
         "slug": "cursor",
         "icon": "/assets/icons/cursor.png",
-        "name": "Cursor"
+        "name": "Grok Build（原 Cursor）"
       },
       {
         "slug": "windsurf",
@@ -235,7 +235,7 @@
         "name": "Qoder"
       }
     ],
-    "plus": 73,
+    "plus": 153,
     "color": "27 37 35",
     "icon": "square-terminal"
   },
@@ -275,7 +275,7 @@
         "name": "讯飞听见"
       }
     ],
-    "plus": 57,
+    "plus": 101,
     "color": "242 105 60",
     "icon": "audio-waveform"
   },
@@ -315,7 +315,7 @@
         "name": "职得PPT"
       }
     ],
-    "plus": 34,
+    "plus": 52,
     "color": "242 105 60",
     "icon": "presentation"
   },
@@ -337,7 +337,7 @@
       {
         "slug": "metaso",
         "icon": "/assets/icons/metaso.svg",
-        "name": "秘塔AI搜索"
+        "name": "秘塔 AI 搜索"
       },
       {
         "slug": "iflow",
@@ -347,7 +347,7 @@
       {
         "slug": "perplexity-ai",
         "icon": "/assets/icons/perplexity-ai.jpeg",
-        "name": "Perplexity AI "
+        "name": "Perplexity"
       },
       {
         "slug": "aminer",
@@ -355,7 +355,7 @@
         "name": "AMiner"
       }
     ],
-    "plus": 38,
+    "plus": 58,
     "color": "36 86 78",
     "icon": "binoculars"
   },
@@ -395,7 +395,7 @@
         "name": "察言观数AskTable"
       }
     ],
-    "plus": 18,
+    "plus": 46,
     "color": "36 86 78",
     "icon": "chart-area"
   },
@@ -435,7 +435,7 @@
         "name": "Polar"
       }
     ],
-    "plus": 18,
+    "plus": 26,
     "color": "36 86 78",
     "icon": "compass"
   },
@@ -475,7 +475,7 @@
         "name": "秒悟Meoo"
       }
     ],
-    "plus": 46,
+    "plus": 113,
     "color": "27 37 35",
     "icon": "globe"
   },
@@ -515,7 +515,7 @@
         "name": "Refly AI"
       }
     ],
-    "plus": 20,
+    "plus": 40,
     "color": "242 105 60",
     "icon": "network"
   },
@@ -555,7 +555,7 @@
         "name": "Chatterfly"
       }
     ],
-    "plus": 53,
+    "plus": 120,
     "color": "27 37 35",
     "icon": "notebook-pen"
   },
@@ -595,7 +595,7 @@
         "name": "Winston AI"
       }
     ],
-    "plus": 11,
+    "plus": 30,
     "color": "36 86 78",
     "icon": "radar"
   },
@@ -635,7 +635,7 @@
         "name": "Doc2X"
       }
     ],
-    "plus": 51,
+    "plus": 153,
     "color": "27 37 35",
     "icon": "scroll-text"
   },
@@ -675,7 +675,7 @@
         "name": "LearnBuddy"
       }
     ],
-    "plus": 22,
+    "plus": 56,
     "color": "27 37 35",
     "icon": "pyramid"
   },
@@ -715,7 +715,7 @@
         "name": "学术猹"
       }
     ],
-    "plus": 25,
+    "plus": 88,
     "color": "36 86 78",
     "icon": "graduation-cap"
   },
@@ -755,7 +755,7 @@
         "name": "AiHubMix推理时代"
       }
     ],
-    "plus": 19,
+    "plus": 40,
     "color": "27 37 35",
     "icon": "cpu"
   },
@@ -795,7 +795,7 @@
         "name": "ClawHub"
       }
     ],
-    "plus": 18,
+    "plus": 37,
     "color": "27 37 35",
     "icon": "text-cursor-input"
   },
@@ -835,7 +835,7 @@
         "name": "京点点"
       }
     ],
-    "plus": 5,
+    "plus": 62,
     "color": "181 72 38",
     "icon": "megaphone"
   },
@@ -875,7 +875,7 @@
         "name": "百度翻译"
       }
     ],
-    "plus": 8,
+    "plus": 46,
     "color": "27 37 35",
     "icon": "languages"
   },
@@ -915,7 +915,7 @@
         "name": "智面星"
       }
     ],
-    "plus": 6,
+    "plus": 37,
     "color": "181 72 38",
     "icon": "briefcase-business"
   },
@@ -945,7 +945,7 @@
         "name": "PrometAI"
       }
     ],
-    "plus": null,
+    "plus": 15,
     "color": "181 72 38",
     "icon": "badge-japanese-yen"
   },
@@ -985,7 +985,7 @@
         "name": "MetaLaw"
       }
     ],
-    "plus": 3,
+    "plus": 22,
     "color": "181 72 38",
     "icon": "scale"
   },
@@ -1025,7 +1025,7 @@
         "name": "芝麻小客服"
       }
     ],
-    "plus": 14,
+    "plus": 17,
     "color": "181 72 38",
     "icon": "headset"
   }

@@ -117,7 +117,7 @@ export function ToolInfoPanel({
                 // 2026-10-23（task-2 第 6 条）：这条外链原先只有 hover 下划线，
                 // 键盘聚焦时用的是浏览器默认蓝环。补成全站一致的品牌橙环；
                 // `rounded-sm` 只是让 2px 环贴合文字块，不改布局。
-                className="rounded-sm space-x-1 hover:underline hover:text-gongke-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange"
+                className="rounded-sm space-x-1 hover:underline hover:text-gongke-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gongke-orange"
                 href={row.href}
                 target="_blank"
                 rel="nofollow noopener noreferrer"

@@ -151,7 +151,7 @@ export default function WeeklyIndexPage() {
                           >
                             {/* 96px + nowrap：「2026 年第 40 周」在 12px 下约 85px，
                                 w-20（80px）会让「周」字折到第二行，整列日期错位。 */}
-                            <span className="w-24 shrink-0 whitespace-nowrap text-xs tabular-nums text-gongke-orange">
+                            <span className="w-24 shrink-0 whitespace-nowrap text-xs tabular-nums text-gongke-accent">
                               {formatWeek(w.week)}
                             </span>
                             <span className="min-w-0 flex-1 truncate text-sm text-foreground/75 transition-colors group-hover:text-foreground">

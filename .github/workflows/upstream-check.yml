@@ -1,0 +1,118 @@
+name: upstream-check
+
+# 上游（gongke.net）目录差异巡检：每周只回答「有没有新工具 / 有没有消失 /
+# 哪些最近改过」，**不写 data/**。
+#
+# 2026-12-01 做了一次全量同步（2,253 个工具、新增 172 个）。全量同步不能
+# 每周重来；下一次大概率只有几条变化。这个 workflow 让变化先浮出来，
+# 人工再决定是否抓详情页 / 合并。
+on:
+  schedule:
+    # 周二 03:17 UTC = 北京时间 11:17，与 link-check 错开。
+    - cron: '17 3 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # 上一次的 slug→lastmod 基线。没有它，「最近改过」会被源站统一的
+      # lastmod 淹没（2026-12-01 首次运行 2,253 条全在 30 天内）。
+      - name: Restore lastmod baseline
+        uses: actions/cache@v4
+        with:
+          path: work/upstream-lastmod.json
+          # 静态 key 在 cache hit 后不会更新基线；用 run_id 生成新缓存，
+          # restore-keys 取最近一份。7 天 retention 足够覆盖周任务。
+          key: upstream-lastmod-${{ github.run_id }}
+          restore-keys: |
+            upstream-lastmod-
+
+      - name: Diff upstream sitemap against local catalog
+        run: node scripts/check-upstream.mjs --days 30
+
+      - name: Build report
+        if: always()
+        run: |
+          if [ ! -f work/upstream-diff.json ]; then
+            echo "## 上游巡检：没有生成报告" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node - <<'NODE' > report.md
+          const fs = require('fs');
+          const d = JSON.parse(fs.readFileSync('work/upstream-diff.json', 'utf8'));
+          const c = d.counts || {};
+          const lines = [];
+          lines.push('## 上游目录差异 ' + (d.checkedAt || '').slice(0, 10));
+          lines.push('');
+          lines.push(`上游 ${d.originTools} / 本站 ${d.localTools} / 重合 ${d.overlap}`);
+          lines.push('');
+          lines.push('| 变化 | 数量 |');
+          lines.push('|---|---:|');
+          lines.push(`| 上游新增 | ${c.newOnOrigin ?? 0} |`);
+          lines.push(`| 上游消失（本站仍有） | ${c.removedOnOrigin ?? 0} |`);
+          lines.push(`| lastmod 比上次基线新 | ${c.changedSinceBaseline ?? 0} |`);
+          lines.push(`| 最近 ${d.windowDays} 天改过（参考） | ${c.recentOrigin ?? 0} |`);
+          lines.push('');
+          if ((c.newOnOrigin ?? 0) > 0) {
+            lines.push('### 上游新增');
+            for (const e of (d.newOnOrigin || []).slice(0, 40)) {
+              lines.push(`- \`${e.slug}\`  ${e.lastmod?.slice(0, 10) ?? '—'}`);
+            }
+          }
+          if ((c.removedOnOrigin ?? 0) > 0) {
+            lines.push('');
+            lines.push('### 上游消失（本站仍有）');
+            for (const s of (d.removedOnOrigin || []).slice(0, 40)) lines.push(`- \`${s}\``);
+          }
+          lines.push('');
+          lines.push('本 workflow 不写 data/。确认后在本地抓详情页、合并、跑 `npm run gen:all`。');
+          lines.push('');
+          lines.push(`[本次运行](${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID})`);
+          console.log(lines.join('\n'));
+          NODE
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload upstream diff
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: upstream-diff
+          path: work/upstream-diff.json
+          if-no-files-found: ignore
+          retention-days: 60
+
+      - name: Open or update maintenance issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s report.md ]; then exit 0; fi
+          # 只有「新增/消失」才值得开 issue；单纯最近改过很多是正常噪音。
+          changed=$(node -e "const d=require('./work/upstream-diff.json'); console.log((d.counts?.newOnOrigin||0)+(d.counts?.removedOnOrigin||0))")
+          if [ "$changed" = "0" ]; then
+            echo "no new/removed tools; summary only"
+            exit 0
+          fi
+          num=$(gh issue list --state open --search '上游工具差异 in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file report.md
+            echo "updated issue #$num"
+          else
+            gh issue create --title "[maintenance] 上游工具差异" --body-file report.md
+          fi

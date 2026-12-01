@@ -2,9 +2,9 @@
  * Resolve a site-relative asset path against the media host.
  *
  * The catalog stores assets as `/assets/…`, which is correct for local dev and
- * keeps `data/*.json` portable. In production the 336 MB of product icons and
- * screenshots live on Cloudflare R2 rather than in the git repo, so the same
- * path has to resolve against that host instead.
+ * keeps `data/*.json` portable. When Cloudflare R2 is enabled (2026-12-01 it is
+ * not yet: code 10042), the 400 MB of product media lives on the R2 host, so
+ * the same path has to resolve against that host instead.
  *
  * `NEXT_PUBLIC_` is inlined at build time, which is what makes this work under
  * `output: 'export'` — there is no server to read an env var at request time.

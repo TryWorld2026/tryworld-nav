@@ -48,9 +48,9 @@ export default function CommunityPage() {
               </p>
               <h1
                 id="community-heading"
-                className="mt-5 text-[clamp(48px,7.6vw,104px)] font-semibold leading-[1.02] tracking-[-0.04em] text-foreground"
+                className="mt-5 text-[clamp(48px,7.6vw,104px)] font-semibold leading-[1.02] tracking-[-0.04em] text-foreground [font-feature-settings:'halt']"
               >
-                尝试，即世界
+                尝试，即世界。
               </h1>
               <p className="mt-6 max-w-[34em] text-[17px] leading-[1.75] text-foreground/70">
                 试界 TryWorld 是一个宁夏青年 AI 共创社区。我们从高校黑客松、项目组队和活动共创开始，
@@ -60,7 +60,7 @@ export default function CommunityPage() {
                 <Link
                   prefetch={false}
                   href="/tools"
-                  className="inline-flex h-[50px] items-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
+                  className="inline-flex h-[52px] items-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
                 >
                   先从一个工具开始
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -69,17 +69,17 @@ export default function CommunityPage() {
               </div>
             </div>
 
-            <div aria-hidden="true" className="rounded-[24px] bg-muted p-6 ring-1 ring-inset ring-foreground/[0.04]">
+            <div aria-hidden="true" className="rounded-3xl bg-muted p-6 ring-1 ring-inset ring-foreground/[0.04]">
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-gongke-orange" />
                 <span className="h-2.5 w-2.5 rounded-full bg-foreground/20" />
                 <span className="h-2.5 w-2.5 rounded-full bg-foreground/10" />
-                <span className="ml-auto font-mono text-[10px] text-muted-foreground">tryworld.community</span>
+                <span className="ml-auto font-mono text-[11px] text-muted-foreground">tryworld.community</span>
               </div>
               <pre className="mt-6 overflow-x-auto font-mono text-sm leading-7 text-foreground/80">
                 <code>{`if (you.try) {\n  create();\n  better_together();\n}`}</code>
               </pre>
-              <p className="mt-6 border-t border-border pt-4 font-mono text-[11px] leading-relaxed text-muted-foreground">
+              <p className="mt-6 border-t border-border pt-4 font-mono text-[12px] leading-relaxed text-muted-foreground">
                 {'// 被帮助过的人，也想成为帮助别人的人'}
               </p>
             </div>
@@ -90,7 +90,7 @@ export default function CommunityPage() {
       <div className="content-container py-12 md:py-16">
         <section aria-labelledby="why-heading" className="grid gap-8 lg:grid-cols-[20rem_minmax(0,1fr)]">
           <div>
-            <p className="mono-caption text-gongke-orange">01 / WHY</p>
+            <p className="mono-caption text-gongke-accent">WHY</p>
             <h2 id="why-heading" className="mt-3 font-display text-3xl font-bold text-foreground">
               为什么做这件事
             </h2>
@@ -108,14 +108,14 @@ export default function CommunityPage() {
         </section>
 
         <section aria-labelledby="doing-heading" className="mt-14 border-t border-border pt-10">
-          <p className="mono-caption text-gongke-orange">02 / DOING</p>
+          <p className="mono-caption text-gongke-accent">02 / DOING</p>
           <h2 id="doing-heading" className="mt-3 font-display text-3xl font-bold text-foreground">
             我们在做什么
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {['高校 AI 黑客松', '项目组队实践', '活动共创'].map((title, i) => (
               <div key={title} className="rounded-xl border border-border bg-card p-5">
-                <span className="mono-caption text-gongke-orange">0{i + 1}</span>
+                <span className="mono-caption text-gongke-accent">0{i + 1}</span>
                 <h3 className="mt-3 text-lg font-semibold text-foreground">{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   从真实任务出发，一起动手、一起打磨作品，而不是只围观和接收通知。
@@ -129,7 +129,7 @@ export default function CommunityPage() {
         </section>
 
         <section aria-labelledby="gain-heading" className="mt-14 border-t border-border pt-10">
-          <p className="mono-caption text-gongke-orange">03 / GAIN</p>
+          <p className="mono-caption text-gongke-accent">03 / GAIN</p>
           <h2 id="gain-heading" className="mt-3 font-display text-3xl font-bold text-foreground">
             加入后能获得什么
           </h2>
@@ -137,7 +137,7 @@ export default function CommunityPage() {
             {PILLARS.map(({ no, icon: Icon, title, body }) => (
               <div key={no} className="rounded-xl border border-border bg-card p-5">
                 <div className="flex items-center justify-between">
-                  <span className="mono-caption text-gongke-orange">{no}</span>
+                  <span className="mono-caption text-gongke-accent">{no}</span>
                   <Icon className="h-5 w-5 text-gongke-onInk" aria-hidden="true" />
                 </div>
                 <h3 className="mt-4 text-lg font-semibold text-foreground">{title}</h3>
@@ -152,7 +152,7 @@ export default function CommunityPage() {
         </section>
 
         <section aria-labelledby="who-heading" className="mt-14 border-t border-border pt-10">
-          <p className="mono-caption text-gongke-orange">04 / WHO</p>
+          <p className="mono-caption text-gongke-accent">04 / WHO</p>
           <h2 id="who-heading" className="mt-3 font-display text-3xl font-bold text-foreground">
             谁适合加入
           </h2>
@@ -171,7 +171,7 @@ export default function CommunityPage() {
         </section>
 
         <section className="mt-14 rounded-xl border border-primary/40 bg-card p-6 md:p-8">
-          <p className="mono-caption text-gongke-orange">OPENING SOON</p>
+          <p className="mono-caption text-gongke-accent">OPENING SOON</p>
           <h2 className="mt-3 font-display text-2xl font-bold text-foreground">共建者入口即将开放</h2>
           <p className="mt-3 max-w-[42rem] text-sm leading-relaxed text-muted-foreground">
             社区还处在起步阶段，流程、活动形式和氛围都在摸索和完善之中。我们更希望成员真正参与进来——一起办活动、

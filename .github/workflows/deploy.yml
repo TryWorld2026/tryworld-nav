@@ -66,11 +66,17 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # 两次部署尝试：2026-12-01 本机第一次在 “Building list of assets” 卡了
+    # 19 分钟才 fetch failed，第二次 5.5 分钟成功。CI 也按两次预算。
+    timeout-minutes: 90
     env:
       MEDIA_VERSION: ${{ vars.MEDIA_VERSION }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: d59de4a1d41cd3bfce2ce0c459cfe359
+      # R2 启用后把仓库变量 ASSET_BASE 设为 https://assets.nav.tryworld.com.cn。
+      # 未设置时为空，构建仍然把 /assets/* 打进 Worker（当前状态）。
+      ASSET_BASE: ${{ vars.ASSET_BASE }}
+      NEXT_PUBLIC_ASSET_BASE: ${{ vars.ASSET_BASE }}
     steps:
       - uses: actions/checkout@v4
 
@@ -90,6 +96,11 @@ jobs:
           fi
           if [ -n "$CLOUDFLARE_WRANGLER_OAUTH" ] && [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "::warning::正在用 OAuth 凭据退路：refresh_token 刷新即轮换，本机一登录就会把它作废。建议改用 CLOUDFLARE_API_TOKEN。"
+          fi
+          if [ -n "$ASSET_BASE" ]; then
+            echo "media host: $ASSET_BASE（构建会写成绝对地址，Prune 会移走 out/assets）"
+          else
+            echo "media host: (unset) — /assets/* 仍由 Worker 提供"
           fi
           [ "$missing" = 0 ] || exit 1
 
@@ -161,6 +172,21 @@ jobs:
       - name: Verify every referenced asset exists
         run: npm run media:check
 
+      # 媒体外置前先确认 R2 上真的有图。否则 Prune 会把 out/assets 删掉，
+      # 部署成功但全站图标/截图 404 —— 今天破图那一类事故。
+      - name: Verify media host (if configured)
+        if: env.ASSET_BASE != ''
+        run: |
+          set -e
+          for path in /assets/icons/lovart-ai.png /assets/shots/lovart-ai.jpeg /assets/thumbs/icons/lovart-ai.webp; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 5 --retry-delay 3 --max-time 30 "$ASSET_BASE$path")
+            echo "$ASSET_BASE$path -> $code"
+            if [ "$code" != "200" ]; then
+              echo "::error::media host is missing $path; upload media-r2 before enabling ASSET_BASE"
+              exit 1
+            fi
+          done
+
       - run: npm ci
 
       # 装好依赖之后再验凭据：用的是 npm 锁定的 wrangler（4.151.0），不是 npx
@@ -183,7 +209,13 @@ jobs:
 
       - name: Prune
         # 与 deploy.ps1 一致：--lean 裁掉 RSC payload，保留 robots/llms/sitemap。
-        run: npm run prune -- --lean
+        # ASSET_BASE 设置后才 --prune-media；否则媒体仍是 Worker 的唯一副本。
+        run: |
+          if [ -n "$ASSET_BASE" ]; then
+            npm run prune -- --lean --prune-media
+          else
+            npm run prune -- --lean
+          fi
 
       - name: Check deploy file count
         # Cloudflare Workers Static Assets 的硬上限是 20,000 文件。
@@ -196,4 +228,39 @@ jobs:
           fi
 
       - name: Deploy to Cloudflare Workers
-        run: npx wrangler deploy
+        # 2026-12-01 本机第一次失败在 “Building list of assets” 之后的 fetch
+        # failed；资产已上传的部分第二次会复用。CI 只重试一次，避免无限重传。
+        run: |
+          for attempt in 1 2; do
+            echo "deploy attempt $attempt / 2"
+            if npx wrangler deploy; then
+              echo "deploy OK on attempt $attempt"
+              exit 0
+            fi
+            echo "::warning::deploy attempt $attempt failed; retrying in 15s"
+            sleep 15
+          done
+          echo "::error::deploy failed after 2 attempts"
+          exit 1
+
+      - name: Smoke test (production)
+        # 部署成功 ≠ 线上正确。今天破图就是「上传成功但媒体/HTML 不同步」；
+        # 这里至少把首页、目录、对比、资讯、一个工具页和一张图都点一遍。
+        run: |
+          set -e
+          for path in / /tools /compare /news /tools/lovart-ai /assets/site/logo-64.png; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 5 --retry-delay 3 --max-time 30 "https://nav.tryworld.com.cn$path")
+            echo "$path -> $code"
+            if [ "$code" != "200" ]; then
+              echo "::error::$path returned $code"
+              exit 1
+            fi
+          done
+          if [ -n "$ASSET_BASE" ]; then
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 5 --retry-delay 3 --max-time 30 "$ASSET_BASE/assets/site/logo-64.png")
+            echo "$ASSET_BASE/assets/site/logo-64.png -> $code"
+            if [ "$code" != "200" ]; then
+              echo "::error::media host is set but asset is not reachable"
+              exit 1
+            fi
+          fi

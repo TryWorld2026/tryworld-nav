@@ -109,7 +109,7 @@ export default function HotTopicsPage() {
                             i === 0
                               ? 'bg-orange text-gongke-dark shadow-sm shadow-gongke-orange/25'
                               : i < 3
-                                ? 'bg-card text-gongke-orange ring-1 ring-gongke-orange/30'
+                                ? 'bg-card text-gongke-accent ring-1 ring-gongke-orange/30'
                                 : 'bg-card text-foreground/60 ring-1 ring-foreground/10'
                           }`}
                         >
@@ -126,7 +126,7 @@ export default function HotTopicsPage() {
                           <div className="min-w-0 lg:flex-1">
                             {/* `text-balance`：390 下三条标题折成两行，末行
                                 只剩 1–2 个字（实测 5%、5%、17%）。 */}
-                            <h2 className="text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-orange md:text-base">
+                            <h2 className="text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-accent md:text-base">
                               {t.title}
                               <ArrowUpRight
                                 className="ml-1 inline h-3.5 w-3.5 -translate-y-0.5 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-60"
@@ -189,7 +189,7 @@ export default function HotTopicsPage() {
               <span className="text-xs text-muted-foreground">已经编排好的一天，按栏目阅读</span>
             </span>
             <ArrowUpRight
-              className="h-4 w-4 text-gongke-orange transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="h-4 w-4 text-gongke-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </Link>
@@ -202,7 +202,7 @@ export default function HotTopicsPage() {
               <span className="text-xs text-muted-foreground">近 7 天全部精选，可搜索筛选</span>
             </span>
             <ArrowUpRight
-              className="h-4 w-4 text-gongke-orange transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              className="h-4 w-4 text-gongke-accent transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"
             />
           </Link>

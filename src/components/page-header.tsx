@@ -1,64 +1,67 @@
 /**
- * 列表页的页头。与首页 hero 共用同一套「栏目标签 → 标题 → 描述」的层级，
- * 只是小一号、且不铺墨底 —— 列表页的工具本身才是主角，页头不该压过它们。
+ * 全站页面头（2026-12-01 收口）。
  *
- * 2026-10-17 调整：标题从 24/30px 提到 30/36px 的 `font-display`，与下方
- * 内容的 15/13px 拉开两档。
+ * 2026-11-29 的浅色改版给 `/tools`、`/categories`、`/decide`、`/free-tokens`
+ * 各写了一份 84px 刊头，而 `/favorites`、`/stack`、`/compare`、`/collections`
+ * 继续用这份 36px/750 的旧组件。同一站点里“页面标题”从 36 到 128 有六档，
+ * 读者会以为旧页面是另一个产品。
  *
- * 2026-10-18：≥1800（`4xl`）改成两栏刊头 —— 标签与标题在左，描述贴右栏
- * 底端。原先在 2560 上整个页头只有左边 700px 有字，右边约 1295px 一片
- * 空白，紧接着下方却是铺满全宽的筛选器与工具网格：「页头塌、内容满」的
- * 落差是宽屏上最刺眼的一处。描述移到右栏后，页头的左右缘与下方内容对齐成
- * 一整块，标题与描述之间的大块留白变成**刻意的版式留白**（左题右记的刊头
- * 结构），而不是「右边忘了放东西」。
- * 1440/1536 上两栏会把标题和描述各挤进 700/550，比单栏更碎，所以断点放在
- * 1800 而不是 `2xl`。
+ * 现在只留两档：
+ *   - `standard`：48→84px，用于六个一级频道（工具/场景/怎么选/羊毛等）。
+ *   - `compact`：36→52px，用于收藏、工具栈、对比、集合、关于、隐私。
+ *
+ * 不再有橙色眉标、不再有底部分隔线。眉标统一 12px 灰字 + 0.1em 字距，
+ * 与首页的 `SELECTED · 本期选择` 同一规格；编号（01/02/03）已全部移除 ——
+ * 它在首页表示页内节序、在频道页表示导航序、在社区表示第三种顺序，读者
+ * 无法解码，而且 12px 的浅灰数字对比度只有 1.78:1。
  */
 export function PageHeader({
   eyebrow,
   title,
   description,
   children,
+  size = 'standard',
+  className,
+  titleClassName,
 }: {
-  /** 标题上方的小标签，与各频道页的 `AIHOT · …` 是同一规格。 */
+  /** 标题上方的小标签，与首页栏目标签同一规格。 */
   eyebrow?: string;
   title: string;
   description?: string;
   children?: React.ReactNode;
+  /** `standard` = 一级频道；`compact` = 收藏/对比/集合/关于等工具页。 */
+  size?: 'standard' | 'compact';
+  className?: string;
+  /** 个别中途不能拆的标题（如「工具栈」）用 `break-keep` 把中文词锁住。 */
+  titleClassName?: string;
 }) {
+  const titleClass =
+    size === 'compact'
+      ? 'text-[clamp(36px,4.4vw,52px)] leading-[1.08] tracking-[-0.03em]'
+      : 'text-[clamp(48px,6.2vw,84px)] leading-[1.04] tracking-[-0.04em]';
+
   return (
-    <div className="border-b border-foreground/10 pb-6">
-      <div
-        className={
-          description
-            ? 'grid grid-cols-1 gap-3 4xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] 4xl:items-end 4xl:gap-16'
-            : undefined
-        }
-      >
+    <header className={className}>
+      <div className="4xl:grid 4xl:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] 4xl:items-end 4xl:gap-16">
         <div className="min-w-0">
           {eyebrow && (
-            <p className="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-gongke-orange">
+            <p className="text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
               {eyebrow}
             </p>
           )}
-          <h1 className="font-display text-3xl leading-tight tracking-tight text-foreground sm:text-4xl 4xl:text-6xl 4xl:leading-tight">
-            {title}
-          </h1>
+          <h1 className={`mt-3 font-semibold text-foreground ${titleClass} ${titleClassName ?? ''}`}>{title}</h1>
         </div>
         {description && (
-          // 66ch 而不是 62ch：单栏时（< 1800）现有几条描述正好能在 66ch 内
-          // 收进一行，62ch 会多折一次。
-          // 两栏时右栏固定 32rem（512px）就窄于 66ch，这一档自然失效 ——
-          // 于是「共收录 2081 个…按分类、标签或关键词筛选。」在 1920/2560
-          // 上稳定断在「关键词筛 / 选。」：末行只剩两个字，是典型的孤行。
-          // `text-balance` 让两行长度接近（约 20/20），孤行消失；它只在
-          // 折成 2 行时生效，一行或单栏时是无操作。
-          <p className="mt-2.5 max-w-[66ch] text-balance text-base leading-relaxed text-gongke-muted 4xl:mt-0">
+          <p
+            className={`mt-4 max-w-[42em] text-balance leading-[1.7] text-foreground/70 4xl:mt-0 ${
+              size === 'compact' ? 'text-[16px]' : 'text-[17px]'
+            }`}
+          >
             {description}
           </p>
         )}
       </div>
       {children}
-    </div>
+    </header>
   );
 }

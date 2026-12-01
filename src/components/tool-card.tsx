@@ -217,7 +217,7 @@ export function ToolMiniCard({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={g.iconUrl}
+              src={asset(g.iconUrl)}
               alt=""
               width={14}
               height={14}
@@ -255,7 +255,7 @@ export function ToolMiniCard({
           className={
             price === '付费'
               ? 'inline-flex items-center rounded border border-gongke-orange/25 bg-gongke-orange/[0.07] px-1.5 py-0.5 font-medium text-gongke-onInk'
-              : 'inline-flex items-center rounded border border-gongke-orange/25 bg-gongke-orange/[0.07] px-1.5 py-0.5 font-medium text-gongke-orange'
+              : 'inline-flex items-center rounded border border-gongke-orange/25 bg-gongke-orange/[0.07] px-1.5 py-0.5 font-medium text-gongke-accent'
           }
         >
           {price}
@@ -369,7 +369,7 @@ export function ToolMiniCard({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-2 text-base font-semibold leading-snug text-foreground transition-colors group-hover:text-gongke-orange">
+          <h3 className="line-clamp-2 text-base font-semibold leading-snug text-foreground transition-colors group-hover:text-gongke-accent">
             {tool.name}
           </h3>
           <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-gongke-muted">
@@ -460,7 +460,7 @@ export function ToolRowCard({ tool }: { tool: CardTool }) {
             </span>
           )}
         </div>
-        <span className="min-w-0 flex-1 line-clamp-2 text-sm leading-snug text-gongke-muted group-hover:text-gongke-orange transition-colors">
+        <span className="min-w-0 flex-1 line-clamp-2 text-sm leading-snug text-gongke-muted group-hover:text-gongke-accent transition-colors">
           {tool.name}
         </span>
         {price && (

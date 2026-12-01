@@ -22,9 +22,9 @@ test('浅色主题 token 已落地', () => {
     '--card: 0 0% 100%;',
     '--muted: 60 5% 97%;',
     '--muted-foreground: 240 2% 42%;',
-    '--accent: 162 44% 29%;',
+    '--accent: 162 63% 29%;',
     '--border: 60 5% 90%;',
-    '--ring: 15 87% 59%;',
+    '--ring: 15 74% 42%;',
   ]) {
     assert.ok(css.includes(line), `缺少 ${line}`);
   }

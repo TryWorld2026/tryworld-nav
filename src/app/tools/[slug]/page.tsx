@@ -20,6 +20,7 @@ import {
   tools,
 } from '@/lib/data';
 import { cardFromTool } from '@/lib/card-server';
+import { asset } from '@/lib/assets';
 import { canonical } from '@/lib/canonical';
 import { withOg } from '@/lib/og';
 
@@ -53,7 +54,8 @@ export async function generateMetadata({
       ],
     },
     `/tools/${slug}`,
-    { image: tool.image },
+    // R2 媒体外置后，OG 图不能仍是站点相对路径：分享卡片会 404。
+    { image: asset(tool.image) },
   );
 }
 
@@ -83,16 +85,32 @@ export default async function ToolDetailPage({
   const primary = tool.categories[0];
   const updatedLabel = extras?.updated ? formatUpdated(extras.updated) : '';
   const platforms = (extras?.platforms ?? []).map((p) => p.name);
+  const status = extras?.status;
+  const statusLabel =
+    status === 'dead'
+      ? '已停运'
+      : status === 'acquired'
+        ? '已并入其他产品'
+        : status === 'shutting-down'
+          ? '即将关停'
+          : status === 'renamed'
+            ? '已更名'
+            : status === 'distressed'
+              ? '破产重组中'
+              : status && status !== 'active'
+                ? '状态待确认'
+                : '';
+  const unavailable = status === 'dead' || status === 'acquired' || status === 'shutting-down';
 
   return (
     <main className="content-container">
-      <nav aria-label="面包屑" className="flex min-w-0 items-center gap-2 pt-7 text-[12.5px] text-muted-foreground">
+      <nav aria-label="面包屑" className="flex min-w-0 items-center gap-2 pt-7 text-[12px] text-muted-foreground">
         <Link prefetch={false} href="/tools" className="shrink-0 transition-colors hover:text-foreground">
           工具
         </Link>
         {primary && (
           <>
-            <span aria-hidden="true" className="text-border">/</span>
+            <span aria-hidden="true" className="text-[#76767b]">/</span>
             <Link
               prefetch={false}
               href={`/categories/${primary.slug}`}
@@ -102,16 +120,16 @@ export default async function ToolDetailPage({
             </Link>
           </>
         )}
-        <span aria-hidden="true" className="text-border">/</span>
+        <span aria-hidden="true" className="text-[#76767b]">/</span>
         <span aria-current="page" className="truncate">{tool.name}</span>
       </nav>
 
       <div className="flex flex-col gap-6 pt-7 md:flex-row md:items-start md:justify-between">
         <div className="flex min-w-0 items-start gap-5">
-          <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-[18px] bg-muted ring-1 ring-inset ring-foreground/[0.04]">
+          <div className="flex h-[72px] w-[72px] shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-muted ring-1 ring-inset ring-foreground/[0.04]">
             {tool.icon ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={tool.icon} alt="" width={52} height={52} className="h-[52px] w-[52px] object-contain" />
+              <img src={asset(tool.icon)} alt="" width={52} height={52} className="h-[52px] w-[52px] object-contain" />
             ) : (
               <span className="text-2xl font-semibold">{tool.name.slice(0, 1)}</span>
             )}
@@ -145,26 +163,40 @@ export default async function ToolDetailPage({
               ? { category: { slug: primary.slug, name: primary.name, color: primary.color } }
               : {})}
           />
-          <a
-            href={extras?.external ?? `/tools/${tool.slug}`}
-            target="_blank"
-            rel="nofollow noopener noreferrer"
-            className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 sm:w-auto"
-          >
-            访问官网 <span aria-hidden="true">↗</span>
-          </a>
+          {extras?.external && (
+            <a
+              href={extras.external}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 text-sm font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 sm:w-auto"
+            >
+              访问官网 <span aria-hidden="true">↗</span>
+            </a>
+          )}
         </div>
       </div>
 
-      <div className="mt-10 border-t border-border pt-9">
-        <ToolVerdict slug={tool.slug} />
-      </div>
+      {statusLabel && (
+        <div className="mt-6 flex flex-col gap-1 rounded-xl border border-foreground/10 bg-foreground/[0.03] p-4 text-sm leading-relaxed">
+          <p className="font-medium text-foreground">当前状态：{statusLabel}</p>
+          {extras?.changeSummary && <p className="text-muted-foreground">{extras.changeSummary}</p>}
+          {extras?.verifiedAt && (
+            <p className="text-xs text-muted-foreground">最后复核：{extras.verifiedAt}</p>
+          )}
+        </div>
+      )}
+
+      {!unavailable && (
+        <div className="mt-10 border-t border-border pt-9">
+          <ToolVerdict slug={tool.slug} />
+        </div>
+      )}
 
       {tool.image && (
-        <div className="mt-9 overflow-hidden rounded-[28px] ring-1 ring-inset ring-foreground/5 shadow-[0_30px_70px_-40px_rgba(11,11,12,0.35)]">
+        <div className="mt-9 overflow-hidden rounded-3xl ring-1 ring-inset ring-foreground/5 shadow-[0_30px_70px_-40px_rgba(11,11,12,0.35)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={tool.image}
+            src={asset(tool.image)}
             alt={`${tool.name} 截图`}
             width={1600}
             height={900}
@@ -175,12 +207,15 @@ export default async function ToolDetailPage({
         </div>
       )}
 
-      <div className="mt-14 grid gap-12 pb-10 md:grid-cols-[minmax(0,1fr)_300px] md:gap-16">
+      {/* 2026-12-01：双栏从 `md`（768）挪到 `lg`（1024）。768 实测容器 713px，
+          固定 300px 侧栏 + 64px 间距后正文只剩 **349px**，16px 正文一行约 22 个
+          字，读三段就要换行。平板先单栏，正文吃满 713px，侧栏落到文末。 */}
+      <div className="mt-14 grid gap-12 pb-10 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-16">
         <div className="min-w-0 max-w-[48rem]">
           {extras?.prose ? <ToolProse prose={extras.prose} /> : null}
         </div>
 
-        <aside className="min-w-0 space-y-9 md:sticky md:top-[92px] md:self-start">
+        <aside className="min-w-0 space-y-9 lg:sticky lg:top-[92px] lg:self-start">
           <ToolInfoPanel info={extras?.info ?? []} platforms={extras?.platforms ?? []} />
           <ToolNewsPanel slug={tool.slug} name={tool.name} />
 

@@ -289,7 +289,7 @@ export function SharedStack() {
             className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-foreground/15 bg-card px-3 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/25 hover:text-foreground"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-gongke-orange" aria-hidden="true" />
+              <Check className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
             ) : (
               <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
             )}
@@ -304,7 +304,7 @@ export function SharedStack() {
           className="rounded-xl border border-gongke-accent/25 bg-orange/5 px-4 py-3 text-xs leading-relaxed text-foreground/80"
         >
           <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <Check className="h-3.5 w-3.5 shrink-0 text-gongke-orange" aria-hidden="true" />
+            <Check className="h-3.5 w-3.5 shrink-0 text-gongke-accent" aria-hidden="true" />
             <span>
               合并完成：新增{' '}
               <strong className="font-semibold text-foreground">{merged.added}</strong> 个
@@ -433,7 +433,7 @@ export function SharedStack() {
                 <Link
                   prefetch={false}
                   href={`/tools/${row.slug}`}
-                  className="line-clamp-1 text-base font-semibold text-foreground hover:text-gongke-orange"
+                  className="line-clamp-1 text-base font-semibold text-foreground hover:text-gongke-accent"
                 >
                   {row.card.name}
                 </Link>

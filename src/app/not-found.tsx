@@ -41,10 +41,10 @@ export default function NotFound() {
           而不是「页面不存在」。这里复用 `page-header.tsx` 的同一串 class，
           唯一差别是不带 `tracking-tight`（中文四字 + 数字，收紧后「404」
           与「页面未找到」会粘在一起）。 */}
-      <h1 className="mt-2 font-display text-3xl leading-tight text-foreground sm:text-4xl 4xl:text-6xl">
-        404 - 页面未找到
+      <h1 className="mt-2 text-[clamp(36px,4.4vw,52px)] font-semibold leading-[1.08] tracking-[-0.03em] text-foreground">
+        404 · 页面未找到
       </h1>
-      <p className="mt-2 max-w-md text-balance text-center text-sm leading-relaxed text-gongke-muted">
+      <p className="mt-2 max-w-md text-balance text-center text-base leading-relaxed text-muted-foreground">
         这个地址不存在，可能已过期或下架。试试下面的入口。
       </p>
 
@@ -55,7 +55,7 @@ export default function NotFound() {
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
         <Link prefetch={false}
           href="/tools"
-          className="inline-flex h-10 items-center gap-2 rounded-full bg-gongke-orange px-5 text-sm font-medium text-gongke-dark transition-colors hover:bg-gongke-orange"
+          className="inline-flex h-[52px] items-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-all hover:-translate-y-px hover:opacity-90"
         >
           <Search className="h-4 w-4" aria-hidden="true" />
           搜索全部工具
@@ -63,7 +63,7 @@ export default function NotFound() {
         </Link>
         <Link prefetch={false}
           href="/"
-          className="inline-flex h-10 items-center gap-2 rounded-full border border-foreground/15 px-5 text-sm font-medium text-foreground/80 transition-colors hover:border-foreground/25 hover:text-foreground"
+          className="inline-flex h-[52px] items-center gap-2 rounded-full border border-foreground/15 px-7 text-[15px] font-medium text-foreground/80 transition-colors hover:border-foreground/25 hover:text-foreground"
         >
           <Home className="h-4 w-4" aria-hidden="true" />
           返回首页

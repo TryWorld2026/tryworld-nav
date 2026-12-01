@@ -37,6 +37,23 @@ import {
 
 const WIRE = JSON.parse(readFileSync(join(process.cwd(), 'data', 'search-index.json'), 'utf8'));
 const INDEX = decodeSearchIndex(WIRE);
+const TOOLS = JSON.parse(readFileSync(join(process.cwd(), 'data', 'tools.json'), 'utf8'));
+const EXTRAS = JSON.parse(readFileSync(join(process.cwd(), 'data', 'tool-extras.json'), 'utf8'));
+
+const LABEL_TO_CODE = {
+  免费: 'fully-free',
+  免费开源: 'open-source',
+  免费增值: 'freemium',
+  付费: 'paid',
+};
+const expectedPriceCounts = (() => {
+  const counts = new Map();
+  for (const t of TOOLS) {
+    const code = LABEL_TO_CODE[EXTRAS[t.slug]?.pricing] ?? 'unrated';
+    counts.set(code, (counts.get(code) ?? 0) + 1);
+  }
+  return counts;
+})();
 
 /** 审计报告里跑过的 22 个真实意图词。 */
 const INTENT_QUERIES = [
@@ -64,9 +81,9 @@ const INTENT_QUERIES = [
   '电商详情页',
 ];
 
-test('wire 是 v2 紧凑格式，且能解码成 2081 条记录', () => {
+test('wire 是 v2 紧凑格式，且能解码成与 tools.json 等量的记录', () => {
   assert.equal(WIRE.v, 2, '索引必须是 v2 wire 格式');
-  assert.equal(INDEX.length, 2081, '解码后的条目数应与工具总数一致');
+  assert.equal(INDEX.length, TOOLS.length, '解码后的条目数应与工具总数一致');
 });
 
 test('22 个真实意图词全部至少命中 1 条', () => {
@@ -167,11 +184,12 @@ test('filterRecords：分类多选是并集，标签是精确匹配', () => {
   assert.ok(tagged.every((r) => r.t.includes('编辑推荐')));
 });
 
-test('filterRecords：price=free 展开成「完全免费 + 开源」共 238 条', () => {
-  // 历史口径：站内「免费」筛选一直是 免费(183) + 免费开源(55) = 238 条。
-  // 价格现在进了索引（wire 第 8 槽），不再需要服务端传 freeSlugs 白名单。
+test('filterRecords：price=free 展开成「完全免费 + 开源」', () => {
+  // 口径 = tool-extras 里 pricing 为「免费」+「免费开源」的条数；
+  // 不写死数字，目录扩容后这条测试仍守得住同一语义。
+  const expected = (expectedPriceCounts.get('fully-free') ?? 0) + (expectedPriceCounts.get('open-source') ?? 0);
   const free = filterRecords(INDEX, { price: 'free' });
-  assert.equal(free.length, 238, '「免费」应展开为 fully-free + open-source');
+  assert.equal(free.length, expected, '「免费」应展开为 fully-free + open-source');
   assert.ok(free.every((r) => r.p === 'fully-free' || r.p === 'open-source'));
 });
 
@@ -309,10 +327,10 @@ test('索引条目形状：每条都有 slug/name/icon，且 slug 唯一', () =>
 test('解码后的价格分布与数据源一致（免费增值是多数派）', () => {
   const counts = new Map();
   for (const r of INDEX) counts.set(r.p, (counts.get(r.p) ?? 0) + 1);
-  assert.equal(counts.get('freemium'), 1737, '免费增值应为 1737 条');
-  assert.equal(counts.get('fully-free'), 183, '完全免费应为 183 条');
-  assert.equal(counts.get('open-source'), 55, '免费开源应为 55 条');
-  assert.equal(counts.get('paid'), 51, '付费应为 51 条');
+  for (const code of ['freemium', 'fully-free', 'open-source', 'paid']) {
+    assert.equal(counts.get(code) ?? 0, expectedPriceCounts.get(code) ?? 0, `${code} 条数与 tool-extras 不一致`);
+  }
+  assert.ok((counts.get('freemium') ?? 0) > (counts.get('fully-free') ?? 0), '免费增值仍应是多数派');
 });
 
 test('索引里的关键词全部来自词表，没有脏数据', () => {

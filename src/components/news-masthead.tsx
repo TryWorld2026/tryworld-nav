@@ -39,12 +39,12 @@ export function NewsMasthead({
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end lg:gap-16">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-              <span className="text-gongke-orange" aria-hidden="true">
+              <span className="text-gongke-accent" aria-hidden="true">
                 {icon ?? <Newspaper className="h-3.5 w-3.5" />}
               </span>
               {eyebrow}
             </p>
-            <h1 className="mt-3 text-[clamp(48px,6.2vw,80px)] font-semibold leading-[1.04] tracking-[-0.04em] text-foreground">
+            <h1 className="mt-3 text-[clamp(48px,6.2vw,84px)] font-semibold leading-[1.04] tracking-[-0.04em] text-foreground">
               {title}
             </h1>
             <p className="mt-4 max-w-[34rem] text-balance text-[17px] leading-[1.7] text-foreground/70">
@@ -61,9 +61,9 @@ export function NewsMasthead({
                   href={`/news/daily/${daily.date}`}
                   className="group flex items-start gap-3 border-t border-border py-4 transition-colors hover:text-gongke-accent"
                 >
-                  <Newspaper className="mt-1 h-4 w-4 shrink-0 text-gongke-orange" aria-hidden="true" />
+                  <Newspaper className="mt-1 h-4 w-4 shrink-0 text-gongke-accent" aria-hidden="true" />
                   <span className="min-w-0">
-                    <span className="block text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                    <span className="block text-[12px] uppercase tracking-[0.08em] text-muted-foreground">
                       最新日报 · {formatDateFull(daily.date)} {weekdayZh(daily.date)}
                     </span>
                     <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-foreground/80">
@@ -78,9 +78,9 @@ export function NewsMasthead({
                   href="/news/hot"
                   className="group flex items-start gap-3 border-t border-border py-4 transition-colors hover:text-gongke-accent"
                 >
-                  <Flame className="mt-1 h-4 w-4 shrink-0 text-gongke-orange" aria-hidden="true" />
+                  <Flame className="mt-1 h-4 w-4 shrink-0 text-gongke-accent" aria-hidden="true" />
                   <span className="min-w-0">
-                    <span className="block text-[11px] uppercase tracking-[0.08em] text-muted-foreground">
+                    <span className="block text-[12px] uppercase tracking-[0.08em] text-muted-foreground">
                       此刻最热 · {hotCount} 条
                     </span>
                     <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-foreground/80">{hot.title}</span>
@@ -98,7 +98,7 @@ export function NewsMasthead({
 /** 报头里的一行元信息（期数、更新时间等）。 */
 export function MastheadMeta({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] text-muted-foreground">{children}</div>
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-muted-foreground">{children}</div>
   );
 }
 

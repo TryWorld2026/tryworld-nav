@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/page-header';
 import { allComparePairs, topComparePairs } from '@/lib/compare-server';
 import type { ComparePair } from '@/lib/compare';
 import { categories, toolBySlug, SITE } from '@/lib/data';
+import { asset } from '@/lib/assets';
 import { canonical } from '@/lib/canonical';
 import { withOg } from '@/lib/og';
 
@@ -40,8 +41,9 @@ export default function CompareIndexPage() {
   const groups = groupByCategory(rest);
 
   return (
-    <div className="content-container space-y-8 py-8 md:py-10">
+    <div className="content-container space-y-8 pt-14 pb-10 md:pt-24">
       <PageHeader
+        size="compact"
         eyebrow="决策辅助"
         title="二选一对比"
         description={`${pairs.length} 组并排对比。每组先给事实差异（价格、平台、更新时间），再给编辑判断 —— 两边都有判断的排在最前，其余按分类折叠。`}
@@ -189,7 +191,7 @@ function PairCard({
         {a.icon && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={a.icon}
+            src={asset(a.icon)}
             alt=""
             width={28}
             height={28}
@@ -198,7 +200,10 @@ function PairCard({
             className="h-7 w-7 shrink-0 rounded-md object-contain"
           />
         )}
-        <span className="min-w-0 truncate text-sm font-medium text-foreground transition-colors group-hover:text-gongke-accent">
+        {/* 2026-12-01：390 下每个名字只有约 88px，「Grok Build（原 Cursor）」
+            被截成「Grok Build…」，读者看不出在比谁。改成两行截断：
+            `truncate` 的 nowrap 会直接压掉折行，两者不能叠用。 */}
+        <span className="line-clamp-3 min-w-0 text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-gongke-accent sm:line-clamp-2">
           {a.name}
         </span>
       </span>
@@ -206,13 +211,13 @@ function PairCard({
         vs
       </span>
       <span className="flex min-w-0 flex-1 items-center justify-end gap-2">
-        <span className="min-w-0 truncate text-right text-sm font-medium text-foreground transition-colors group-hover:text-gongke-accent">
+        <span className="line-clamp-3 min-w-0 text-right text-sm font-medium leading-snug text-foreground transition-colors group-hover:text-gongke-accent sm:line-clamp-2">
           {b.name}
         </span>
         {b.icon && (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={b.icon}
+            src={asset(b.icon)}
             alt=""
             width={28}
             height={28}
@@ -222,8 +227,10 @@ function PairCard({
           />
         )}
       </span>
+      {/* 手机上箭头只会再吃掉 18px，而两个名字本来就只有 50–90px。整张卡
+          都是链接，箭头可以不占位。 */}
       <ArrowRight
-        className="ml-1 h-3.5 w-3.5 shrink-0 text-foreground/25 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-gongke-accent"
+        className="ml-1 hidden h-3.5 w-3.5 shrink-0 text-foreground/25 transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-gongke-accent sm:block"
         aria-hidden="true"
       />
     </Link>

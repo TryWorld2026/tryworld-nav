@@ -349,7 +349,7 @@ export function NewsFeed({
               aria-label="筛选资讯"
               className={`inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm font-medium transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 filtersOpen || cats.length || source || range !== 'all'
-                  ? 'border-gongke-orange/30 bg-orange/10 text-gongke-orange'
+                  ? 'border-gongke-orange/30 bg-orange/10 text-gongke-accent'
                   : 'border-foreground/10 bg-card text-foreground/70 hover:border-foreground/20'
               }`}
             >
@@ -504,7 +504,7 @@ export function NewsFeed({
               </div>
 
               {months.length > 1 && (
-                <p className="border-t border-foreground/5 pt-2.5 text-2xs text-muted-foreground">
+                <p className="border-t border-foreground/5 pt-2.5 text-xs text-muted-foreground">
                   时间跨度：{months[months.length - 1].label} – {months[0].label}
                   <span className="ml-2 text-muted-foreground">
                     （共 {months.reduce((n, m) => n + m.count, 0)} 条）
@@ -558,7 +558,7 @@ export function NewsFeed({
                     {formatDateShort(g.items[0]?.publishedAt)}
                     {g.weekday && ` · ${g.weekday}`}
                   </span>
-                  <span className="ml-auto text-2xs tabular-nums text-muted-foreground">
+                  <span className="ml-auto text-xs tabular-nums text-muted-foreground">
                     {g.items.length} 条
                   </span>
                 </div>
@@ -651,7 +651,7 @@ function NewsCard({
         aria-hidden="true"
       />
       <div className="flex flex-1 flex-col p-4 pl-5 md:p-5 md:pl-6">
-        <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-2xs">
+        <div className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
           <span
             className="inline-flex items-center rounded-full px-2 py-0.5 font-medium"
             style={{ background: tone.wash, color: tone.text }}
@@ -672,7 +672,7 @@ function NewsCard({
             31px 的「自由」）。实测 390/768/1440/2560 四档孤行数 2/0/2/4 → 0，
             并且 `truncated` 数不变（`line-clamp-2` 真的截断时仍是两条线，
             不会被均衡换行挤掉可见文字）。 */}
-        <h3 className="text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-orange md:text-base">
+        <h3 className="text-balance text-base font-semibold leading-snug text-foreground/90 transition-colors group-hover:text-gongke-accent md:text-base">
           <a
             href={item.originalUrl}
             target="_blank"
@@ -706,11 +706,11 @@ function NewsCard({
               <Link prefetch={false}
                 key={t.slug}
                 href={`/tools/${t.slug}`}
-                className="inline-flex items-center gap-1 rounded-md border border-foreground/10 bg-foreground/[0.02] px-1.5 py-0.5 text-2xs text-foreground/70 transition-colors hover:border-gongke-orange/30 hover:text-gongke-orange focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-h-6 items-center gap-1 rounded-md border border-foreground/10 bg-foreground/[0.02] px-1.5 py-0.5 text-xs text-foreground/70 transition-colors hover:border-gongke-orange/30 hover:text-gongke-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={t.icon}
+                  src={asset(t.icon)}
                   alt=""
                   width={12}
                   height={12}
@@ -723,10 +723,10 @@ function NewsCard({
           </div>
         )}
 
-        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-2.5 text-2xs text-muted-foreground">
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-2.5 text-xs text-muted-foreground">
           {item.originalTitle && item.originalTitle !== item.title && (
             <span className="line-clamp-1 max-w-full text-muted-foreground">
-              {item.originalTitle}
+              原文：{item.originalTitle}
             </span>
           )}
           {item.aihotUrl && (
@@ -742,12 +742,12 @@ function NewsCard({
           {item.reason && (
             <details className="relative z-10 w-full">
               {/* `-my-1 py-2` 让行高不变但命中区有 24px，满足移动端最小触控目标。 */}
-              <summary className="-my-1 inline-flex min-h-6 cursor-pointer list-none items-center gap-1 py-2 text-2xs text-gongke-orange/80 transition-colors hover:text-gongke-orange [&::-webkit-details-marker]:hidden">
+              <summary className="-my-1 inline-flex min-h-6 cursor-pointer list-none items-center gap-1 py-2 text-xs text-gongke-accent transition-colors hover:text-foreground [&::-webkit-details-marker]:hidden">
                 <Flame className="h-3 w-3" aria-hidden="true" />
                 入选理由
                 <ChevronDown className="h-3 w-3 transition-transform" />
               </summary>
-              <p className="mt-1 rounded-lg bg-foreground/[0.03] px-2.5 py-1.5 text-balance text-2xs leading-relaxed text-foreground/70">
+              <p className="mt-1 rounded-lg bg-foreground/[0.03] px-2.5 py-1.5 text-balance text-xs leading-relaxed text-foreground/70">
                 {item.reason}
               </p>
             </details>
