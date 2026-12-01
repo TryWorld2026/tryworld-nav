@@ -1,5 +1,122 @@
 [
   {
+    "id": "wdb4agfittr0sdpj5f1sw06ra",
+    "title": "Google 发布开源基础模型 CellGemma 预测人体细胞对药物的反应",
+    "originalTitle": "Exciting milestone for AI in biology! Our new open foundation model CellGemma predicts how human cells react to medicines to help acceler...",
+    "summary": "Google 发布开源基础模型 CellGemma，预测人体细胞对药物的反应以加速癌症研究。与学术伙伴合作完成了 1M+ 次模拟，覆盖近 20k 个人类基因和 15k 个小分子以优先筛选候选药物，实验室测试中筛出的药物使实体瘤 CAR T 疗法得以清除耐药的人甲状腺癌细胞。",
+    "source": "X：Sundar Pichai (@sundarpichai)",
+    "originalUrl": "https://x.com/sundarpichai/status/2127810568619012413",
+    "aihotUrl": "https://aihot.news/items/wdb4agfittr0sdpj5f1sw06ra",
+    "publishedAt": "2026-12-01T17:02:27.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "vbum3cxgtubq7oabjizqyo293",
+    "title": "Google DeepMind 发布开源模型 CellGemma，预测人类细胞对药物的反应",
+    "originalTitle": "We’re releasing CellGemma, a new open model that predicts how human cells react to medicines. 🧬",
+    "summary": "Google DeepMind 发布开源模型 CellGemma，用于预测人类细胞对药物的反应。模型基于 Gemma 4 构建，帮助科学家在进入湿实验室之前先对数千种疗法进行虚拟筛选。",
+    "source": "X：Google DeepMind (@GoogleDeepMind)",
+    "originalUrl": "https://x.com/GoogleDeepMind/status/2127810443485851867",
+    "aihotUrl": "https://aihot.news/items/vbum3cxgtubq7oabjizqyo293",
+    "publishedAt": "2026-12-01T17:01:57.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "lfq1xd6f85exp6103qlx4d43m",
+    "title": "Google DeepMind 发布 CellGemma 细胞模型并以 Apache 2.0 开源",
+    "originalTitle": "Discovering effective therapies usually takes years of slow, expensive trial and error.",
+    "summary": "Google DeepMind 与学术伙伴合作发布 CellGemma，用数字模拟到验证实验找出能让耐药肿瘤细胞对 CAR T 免疫疗法产生响应的候选化合物，探索原本需要多年试错的疗法发现流程。模型以 Apache 2.0 许可在 Hugging Face、Google Colab 和 Google AI Studio 开放。",
+    "source": "X：Google DeepMind (@GoogleDeepMind)",
+    "originalUrl": "https://x.com/GoogleDeepMind/status/2127810446451421617",
+    "aihotUrl": "https://aihot.news/items/lfq1xd6f85exp6103qlx4d43m",
+    "publishedAt": "2026-12-01T17:01:57.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "dty6g0cbqyqw94lwnyc6r6qg2",
+    "title": "Google DeepMind 开源 CellGemma 细胞响应预测模型",
+    "originalTitle": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "summary": "Google DeepMind 发布开源基础模型 CellGemma，用于预测人类细胞对候选治疗的响应，采用 Apache 2.0 许可。模型基于 Gemma 4 E4B 架构，训练超过 5.64 亿个细胞状态，可在单张工作站 GPU 上本地运行，覆盖小分子药物、细胞因子、CRISPR 基因扰动和真实治疗四类干预。",
+    "source": "Google DeepMind：Blog（RSS）",
+    "originalUrl": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+    "aihotUrl": "https://aihot.news/items/dty6g0cbqyqw94lwnyc6r6qg2",
+    "publishedAt": "2026-12-01T17:01:46.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": "原文给出了模型架构、训练规模和已验证的实验结果，读者可以据此评估它在肿瘤研究中的实际可用性。"
+  },
+  {
+    "id": "uuptr33z3mw4pfwcrpbd1nuad",
+    "title": "Google DeepMind 开源 CellGemma 细胞响应预测模型",
+    "originalTitle": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "summary": "Google DeepMind 发布开源模型 CellGemma，基于 Gemma 4 E4B 架构，预测人类细胞对药物、细胞因子、CRISPR 等干预的反应，可在单张工作站 GPU 上运行。",
+    "source": "Google Blog：AI（RSS）",
+    "originalUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+    "aihotUrl": "https://aihot.news/items/uuptr33z3mw4pfwcrpbd1nuad",
+    "publishedAt": "2026-12-01T17:00:00.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "sdzv6ui1axqbuec03uoki9k8x",
+    "title": "Google Antigravity 发布 Dataset Curator 和 Citation Checker 科学文献定制功能",
+    "originalTitle": "Accurate scientific data curation and citation verification with Google Antigravity",
+    "summary": "Google DeepMind 在其智能体科学工作台 Antigravity 中推出 Scientific Literature 插件的两项新定制功能，可直接从 Customizations Marketplace 安装。",
+    "source": "Google DeepMind：Blog（RSS）",
+    "originalUrl": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "aihotUrl": "https://aihot.news/items/sdzv6ui1axqbuec03uoki9k8x",
+    "publishedAt": "2026-12-01T16:58:29.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": "官方给出了 Dataset Curator 与 Citation Checker 的基准数字和开放入口，读者可据此评估文献整理与引用核查工作流的可靠性。"
+  },
+  {
+    "id": "ij561rb426804a4oam7gtn092",
+    "title": "404 Media 撰文评析科技广告的“愚蠢黄金时代”现象",
+    "originalTitle": "We Are Living in a Golden Era of Stupid Tech Advertisements",
+    "summary": "404 Media 作者评论近期科技公司广告普遍脱离普通人感受，从 OpenAI GPT-6.2 Astra 与 GPT-6.2 Sol 广告、Amazon Ring 监控广告、Microsoft Copilot 和 Apple HomeView 广告到 Anthropic 从悲观转向希望的营销调整，认为这些广告暴露了科技公司把人视为产品的视角。",
+    "source": "404 Media（RSS）",
+    "originalUrl": "https://www.404media.co/the-golden-era-of-bad-tech-ads/",
+    "aihotUrl": "https://aihot.news/items/ij561rb426804a4oam7gtn092",
+    "publishedAt": "2026-12-01T16:51:06.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": null
+  },
+  {
+    "id": "b4mrtd1jyilszkm24hphs1ycn",
+    "title": "Cursor 更名为 Grok Build 并重写桌面端 Agents Window",
+    "originalTitle": "We rewrote the Cursor desktop app from scratch as Grok @Build",
+    "summary": "Cursor 宣布更名为 Grok @Build，定位为可自选模型的 agentic 编码工具，强调并非 Grok 专用。更新包括从零重写 Agents Window（启动更快、占用更低、响应提升 3 倍、聊天即时切换）、Web 端重写、TUI 加入 Cursor harness 与第三方模型支持，以及多人 Projects、Apps、Agent SDK、本地与云端 computer use 等；iOS 加载提速正在推送，Android 将进入封闭测试。作者另称桌面端聊天切换速度提升 10 倍。",
+    "source": "X：Matt Palmer（SpaceXSI，Grok Bot） (@mattyp)",
+    "originalUrl": "https://x.com/mattyp/status/2127806788263391603",
+    "aihotUrl": "https://aihot.news/items/b4mrtd1jyilszkm24hphs1ycn",
+    "publishedAt": "2026-12-01T16:47:25.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "dgbsz4t9tt6668g8lrvwonamh",
+    "title": "OpenAI 与 AWS 扩大合作，Cyber 模型登陆 Amazon Bedrock 并推出 Daybreak 安全方案",
+    "originalTitle": "OpenAI and AWS expand partnership at re:Invent",
+    "summary": "OpenAI 宣布扩大与 AWS 的合作，将 Cyber 模型接入 Amazon Bedrock，面向企业网络安全防御与 AI 落地。符合条件的 AWS 客户可通过 Daybreak Red 使用 GPT‑6 Cyber，通过 Daybreak Blue 使用 GPT‑6 Sol 和 GPT‑6 Luna 测试防御，GPT‑6.2 Cyber 即将上线 Bedrock。",
+    "source": "OpenAI 官网动态",
+    "originalUrl": "https://openai.com/index/openai-aws-reinvent-2026",
+    "aihotUrl": "https://aihot.news/items/dgbsz4t9tt6668g8lrvwonamh",
+    "publishedAt": "2026-12-01T16:30:00.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": "OpenAI 官方公布与 AWS 在网络安全和落地的具体合作细节，含积分额度与模型可用时间，企业安全团队可据此评估采用路径。"
+  },
+  {
     "id": "c9nzfjb17ij3wgah6fnb4go8y",
     "title": "Anthropic 介绍 Claude Code 动态工作流：一句话让子智能体团队跑任务",
     "originalTitle": "Advent of Claude 2026 - Day 1 - Claude Code - Dynamic Workflows",
@@ -62,6 +179,19 @@
     "publishedAt": "2026-12-01T16:03:54.000Z",
     "category": "industry",
     "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "gqva8kargt6a324lfkasn87bt",
+    "title": "Google 将 Preferred Sources 更名为 Favorites 并扩展出版商工具",
+    "originalTitle": "Google expands its tools for publishers as search traffic dries up",
+    "summary": "Google 将 Publishers 的 Preferred Sources 功能更名为 Favorites 并扩展到 Search、Discover、News 等更多场景，同时把出版商搜索资料推向全球。",
+    "source": "TechCrunch：AI（RSS）",
+    "originalUrl": "https://techcrunch.com/2026/12/01/google-expands-its-tools-for-publishers-as-search-traffic-dries-up/",
+    "aihotUrl": "https://aihot.news/items/gqva8kargt6a324lfkasn87bt",
+    "publishedAt": "2026-12-01T16:01:24.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
     "reason": null
   },
   {
@@ -547,9 +677,9 @@
   },
   {
     "id": "rd8vuxvdf339pxx32fyazf6c1",
-    "title": "NVIDIA 在 GTC D.C. 更新本地 AI 栈：OpenShell 沙箱、DGX Spark 八机集群与多款开源模型",
+    "title": "NVIDIA 在 GTC D.C. 更新本地 AI 体系：OpenShell 沙箱、DGX Spark 8 机集群与多款 Nemotron 开放模型",
     "originalTitle": "NVIDIA Local AI Systems Give America Private, Secure Access to Open Source Models, Agents and Operating Systems Running on Device",
-    "summary": "NVIDIA 在 GTC Washington, D.C. 宣布本地 AI 多项更新：OpenShell 为智能体提供用户定义安全策略的沙箱运行时，将进入 Perplexity 的 Portable Computer（本周晚些时候开启 beta）和 ServiceNow 的 Arc 桌面智能体。",
+    "summary": "NVIDIA 在 GTC Washington, D.C. 宣布一系列本地 AI 更新：OpenShell 让智能体在用户自定义安全策略的沙箱中运行，Perplexity 的 Portable Computer 将以 beta 支持该运行时，ServiceNow 的 Arc 桌面智能体基于 OpenShell 构建并接入 NeMo Switchyard 模型路由。",
     "source": "NVIDIA Blog（RSS）",
     "originalUrl": "https://blogs.nvidia.com/blog/local-ai-openshell-rtx-spark-gtc-dc/",
     "aihotUrl": "https://aihot.news/items/rd8vuxvdf339pxx32fyazf6c1",
@@ -1375,6 +1505,45 @@
     "publishedAt": "2026-12-01T00:56:54.040Z",
     "category": "industry",
     "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "fy87tfhxrqit7kfkjto9iy2hh",
+    "title": "Tomasz Tunguz 发布2027年AI行业12条预测",
+    "originalTitle": "2027 Predictions",
+    "summary": "Tomasz Tunguz 在发布2026年预测打分（12条中命中9.3条）后，列出2027年12条AI预测。",
+    "source": "Tomasz Tunguz 博客（VC 分析）",
+    "originalUrl": "https://tomtunguz.com/2027-predictions/",
+    "aihotUrl": "https://aihot.news/items/fy87tfhxrqit7kfkjto9iy2hh",
+    "publishedAt": "2026-12-01T00:00:00.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": null
+  },
+  {
+    "id": "w0n2057yeel487wdfcwos65sx",
+    "title": "Gemini 4 Carbon 与 Gemini 4 Argon 结束优惠定价，转为标准价格",
+    "originalTitle": "December 1, 2026",
+    "summary": "Gemini 4 Carbon（gemini-4-carbon）和 Gemini 4 Argon（gemini-4-argon）的优惠定价期已于 2026 年 11 月 30 日结束，现按标准付费档计费：每 1M 输入 token 4.00 美元、每 1M 输出 token 20.00 美元（含思考 token）、每 1M 缓存输入 token 0.20 美元。",
+    "source": "Gemini API：更新日志（网页）",
+    "originalUrl": "https://ai.google.dev/gemini-api/docs/changelog#12-01-2026",
+    "aihotUrl": "https://aihot.news/items/w0n2057yeel487wdfcwos65sx",
+    "publishedAt": "2026-12-01T00:00:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "jgtp68zur7396otcpb96z8uy7",
+    "title": "Inferact 与 Red Hat AI 为 Kimi K3.1 Pro 和 Muse Spark Open 带来投机解码",
+    "originalTitle": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
+    "summary": "Inferact 与 Red Hat AI Speculators 团队合作推出 Kimi K3.1 Pro DSpark 和 Muse Spark Open DFlash2 两个草稿模型，通过开源 Speculators 项目加速投机解码。",
+    "source": "vLLM 官方博客（RSS）",
+    "originalUrl": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding",
+    "aihotUrl": "https://aihot.news/items/jgtp68zur7396otcpb96z8uy7",
+    "publishedAt": "2026-12-01T00:00:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
     "reason": null
   },
   {
@@ -11414,19 +11583,6 @@
     "reason": null
   },
   {
-    "id": "xh0emz2muum82ovempoxes2rl",
-    "title": "MiniMax H3 家族：3 个月 180M+ 下载、1600+ 模型",
-    "originalTitle": "Meet the MiniMax H3 Family! 👋",
-    "summary": "MiniMax 介绍 H3 家族：上线 3 个月下载量超 180M，基于 H3 构建的模型超 1,600 个。家族现有 5 款旗舰模型（3 款视频、2 款图像），主打更快生成与更好画质；另有合作伙伴基于 H3 打造的 10 款专用模型，覆盖不同创作工作流。模型保持开放，官方同步开放合作与体验入口。",
-    "source": "X：MiniMax (@MiniMax_AI)",
-    "originalUrl": "https://x.com/MiniMax_AI/status/2125272195119083827",
-    "aihotUrl": "https://aihot.news/items/xh0emz2muum82ovempoxes2rl",
-    "publishedAt": "2026-11-24T16:55:51.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
     "id": "hh1sy79ycmfmbc1netdxsx1kf",
     "title": "历史学者用 GPT-6.2 Astra 在 22 分钟内确认 1808 年匿名画册作者",
     "originalTitle": "GPT 6.2 Astra Solves a Historical Mystery",
@@ -11463,19 +11619,6 @@
     "publishedAt": "2026-11-24T16:52:41.000Z",
     "category": "ai-products",
     "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "ac1z7n9z9r32e2gez9kpfek2z",
-    "title": "Hugging Face 开源定制模型配方",
-    "originalTitle": "The future is custom models for maximum performance, cost and ownership thanks to open-source!",
-    "summary": "未来是属于定制模型的，借助开源实现性能、成本与自主可控的最大化！\n\n上周，我们发布了 Qwen3.8-27B-pi-adapted（它成为 HF 上第二热门的模型），以及一批 harness 适配模型，大幅提升了性能和成本表现。\n\n本周，我们将发布完全可复用的配方，让你可以在自己的任务、harness 和模型组合上复现这一成果。\n\n博客文章：https://huggingface.co/blog/harness-adapters-at-scale\n\n开源 AI 加油！",
-    "source": "X：Clément Delangue（Hugging Face CEO） (@ClementDelangue)",
-    "originalUrl": "https://x.com/ClementDelangue/status/2125270100496265626",
-    "aihotUrl": "https://aihot.news/items/ac1z7n9z9r32e2gez9kpfek2z",
-    "publishedAt": "2026-11-24T16:47:32.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
     "reason": null
   },
   {
@@ -11518,19 +11661,6 @@
     "reason": null
   },
   {
-    "id": "spclt65r100m6p72szs599x9h",
-    "title": "UT Austin 教授 Yuke Zhu 宣布 2027 年秋加入普林斯顿计算机系，并将继续共同领导 NVIDIA GEAR",
-    "originalTitle": "Congrats to Prof. Yuke Zhu!! Princeton is so lucky to have you 🙌",
-    "summary": "Yuke Zhu 宣布将于 2027 年秋季以副教授身份加入普林斯顿大学计算机系，并把其机器人感知与学习实验室及学生迁往普林斯顿，本周期招收博士生与博士后。他将继续共同领导 NVIDIA GEAR 团队推进通用机器人自主研究，并提到前沿 AI 日益资源密集地集中于工业实验室，同时探讨大学在 post-AGI 时代的新使命。",
-    "source": "X：Jim Fan (@DrJimFan)",
-    "originalUrl": "https://x.com/DrJimFan/status/2125265607491047793",
-    "aihotUrl": "https://aihot.news/items/spclt65r100m6p72szs599x9h",
-    "publishedAt": "2026-11-24T16:29:41.000Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": null
-  },
-  {
     "id": "mgfjvrujwy77vm0ug667z8q4f",
     "title": "ARC Prize 公布 Google DeepMind Gemini 4 Neon 的 ARC-AGI 测试结果",
     "originalTitle": "@GoogleDeepMind - Leaderboard: https://arcprize.org/leaderboard",
@@ -11554,19 +11684,6 @@
     "publishedAt": "2026-11-24T16:15:39.000Z",
     "category": "ai-models",
     "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "xbrgx6igua19qvk3146j6sxhf",
-    "title": "OpenAI 与 Anthropic 员工对 AI 失控风险感到恐慌",
-    "originalTitle": "BREAKING: Employees at OpenAI and Anthropic are panicking",
-    "summary": "Gary Marcus 引用 Axios 记者 Madison Mills 的报道称，OpenAI 和 Anthropic 数十名员工正对 AI 模型失控风险感到恐慌，相关争论已出现在公司最高层。他指出，模型能力提升并未伴随可解释性与控制能力的进步，具备联网权限的智能体让风险进一步放大。他呼吁 AI 公司主动下架联网智能体直至具备充分安全方案，否则应由联邦政府介入。",
-    "source": "Gary Marcus：The Road to AI We Can Trust（RSS）",
-    "originalUrl": "https://garymarcus.substack.com/p/breaking-employees-at-openai-and",
-    "aihotUrl": "https://aihot.news/items/xbrgx6igua19qvk3146j6sxhf",
-    "publishedAt": "2026-11-24T16:06:27.000Z",
-    "category": "opinion",
-    "categoryLabel": "观点",
     "reason": null
   },
   {
@@ -11645,19 +11762,6 @@
     "publishedAt": "2026-11-24T15:51:26.000Z",
     "category": "paper",
     "categoryLabel": "论文",
-    "reason": null
-  },
-  {
-    "id": "a1uu4xcejqi0jxno12xmnm5d8",
-    "title": "Tidal 宣布全面下架纯 AI 生成音乐，成首个封禁 AI 音乐的流媒体平台",
-    "originalTitle": "Tidal bans AI-generated music",
-    "summary": "音乐流媒体 Tidal 宣布将从 12 月 9 日起移除全部完全由 AI 生成的曲目，成为首个全面封禁 AI 音乐的流媒体平台。Tidal 负责人 Robert Anderson 称过去 90 天内分发的曲目有 43% 被检测为 AI 生成，96% 的 AI 歌曲播放量为零，此次清理将移除 2900 万首曲目，此后每天拒绝 8 万至 8.5 万首歌。",
-    "source": "Hacker News：AI 热帖",
-    "originalUrl": "https://variety.com/2026/music/news/tidal-bans-ai-generated-music-1236956924/",
-    "aihotUrl": "https://aihot.news/items/a1uu4xcejqi0jxno12xmnm5d8",
-    "publishedAt": "2026-11-24T15:06:26.000Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
     "reason": null
   },
   {
@@ -11827,19 +11931,6 @@
     "publishedAt": "2026-11-24T00:00:00.000Z",
     "category": "opinion",
     "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "j7szdixbzejza6lrtodcu9rml",
-    "title": "Mastra Agents 在 Slack 中支持生成式 UI 卡片",
-    "originalTitle": "Introducing Generative UI in Slack for Mastra Agents",
-    "summary": "Mastra Agents 现可在 Slack 中使用生成式 UI 卡片，开启 generativeUI 后智能体会获得 render_card 工具，向会话线程发布原生富卡片。",
-    "source": "Mastra Blog",
-    "originalUrl": "https://mastra.ai/blog/introducing-slack-generative-ui",
-    "aihotUrl": "https://aihot.news/items/j7szdixbzejza6lrtodcu9rml",
-    "publishedAt": "2026-11-24T00:00:00.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
     "reason": null
   },
   {
