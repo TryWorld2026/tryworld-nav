@@ -47224,5 +47224,325 @@
         "color": "242 105 60"
       }
     ]
+  },
+  {
+    "id": "ab67f42c2617b1",
+    "slug": "adbuddy",
+    "name": "AdBuddy",
+    "description": "腾讯营销推出的对话式广告投放助手",
+    "icon": "/assets/icons/adbuddy.png",
+    "image": "/assets/shots/adbuddy.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "30vv02cxnnx6iey",
+        "slug": "ai-agents",
+        "name": "AI智能体",
+        "icon": "brain-circuit",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/adbuddy"
+  },
+  {
+    "id": "ab8071b40f4d79",
+    "slug": "yijian",
+    "name": "异见圆桌",
+    "description": "把不同立场拉进同一场 AI 圆桌",
+    "icon": "/assets/icons/yijian.png",
+    "image": "/assets/shots/yijian.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "ts5vmtadkaradol",
+        "slug": "ai-chatbots",
+        "name": "AI聊天助手",
+        "icon": "bot-message-square",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/yijian"
+  },
+  {
+    "id": "aba68b8695d572",
+    "slug": "knocket",
+    "name": "Knocket",
+    "description": "腾讯推出的轻量级智能 IM 接待系统",
+    "icon": "/assets/icons/knocket.png",
+    "image": "/assets/shots/knocket.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "ts5vmtadkaradol",
+        "slug": "ai-chatbots",
+        "name": "AI聊天助手",
+        "icon": "bot-message-square",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/knocket"
+  },
+  {
+    "id": "abb679ffe9232f",
+    "slug": "loomi",
+    "name": "Loomi",
+    "description": "面向社交媒体创作者的 AI 工作台",
+    "icon": "/assets/icons/loomi.png",
+    "image": "/assets/shots/loomi.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tj3fkq6bv99cd74",
+        "slug": "ai-writing",
+        "name": "AI写作",
+        "icon": "pen-tool",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/loomi"
+  },
+  {
+    "id": "abd5a759826a74",
+    "slug": "wenyouxiaozhu",
+    "name": "文优小助",
+    "description": "AI 学术写作辅助工具",
+    "icon": "/assets/icons/wenyouxiaozhu.png",
+    "image": "/assets/shots/wenyouxiaozhu.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tj3fkq6bv99cd74",
+        "slug": "ai-writing",
+        "name": "AI写作",
+        "icon": "pen-tool",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/wenyouxiaozhu"
+  },
+  {
+    "id": "ab7fc789c750d5",
+    "slug": "vvcut",
+    "name": "入画礼",
+    "description": "AI 艺术肖像与照片入画平台",
+    "icon": "/assets/icons/vvcut.png",
+    "image": "/assets/shots/vvcut.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/vvcut"
+  },
+  {
+    "id": "abaebaa0c283db",
+    "slug": "gaohaole",
+    "name": "稿好了",
+    "description": "面向电商设计的 AI 创作工具",
+    "icon": "/assets/icons/gaohaole.png",
+    "image": "/assets/shots/gaohaole.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/gaohaole"
+  },
+  {
+    "id": "abcf741d46efb2",
+    "slug": "cuddler",
+    "name": "Cuddler",
+    "description": "AI 互动故事与视频创作平台",
+    "icon": "/assets/icons/cuddler.png",
+    "image": "/assets/shots/cuddler.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "n039af5rfj00581",
+        "slug": "ai-video-animation",
+        "name": "AI视频/动画",
+        "icon": "clapperboard",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/cuddler"
+  },
+  {
+    "id": "ab0b0d1ba5c983",
+    "slug": "everygen-ai",
+    "name": "EveryGen AI",
+    "description": "故事短片、商品广告与参考视频再创作的 AI 工作室",
+    "icon": "/assets/icons/everygen-ai.png",
+    "image": "/assets/shots/everygen-ai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "n039af5rfj00581",
+        "slug": "ai-video-animation",
+        "name": "AI视频/动画",
+        "icon": "clapperboard",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/everygen-ai"
+  },
+  {
+    "id": "ab6be3fc14ef5b",
+    "slug": "qipaoyin",
+    "name": "气泡音扒谱",
+    "description": "AI 辅助扒谱与音乐练习",
+    "icon": "/assets/icons/qipaoyin.png",
+    "image": "/assets/shots/qipaoyin.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "78xx9xbc9zg1464",
+        "slug": "ai-audio-music",
+        "name": "AI音频/音乐",
+        "icon": "audio-waveform",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/qipaoyin"
+  },
+  {
+    "id": "ab91971fe900d8",
+    "slug": "musicbuddy",
+    "name": "MusicBuddy",
+    "description": "腾讯音乐推出的 AI 音乐创作平台",
+    "icon": "/assets/icons/musicbuddy.png",
+    "image": "/assets/shots/musicbuddy.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "78xx9xbc9zg1464",
+        "slug": "ai-audio-music",
+        "name": "AI音频/音乐",
+        "icon": "audio-waveform",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/musicbuddy"
+  },
+  {
+    "id": "abe8f18328da26",
+    "slug": "1dppt",
+    "name": "一点PPT",
+    "description": "一句话生成专业 PPT",
+    "icon": "/assets/icons/1dppt.png",
+    "image": "/assets/shots/1dppt.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "0vv5159w3m2i7sk",
+        "slug": "ai-ppt",
+        "name": "AI PPT制作",
+        "icon": "presentation",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/1dppt"
+  },
+  {
+    "id": "ab03f2b4be62c0",
+    "slug": "maxaeo",
+    "name": "MaxAEO",
+    "description": "AI 搜索可见度监测与优化",
+    "icon": "/assets/icons/maxaeo.png",
+    "image": "/assets/shots/maxaeo.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "9teznga5f070158",
+        "slug": "ai-search-engine",
+        "name": "AI搜索引擎",
+        "icon": "binoculars",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/maxaeo"
+  },
+  {
+    "id": "aba8cdcb71523b",
+    "slug": "mizai",
+    "name": "蜜崽检索",
+    "description": "AI 学术检索与研究辅助",
+    "icon": "/assets/icons/mizai.png",
+    "image": "/assets/shots/mizai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "9teznga5f070158",
+        "slug": "ai-search-engine",
+        "name": "AI搜索引擎",
+        "icon": "binoculars",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/mizai"
+  },
+  {
+    "id": "ab33d43dfbe71e",
+    "slug": "duck-ai",
+    "name": "Duck.ai",
+    "description": "DuckDuckGo 的免费 AI 聊天入口",
+    "icon": "/assets/icons/duck-ai.png",
+    "image": "/assets/shots/duck-ai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "ts5vmtadkaradol",
+        "slug": "ai-chatbots",
+        "name": "AI聊天助手",
+        "icon": "bot-message-square",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/duck-ai"
+  },
+  {
+    "id": "ab7fc9dab3f18a",
+    "slug": "iflytranslate",
+    "name": "讯飞翻译",
+    "description": "科大讯飞的一站式翻译平台",
+    "icon": "/assets/icons/iflytranslate.png",
+    "image": "/assets/shots/iflytranslate.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "l64c696nrrn2wxu",
+        "slug": "ai-translation-tools",
+        "name": "AI翻译",
+        "icon": "languages",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/iflytranslate"
   }
 ]

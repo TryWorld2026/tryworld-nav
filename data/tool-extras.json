@@ -159767,5 +159767,457 @@
     "sourceUpdatedAt": "2026-11-08T08:06:55.103Z",
     "linkStatus": "network",
     "linkCheckedAt": "2026-12-01"
+  },
+  "adbuddy": {
+    "prose": "<h2>产品简介</h2>\n<p>AdBuddy 是腾讯营销推出的 AI 投放助手，用自然语言完成投放项目创建、数据查询与智能托管，面向需要管理腾讯广告的营销团队。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://adbuddy.qq.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">adbuddy.qq.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://adbuddy.qq.com/",
+    "updated": "2026-11-23T11:46:21+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "AdBuddy 是腾讯营销推出的 AI 投放助手，用自然语言完成投放项目创建、数据查询与智能托管，面向需要管理腾讯广告的营销团队。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "90411",
+    "sourceUpdatedAt": "2026-11-23T11:46:21+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/90411.html",
+      "https://adbuddy.qq.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "yijian": {
+    "prose": "<h2>产品简介</h2>\n<p>异见圆桌让多个不同立场的 AI 围绕同一个问题展开讨论，帮助读者看到同一件事的多种解释与反驳。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.yijian.chat/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">yijian.chat</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.yijian.chat/",
+    "updated": "2026-10-08T16:58:04+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "异见圆桌让多个不同立场的 AI 围绕同一个问题展开讨论，帮助读者看到同一件事的多种解释与反驳。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "87488",
+    "sourceUpdatedAt": "2026-10-08T16:58:04+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/87488.html",
+      "https://www.yijian.chat/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "knocket": {
+    "prose": "<h2>产品简介</h2>\n<p>Knocket 是腾讯推出的轻量级智能 IM 接待系统，用 AI 处理网站或应用里的咨询、线索与客户接待。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://knocket.trtc.io/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">knocket.trtc.io</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://knocket.trtc.io/",
+    "updated": "2026-10-07T21:10:15+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "Knocket 是腾讯推出的轻量级智能 IM 接待系统，用 AI 处理网站或应用里的咨询、线索与客户接待。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "87389",
+    "sourceUpdatedAt": "2026-10-07T21:10:15+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/87389.html",
+      "https://knocket.trtc.io/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "loomi": {
+    "prose": "<h2>产品简介</h2>\n<p>Loomi 是面向社交媒体创作者的 AI 工作台，覆盖选题、脚本、成片与发布等环节，适合需要持续产出内容的个人与团队。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://loomi.live/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">loomi.live</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://loomi.live/",
+    "updated": "2026-10-22T19:40:06+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "Loomi 是面向社交媒体创作者的 AI 工作台，覆盖选题、脚本、成片与发布等环节，适合需要持续产出内容的个人与团队。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "66375",
+    "sourceUpdatedAt": "2026-10-22T19:40:06+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/66375.html",
+      "https://loomi.live/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "wenyouxiaozhu": {
+    "prose": "<h2>产品简介</h2>\n<p>文优小助是面向学术写作的 AI 辅助工具，用于润色、改写与结构整理；具体学科覆盖与价格以官网为准。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://wenyouxiaozhu.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">wenyouxiaozhu.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://wenyouxiaozhu.com/",
+    "updated": "2026-09-03T14:18:02+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "文优小助是面向学术写作的 AI 辅助工具，用于润色、改写与结构整理；具体学科覆盖与价格以官网为准。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "85184",
+    "sourceUpdatedAt": "2026-09-03T14:18:02+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/85184.html",
+      "https://wenyouxiaozhu.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "vvcut": {
+    "prose": "<h2>产品简介</h2>\n<p>入画礼把普通照片转换成艺术肖像与绘画风格作品，适合需要人像风格化、纪念照或社交头像的用户。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://art.vvcut.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">art.vvcut.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://art.vvcut.com/",
+    "updated": "2026-11-16T18:03:03+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "入画礼把普通照片转换成艺术肖像与绘画风格作品，适合需要人像风格化、纪念照或社交头像的用户。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "90123",
+    "sourceUpdatedAt": "2026-11-16T18:03:03+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/90123.html",
+      "https://art.vvcut.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "gaohaole": {
+    "prose": "<h2>产品简介</h2>\n<p>稿好了是面向电商场景的 AI 设计工具，覆盖主图、海报、场景图、模特试穿与尺寸图等常见设计任务。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.gaohaole.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">gaohaole.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.gaohaole.com/",
+    "updated": "2026-10-20T12:18:38+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "稿好了是面向电商场景的 AI 设计工具，覆盖主图、海报、场景图、模特试穿与尺寸图等常见设计任务。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "88290",
+    "sourceUpdatedAt": "2026-10-20T12:18:38+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/88290.html",
+      "https://www.gaohaole.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "cuddler": {
+    "prose": "<h2>产品简介</h2>\n<p>Cuddler 是 AI 互动故事与视频创作平台，用一句话生成短片、分镜甚至整部影片，并通过角色系统保持多镜头人物一致。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://cuddler.ai/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">cuddler.ai</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://cuddler.ai/",
+    "updated": "2026-12-01T17:02:48+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "Cuddler 是 AI 互动故事与视频创作平台，用一句话生成短片、分镜甚至整部影片，并通过角色系统保持多镜头人物一致。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "90783",
+    "sourceUpdatedAt": "2026-12-01T17:02:48+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/90783.html",
+      "https://cuddler.ai/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "everygen-ai": {
+    "prose": "<h2>产品简介</h2>\n<p>EveryGen AI 把故事短片、商品广告、原创短视频与参考视频再创作放进同一个工作台，适合需要批量产出视频素材的团队。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://everygen-ai.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">everygen-ai.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://everygen-ai.com/",
+    "updated": "2026-10-23T12:17:33+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "EveryGen AI 把故事短片、商品广告、原创短视频与参考视频再创作放进同一个工作台，适合需要批量产出视频素材的团队。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "88365",
+    "sourceUpdatedAt": "2026-10-23T12:17:33+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/88365.html",
+      "https://everygen-ai.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "qipaoyin": {
+    "prose": "<h2>产品简介</h2>\n<p>气泡音扒谱用 AI 辅助识别旋律与和弦，适合想快速扒谱、练耳或做音乐练习的学习者。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://loop.qipaoyin.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">loop.qipaoyin.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://loop.qipaoyin.com/",
+    "updated": "2026-11-12T14:03:52+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      },
+      {
+        "name": "iOS",
+        "icon": ""
+      }
+    ],
+    "description": "气泡音扒谱用 AI 辅助识别旋律与和弦，适合想快速扒谱、练耳或做音乐练习的学习者。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "89822",
+    "sourceUpdatedAt": "2026-11-12T14:03:52+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/89822.html",
+      "https://loop.qipaoyin.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "musicbuddy": {
+    "prose": "<h2>产品简介</h2>\n<p>MusicBuddy 是腾讯音乐推出的 AI 音乐创作平台，用于生成歌曲、配乐与音乐素材；具体曲风与商用条款以官网为准。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.musicbuddy.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">musicbuddy.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.musicbuddy.cn/",
+    "updated": "2026-11-02T15:27:52+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "MusicBuddy 是腾讯音乐推出的 AI 音乐创作平台，用于生成歌曲、配乐与音乐素材；具体曲风与商用条款以官网为准。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "89074",
+    "sourceUpdatedAt": "2026-11-02T15:27:52+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/89074.html",
+      "https://www.musicbuddy.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "1dppt": {
+    "prose": "<h2>产品简介</h2>\n<p>一点PPT 支持输入主题或导入文件，由 AI 生成并美化演示文稿，适合快速做汇报、课程与方案初稿。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.1dppt.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">1dppt.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.1dppt.com/",
+    "updated": "2026-03-11T13:53:58+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "一点PPT 支持输入主题或导入文件，由 AI 生成并美化演示文稿，适合快速做汇报、课程与方案初稿。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "73154",
+    "sourceUpdatedAt": "2026-03-11T13:53:58+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/73154.html",
+      "https://www.1dppt.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "maxaeo": {
+    "prose": "<h2>产品简介</h2>\n<p>MaxAEO 监测品牌与内容在 AI 搜索中的可见度，并给出面向生成式引擎的优化建议，适合做 SEO/GEO 的团队。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://maxaeo.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">maxaeo.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://maxaeo.cn/",
+    "updated": "2026-07-08T20:37:21+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "MaxAEO 监测品牌与内容在 AI 搜索中的可见度，并给出面向生成式引擎的优化建议，适合做 SEO/GEO 的团队。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "81286",
+    "sourceUpdatedAt": "2026-07-08T20:37:21+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/81286.html",
+      "https://maxaeo.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "mizai": {
+    "prose": "<h2>产品简介</h2>\n<p>蜜崽检索是面向学术研究的 AI 检索与阅读辅助工具，帮助研究者找文献、读论文并整理线索。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://s.mizai.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">s.mizai.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://s.mizai.cn/",
+    "updated": "2026-06-18T20:35:05+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "蜜崽检索是面向学术研究的 AI 检索与阅读辅助工具，帮助研究者找文献、读论文并整理线索。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "80024",
+    "sourceUpdatedAt": "2026-06-18T20:35:05+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/80024.html",
+      "https://s.mizai.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "duck-ai": {
+    "prose": "<h2>产品简介</h2>\n<p>Duck.ai 是 DuckDuckGo 提供的 AI 聊天入口，主打隐私与多模型切换，适合不想注册账号的轻量对话场景。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://duck.ai/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">duck.ai</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://duck.ai/",
+    "updated": "2026-07-20T11:40:19+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "Duck.ai 是 DuckDuckGo 提供的 AI 聊天入口，主打隐私与多模型切换，适合不想注册账号的轻量对话场景。",
+    "pricing": "免费",
+    "source": "ai-bot.cn",
+    "sourceSlug": "81824",
+    "sourceUpdatedAt": "2026-07-20T11:40:19+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/81824.html",
+      "https://duck.ai/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "iflytranslate": {
+    "prose": "<h2>产品简介</h2>\n<p>讯飞翻译是科大讯飞推出的一站式翻译平台，支持文本、文档与多语种互译，适合办公与日常跨语言沟通。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.iflytranslate.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">iflytranslate.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.iflytranslate.com/",
+    "updated": "2026-10-15T14:32:44+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "讯飞翻译是科大讯飞推出的一站式翻译平台，支持文本、文档与多语种互译，适合办公与日常跨语言沟通。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "87921",
+    "sourceUpdatedAt": "2026-10-15T14:32:44+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已核对官网可访问；价格、平台与停运状态尚未逐项核对。",
+    "sources": [
+      "https://ai-bot.cn/sites/87921.html",
+      "https://www.iflytranslate.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
   }
 }
