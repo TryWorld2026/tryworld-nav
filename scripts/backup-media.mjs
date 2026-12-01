@@ -47,15 +47,14 @@ function dirSize(dir) {
   return n;
 }
 
-// Same MSYS path constraint as restore-media.mjs: tar.exe will not take `D:/`.
-const toMsys = (p) =>
-  p.replace(/\\/g, '/').replace(/^([A-Za-z]):\//, (_, d) => `/${d.toLowerCase()}/`);
-
-const cmd = `tar -czf ${JSON.stringify(toMsys(out))} -C ${JSON.stringify(toMsys(ASSETS))} ${present.join(' ')}`;
-const res = spawnSync('bash', ['-c', cmd], { encoding: 'utf8' });
+// 不经过 bash：Windows 本机不一定有 bash（2026-12-01 实测 where bash 为空），
+// 而 Windows 10+ 自带 bsdtar。直接 spawn tar，Windows/Linux 都能跑。
+const res = spawnSync('tar', ['-czf', out, '-C', ASSETS, ...present], {
+  encoding: 'utf8',
+});
 
 if (res.status !== 0) {
-  console.error((res.stderr || '').trim());
+  console.error((res.stderr || res.error?.message || 'tar failed').trim());
   process.exit(1);
 }
 
