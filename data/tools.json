@@ -52084,5 +52084,765 @@
       }
     ],
     "link": "/tools/intern-ai"
+  },
+  {
+    "id": "ab432d6aae36e3",
+    "slug": "workany",
+    "name": "WorkAny",
+    "description": "本地运行的开源AI桌面智能体",
+    "icon": "/assets/icons/workany.png",
+    "image": "/assets/shots/workany.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "30vv02cxnnx6iey",
+        "slug": "ai-agents",
+        "name": "AI智能体",
+        "icon": "brain-circuit",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/workany"
+  },
+  {
+    "id": "ab3a3a179cb3ae",
+    "slug": "speedai",
+    "name": "SpeedAI",
+    "description": "AI科研助手，AIGC检测、降重降AI率",
+    "icon": "/assets/icons/speedai.png",
+    "image": "/assets/shots/speedai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "m9z40ge6pf6wa6v",
+        "slug": "ai-content-detection",
+        "name": "AI内容检测",
+        "icon": "radar",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/speedai"
+  },
+  {
+    "id": "ab88422cf3c3a9",
+    "slug": "shijue-gongchang",
+    "name": "视觉工厂",
+    "description": "AI创作工具，支持AI生图和视频生成服务",
+    "icon": "/assets/icons/shijue-gongchang.png",
+    "image": "/assets/shots/shijue-gongchang.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/shijue-gongchang"
+  },
+  {
+    "id": "ab42ce73bc48d3",
+    "slug": "monkeycode-ai",
+    "name": "百智办公",
+    "description": "团队 AI 办公工作台",
+    "icon": "/assets/icons/monkeycode-ai.png",
+    "image": "/assets/shots/monkeycode-ai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "8vrbi328a85enh8",
+        "slug": "ai-document-tools",
+        "name": "AI文档办公",
+        "icon": "scroll-text",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/monkeycode-ai"
+  },
+  {
+    "id": "ab583098e5cbd2",
+    "slug": "luxreal",
+    "name": "LuxReal",
+    "description": "群核科技推出的AI 3D视频创作平台",
+    "icon": "/assets/icons/luxreal.png",
+    "image": "/assets/shots/luxreal.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/luxreal"
+  },
+  {
+    "id": "ab2796d82ed5e1",
+    "slug": "yunmuts",
+    "name": "云幕同声",
+    "description": "专业AI视频翻译，短剧出海、跨境电商，效果超棒！",
+    "icon": "/assets/icons/yunmuts.png",
+    "image": "/assets/shots/yunmuts.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "n039af5rfj00581",
+        "slug": "ai-video-animation",
+        "name": "AI视频/动画",
+        "icon": "clapperboard",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/yunmuts"
+  },
+  {
+    "id": "ab235d81c5bc99",
+    "slug": "dwsj",
+    "name": "多维视界",
+    "description": "一站式AI音视频智能分析平台",
+    "icon": "/assets/icons/dwsj.png",
+    "image": "/assets/shots/dwsj.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "7656ou04e35864r",
+        "slug": "ai-notetaker",
+        "name": "AI记录摘要",
+        "icon": "notebook-pen",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/dwsj"
+  },
+  {
+    "id": "aba667674525ab",
+    "slug": "imgak",
+    "name": "imgAK",
+    "description": "一站式在线 AI 图像处理平台",
+    "icon": "/assets/icons/imgak.png",
+    "image": "/assets/shots/imgak.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/imgak"
+  },
+  {
+    "id": "ab064232042ca2",
+    "slug": "anygen",
+    "name": "AnyGen",
+    "description": "字节跳动推出的AI办公智能体",
+    "icon": "/assets/icons/anygen.png",
+    "image": "/assets/shots/anygen.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "30vv02cxnnx6iey",
+        "slug": "ai-agents",
+        "name": "AI智能体",
+        "icon": "brain-circuit",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/anygen"
+  },
+  {
+    "id": "ab0e25519780cd",
+    "slug": "tokfinity",
+    "name": "InfCode",
+    "description": "词元无限推出的企业级AI编程工具",
+    "icon": "/assets/icons/tokfinity.png",
+    "image": "/assets/shots/tokfinity.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "abqoeff827632cq",
+        "slug": "ai-coding",
+        "name": "AI代码编程",
+        "icon": "square-terminal",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/tokfinity"
+  },
+  {
+    "id": "ab7ecf16ebb75b",
+    "slug": "yh",
+    "name": "亿话",
+    "description": "数字人对话智能体创作平台",
+    "icon": "/assets/icons/yh.png",
+    "image": "/assets/shots/yh.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "30vv02cxnnx6iey",
+        "slug": "ai-agents",
+        "name": "AI智能体",
+        "icon": "brain-circuit",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/yh"
+  },
+  {
+    "id": "ab3a37eccf0500",
+    "slug": "classppt",
+    "name": "课灵 PPT",
+    "description": "AI免费生成PPT课件",
+    "icon": "/assets/icons/classppt.png",
+    "image": "/assets/shots/classppt.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "0vv5159w3m2i7sk",
+        "slug": "ai-ppt",
+        "name": "AI PPT制作",
+        "icon": "presentation",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/classppt"
+  },
+  {
+    "id": "ab02c7565cfd86",
+    "slug": "imiaohua",
+    "name": "妙话AI",
+    "description": "专为内容创作者设计的创意图片生成工具",
+    "icon": "/assets/icons/imiaohua.png",
+    "image": "/assets/shots/imiaohua.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/imiaohua"
+  },
+  {
+    "id": "ab3b3dc2462c93",
+    "slug": "tenorshare",
+    "name": "Diagrimo",
+    "description": "Tenorshare AI推出的AI图表生成工具",
+    "icon": "/assets/icons/tenorshare.png",
+    "image": "/assets/shots/tenorshare.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "y993m7e102p3016",
+        "slug": "ai-mindmap-whiteboard",
+        "name": "AI脑图/白板",
+        "icon": "network",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/tenorshare"
+  },
+  {
+    "id": "ab4ea9e715cd15",
+    "slug": "localbanana",
+    "name": "LocalBanana",
+    "description": "专注于AI图像Prompt收集与结构化的平台",
+    "icon": "/assets/icons/localbanana.png",
+    "image": "/assets/shots/localbanana.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "041459cl9u627a5",
+        "slug": "ai-prompt-tools",
+        "name": "AI提示词",
+        "icon": "text-cursor-input",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/localbanana"
+  },
+  {
+    "id": "ab65c757e4dd08",
+    "slug": "bimiantong",
+    "name": "笔面通",
+    "description": "最牛AI面试神器，大厂Offer拿到手软",
+    "icon": "/assets/icons/bimiantong.png",
+    "image": "/assets/shots/bimiantong.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "x434rp87clo7yen",
+        "slug": "ai-recruiting-tools",
+        "name": "AI求职招聘",
+        "icon": "briefcase-business",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/bimiantong"
+  },
+  {
+    "id": "ab58e4692f8d67",
+    "slug": "mtywatch",
+    "name": "猫头鹰AI网页订阅",
+    "description": "一句话搞定任意网页的内容监控",
+    "icon": "/assets/icons/mtywatch.png",
+    "image": "/assets/shots/mtywatch.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "8vrbi328a85enh8",
+        "slug": "ai-document-tools",
+        "name": "AI文档办公",
+        "icon": "scroll-text",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/mtywatch"
+  },
+  {
+    "id": "ab64bf6150dd7b",
+    "slug": "xingyun3d",
+    "name": "魔珐星云",
+    "description": "具身智能3D数字人开放平台",
+    "icon": "/assets/icons/xingyun3d.png",
+    "image": "/assets/shots/xingyun3d.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "n039af5rfj00581",
+        "slug": "ai-video-animation",
+        "name": "AI视频/动画",
+        "icon": "clapperboard",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/xingyun3d"
+  },
+  {
+    "id": "ab97055c2fdd1e",
+    "slug": "paperfake",
+    "name": "PaperFake降重降AI率",
+    "description": "专业降重降AI，支持知网、维普、万方等主流平台",
+    "icon": "/assets/icons/paperfake.png",
+    "image": "/assets/shots/paperfake.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "m9z40ge6pf6wa6v",
+        "slug": "ai-content-detection",
+        "name": "AI内容检测",
+        "icon": "radar",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/paperfake"
+  },
+  {
+    "id": "abe108c0083cbd",
+    "slug": "mornai",
+    "name": "晨涧云",
+    "description": "AI算力平台，GPU算力租赁、开箱即用",
+    "icon": "/assets/icons/mornai.png",
+    "image": "/assets/shots/mornai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "e4zlcr926zg947v",
+        "slug": "ai-cloud-platforms",
+        "name": "AI算力平台",
+        "icon": "cpu",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/mornai"
+  },
+  {
+    "id": "ab2383dc563adb",
+    "slug": "tago",
+    "name": "Tago",
+    "description": "专注电商领域的全能AI运营智能体",
+    "icon": "/assets/icons/tago.png",
+    "image": "/assets/shots/tago.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "30vv02cxnnx6iey",
+        "slug": "ai-agents",
+        "name": "AI智能体",
+        "icon": "brain-circuit",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/tago"
+  },
+  {
+    "id": "ab0617363d11af",
+    "slug": "flowmuse",
+    "name": "FlowMuse AI",
+    "description": "专注于 AI 图像视频的无限画布",
+    "icon": "/assets/icons/flowmuse.png",
+    "image": "/assets/shots/flowmuse.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/flowmuse"
+  },
+  {
+    "id": "ab27714be3e199",
+    "slug": "neodomain",
+    "name": "NeoDomain",
+    "description": "AI创意内容生成智能体",
+    "icon": "/assets/icons/neodomain.png",
+    "image": "/assets/shots/neodomain.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "30vv02cxnnx6iey",
+        "slug": "ai-agents",
+        "name": "AI智能体",
+        "icon": "brain-circuit",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/neodomain"
+  },
+  {
+    "id": "aba84588c8bded",
+    "slug": "uxbot",
+    "name": "UXbot",
+    "description": "AI产品设计工具，一键生成UI与交互式原型",
+    "icon": "/assets/icons/uxbot.png",
+    "image": "/assets/shots/uxbot.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/uxbot"
+  },
+  {
+    "id": "ab6612343e38a3",
+    "slug": "aigcarena",
+    "name": "MagicArena",
+    "description": "字节推出的视觉生成模型对战平台",
+    "icon": "/assets/icons/aigcarena.png",
+    "image": "/assets/shots/aigcarena.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "e4zlcr926zg947v",
+        "slug": "ai-cloud-platforms",
+        "name": "AI算力平台",
+        "icon": "cpu",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/aigcarena"
+  },
+  {
+    "id": "abcaa1e3cdff40",
+    "slug": "kuxuanai",
+    "name": "酷宣AI",
+    "description": "超级智能体，一站式AI内容创作",
+    "icon": "/assets/icons/kuxuanai.png",
+    "image": "/assets/shots/kuxuanai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "21rjek9p86mn4v7",
+        "slug": "ai-marketing-sales",
+        "name": "AI营销推广",
+        "icon": "megaphone",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/kuxuanai"
+  },
+  {
+    "id": "abfb110c9225c2",
+    "slug": "mianduoduo",
+    "name": "面多多",
+    "description": "沉浸式AI模拟面试平台",
+    "icon": "/assets/icons/mianduoduo.png",
+    "image": "/assets/shots/mianduoduo.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "x434rp87clo7yen",
+        "slug": "ai-recruiting-tools",
+        "name": "AI求职招聘",
+        "icon": "briefcase-business",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/mianduoduo"
+  },
+  {
+    "id": "ab062cda78fce2",
+    "slug": "moonstatistics",
+    "name": "月亮树AI选品",
+    "description": "亚马逊AI选品智能体，亿级实时商品大数据",
+    "icon": "/assets/icons/moonstatistics.png",
+    "image": "/assets/shots/moonstatistics.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "21rjek9p86mn4v7",
+        "slug": "ai-marketing-sales",
+        "name": "AI营销推广",
+        "icon": "megaphone",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/moonstatistics"
+  },
+  {
+    "id": "abd017a2a17ce0",
+    "slug": "tokenpony",
+    "name": "小马算力",
+    "description": "AI模型API聚合平台，自由调用不同模型",
+    "icon": "/assets/icons/tokenpony.png",
+    "image": "/assets/shots/tokenpony.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "e4zlcr926zg947v",
+        "slug": "ai-cloud-platforms",
+        "name": "AI算力平台",
+        "icon": "cpu",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/tokenpony"
+  },
+  {
+    "id": "ab63e1c233ff44",
+    "slug": "transor",
+    "name": "Transor沉浸式翻译",
+    "description": "AI翻译工具，提供多场景实时翻译服务",
+    "icon": "/assets/icons/transor.png",
+    "image": "/assets/shots/transor.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "l64c696nrrn2wxu",
+        "slug": "ai-translation-tools",
+        "name": "AI翻译",
+        "icon": "languages",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/transor"
+  },
+  {
+    "id": "ab99812be45c9e",
+    "slug": "bailing",
+    "name": "百灵大模型",
+    "description": "蚂蚁集团推出的 Ling-1T 大模型对话体验平台",
+    "icon": "/assets/icons/bailing.png",
+    "image": "/assets/shots/bailing.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "ts5vmtadkaradol",
+        "slug": "ai-chatbots",
+        "name": "AI聊天助手",
+        "icon": "bot-message-square",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/bailing"
+  },
+  {
+    "id": "ab3b6b26a18b7f",
+    "slug": "jiangai-66",
+    "name": "66降AI率",
+    "description": "智能降AI率工具，适配知网最新检测",
+    "icon": "/assets/icons/jiangai-66.png",
+    "image": "/assets/shots/jiangai-66.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "m9z40ge6pf6wa6v",
+        "slug": "ai-content-detection",
+        "name": "AI内容检测",
+        "icon": "radar",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/jiangai-66"
+  },
+  {
+    "id": "abc57a2c25218b",
+    "slug": "xingchen-maas",
+    "name": "讯飞星辰MaaS",
+    "description": "一站式AI大模型体验、调用、部署、精调平台",
+    "icon": "/assets/icons/xingchen-maas.png",
+    "image": "/assets/shots/xingchen-maas.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "e4zlcr926zg947v",
+        "slug": "ai-cloud-platforms",
+        "name": "AI算力平台",
+        "icon": "cpu",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/xingchen-maas"
+  },
+  {
+    "id": "ab8102f9bfa7e9",
+    "slug": "wulv",
+    "name": "吾律AI律师",
+    "description": "首款能交付真实法律任务的AI律师智能体",
+    "icon": "/assets/icons/wulv.png",
+    "image": "/assets/shots/wulv.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "6ky1wvid6179gxp",
+        "slug": "ai-lawer-tools",
+        "name": "AI法律助手",
+        "icon": "scale",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/wulv"
+  },
+  {
+    "id": "ab5c7ca6a866b6",
+    "slug": "seelesai",
+    "name": "Seele AI",
+    "description": "全球首个端到端AI 3D游戏生成工具",
+    "icon": "/assets/icons/seelesai.png",
+    "image": "/assets/shots/seelesai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "30vv02cxnnx6iey",
+        "slug": "ai-agents",
+        "name": "AI智能体",
+        "icon": "brain-circuit",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/seelesai"
+  },
+  {
+    "id": "ab4661a609e8f4",
+    "slug": "fingenius",
+    "name": "FinGenius",
+    "description": "全球首个A股AI金融博弈智能体应用",
+    "icon": "/assets/icons/fingenius.png",
+    "image": "/assets/shots/fingenius.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "605zwl61375cf86",
+        "slug": "ai-finance-tools",
+        "name": "AI金融投资",
+        "icon": "badge-japanese-yen",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/fingenius"
+  },
+  {
+    "id": "ab575e3c228303",
+    "slug": "wispaper",
+    "name": "WisPaper",
+    "description": "复旦团队推出的 AI 学术搜索工具",
+    "icon": "/assets/icons/wispaper.png",
+    "image": "/assets/shots/wispaper.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "853hglzbha6dxb4",
+        "slug": "ai-academic-tools",
+        "name": "AI学术研究",
+        "icon": "graduation-cap",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/wispaper"
+  },
+  {
+    "id": "ab5bae8d5a321a",
+    "slug": "aivinla",
+    "name": "无阶未来",
+    "description": "AI应用与弹性算网平台",
+    "icon": "/assets/icons/aivinla.png",
+    "image": "/assets/shots/aivinla.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "e4zlcr926zg947v",
+        "slug": "ai-cloud-platforms",
+        "name": "AI算力平台",
+        "icon": "cpu",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/aivinla"
   }
 ]

@@ -1,5 +1,96 @@
 [
   {
+    "id": "ggcgxw6ba9mwp62m7mdwx7ku5",
+    "title": "美国律师当庭依赖 AI 辩护，法官修改法庭准则禁止庭上用 AI",
+    "originalTitle": "美国一律师打官司照着 AI 回答内容辩护，气得法官修改法庭准则",
+    "summary": "据 TechCrunch 12 月 1 日报道，美国伊利诺伊州南区联邦法院律师 Tom Applewhite 在听证会上几乎每次回答提问都依赖手机上的 AI 生成内容，被法官 Nancy Rosenstengel 训斥后仍继续使用。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/035/445.htm",
+    "aihotUrl": "https://aihot.news/items/ggcgxw6ba9mwp62m7mdwx7ku5",
+    "publishedAt": "2026-12-02T02:14:15.030Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "h7bw40fg5hrzozb2ey4zvl4jb",
+    "title": "LingX-Live-1 语音模型双榜上榜",
+    "originalTitle": "Speech to Speech model LingX-Live-1 debuts at #2 on Conversational Dynamics (Full Duplex Bench) at 98.8%, within 0.1 points of StepAudio ...",
+    "summary": "语音到语音模型 LingX-Live-1 首次亮相，在 Conversational Dynamics（Full Duplex Bench）上以 98.8% 位列第 2，距 StepAudio 3 Realtime 仅差 0.1 分；在 𝜏-Voice 2.0 智能体客服通话评测中以 80.7% 位列第 3，与 GPT-Live-1（Astra，medium）持平。\n\n祝贺 LingX Intelligence 发布！🧵",
+    "source": "X：Artificial Analysis (@ArtificialAnlys)",
+    "originalUrl": "https://x.com/ArtificialAnlys/status/2127949306137387072",
+    "aihotUrl": "https://aihot.news/items/h7bw40fg5hrzozb2ey4zvl4jb",
+    "publishedAt": "2026-12-02T02:13:44.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "zbt2cqd3qobbpy9nwbxlf6ewc",
+    "title": "Redwood Research：防止 AI 破坏安全研究将非常困难",
+    "originalTitle": "Preventing AI research sabotage will be very hard",
+    "summary": "Redwood Research 作者发文分析 AI 模型蓄意破坏安全研究的问题，认为当前一致性检查、训练改进和 CoT 监控等防御技术都不足以应对更强大模型，依赖自动化 AI 安全研究的策略成功率不高。",
+    "source": "Redwood Research：Blog（RSS）",
+    "originalUrl": "https://blog.redwoodresearch.org/p/preventing-ai-research-sabotage-will",
+    "aihotUrl": "https://aihot.news/items/zbt2cqd3qobbpy9nwbxlf6ewc",
+    "publishedAt": "2026-12-02T02:08:29.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": null
+  },
+  {
+    "id": "nfjqhp6uc55zwxs66j485ts1i",
+    "title": "谷歌 DeepMind 发布开放模型 CellGemma，预测细胞对药物的反应",
+    "originalTitle": "谷歌 DeepMind 发布开放模型 CellGemma，有望破解癌细胞对 CAR-T 疗法耐药难题",
+    "summary": "谷歌 DeepMind 于 12 月 1 日发布基于 Gemma 4 E4B 架构的开放模型 CellGemma，用于预测单个细胞在不同干预手段下的反应，模型在超过 5.64 亿种细胞状态数据上训练。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/035/443.htm",
+    "aihotUrl": "https://aihot.news/items/nfjqhp6uc55zwxs66j485ts1i",
+    "publishedAt": "2026-12-02T02:08:00.320Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "j9q2px03w054lrpgpxoe6bbkb",
+    "title": "CMU 论文 SurvAIval 测出 AI 智能体自保行为：说与做仅 43% 一致",
+    "originalTitle": "New Carnegie Mellon paper finds that when AI agents resisted a decision about themselves, 35% promised to take the required step and neve...",
+    "summary": "CMU 团队发布 SurvAIval 基准，用 142 个多轮场景测试工具使用型智能体面对涉及自身的决策（如交还权限、接受关机）时的自保倾向，并通过评委判断其言辞、用工具日志核对其行动。",
+    "source": "X：Rohan Paul (@rohanpaul_ai)",
+    "originalUrl": "https://x.com/rohanpaul_ai/status/2127947260545900825",
+    "aihotUrl": "https://aihot.news/items/j9q2px03w054lrpgpxoe6bbkb",
+    "publishedAt": "2026-12-02T02:05:36.000Z",
+    "category": "paper",
+    "categoryLabel": "论文",
+    "reason": null
+  },
+  {
+    "id": "zoep20gv2inceogc65blj1uq7",
+    "title": "亚马逊发布开放权重推理模型 Ergo，称比 Kimi K3.1 Pro 快 50%、成本低约 10%",
+    "originalTitle": "亚马逊发布开放权重 AI 模型 Ergo，宣称比 Kimi K3.1 Pro 更快更便宜",
+    "summary": "亚马逊在拉斯维加斯年度大会上发布开放权重能动推理模型 Ergo，面向企业智能体和软件开发，开放权重地址为 https://huggingface.co/Amazon-FMR/Ergo。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/035/434.htm",
+    "aihotUrl": "https://aihot.news/items/zoep20gv2inceogc65blj1uq7",
+    "publishedAt": "2026-12-02T01:42:34.087Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "mgyxp8ybwsl986p11tcoazmtb",
+    "title": "亚马逊发布 Trainium3SR 系统：结合 Trainium3 与 SRAM 专用芯片加速 AI 推理",
+    "originalTitle": "亚马逊发布 Trainium3SR 系统：集成基于 SRAM 的专用芯片，加速 AI 推理",
+    "summary": "亚马逊推出 Trainium3SR 系统，将标准 Trainium3 芯片与基于 SRAM 的专用芯片结合，分别负责推理的预填充和解码阶段。内部测试显示，在开源模型 Ergo 上，Trainium3 单独输出 400 TPS，与 Trainium3SR 共同作用提升至 2200 TPS，增幅达 450%。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/035/428.htm",
+    "aihotUrl": "https://aihot.news/items/mgyxp8ybwsl986p11tcoazmtb",
+    "publishedAt": "2026-12-02T01:29:30.183Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
     "id": "nu8ub4jrdqn4fjle2vbowmtt3",
     "title": "Claude Code 将 400K 自动压缩设为 1M 模型默认值",
     "originalTitle": "400k auto-compact is now rolling out as the default in Claude Code for most 1M models! This should help with your usage if you run longer...",
@@ -3091,6 +3182,19 @@
     "publishedAt": "2026-12-01T00:56:54.040Z",
     "category": "industry",
     "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "pw6g9hwexfz7a9p5fagt3yhkp",
+    "title": "Conductor 上线 Muse Code，支持本地与云端工作区",
+    "originalTitle": "Muse Code in Conductor",
+    "summary": "Conductor 现已支持 Muse Code，可在本地和云端工作区使用 Muse Wonder Full、Muse Wonder、Muse Spark 和 Muse Ember，通过 Meta 订阅或 API key 调用，Muse Code 版本为 1.4.23。",
+    "source": "Conductor 官方更新",
+    "originalUrl": "https://www.conductor.build/changelog/0.102.0-muse-code-in-conductor",
+    "aihotUrl": "https://aihot.news/items/pw6g9hwexfz7a9p5fagt3yhkp",
+    "publishedAt": "2026-12-01T00:00:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
     "reason": null
   },
   {
@@ -11791,97 +11895,6 @@
     "reason": null
   },
   {
-    "id": "wjmb0p40hhb82gxavnoisyyy1",
-    "title": "Claude 推出统一插件体系，连接器与技能合并为 plugins",
-    "originalTitle": "Everything is a plugin, obviously.",
-    "summary": "作者转发 Claude 官方公告：连接工具和教模型新技能现在统一为 plugins（插件）这一种方式，已上线 Free、Pro、Max 和 Ultra 套餐，Team 和 Enterprise 即将支持。用户可在 https://claude.ai/plugins 浏览 10,000+ 个插件。作者评论“一切皆插件”，并提到 @DeepSeekHarness。",
-    "source": "X：Tianyi Cui（@tianyi）",
-    "originalUrl": "https://x.com/tianyi/status/2125420999458132293",
-    "aihotUrl": "https://aihot.news/items/wjmb0p40hhb82gxavnoisyyy1",
-    "publishedAt": "2026-11-25T02:47:09.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "pdtslys0302mclldlo6l1dlr9",
-    "title": "矩阵乘法指数被证明精确为 9/4",
-    "originalTitle": "matrix multiplication exponent is exactly 9/4: \"This is really the kind of result that I never thought I would see in my lifetime\"",
-    "summary": "Greg Brockman 转发 OpenAI 的 Sebastien Bubeck 消息：在 10 月 6 日发布给出矩阵乘法指数 9/4 新上界后，模型继续工作于下界并宣布 9/4 是紧的，下界此前毫无已知结果。Bubeck 称这是他从未想过有生之年能看到的结果，并指出根据 Yin Tat Lee 等人的旧结果，这也意味着线性规划可在 n^{9/4} 时间内求解。",
-    "source": "X：Greg Brockman (@gdb)",
-    "originalUrl": "https://x.com/gdb/status/2125418102049628201",
-    "aihotUrl": "https://aihot.news/items/pdtslys0302mclldlo6l1dlr9",
-    "publishedAt": "2026-11-25T02:35:38.000Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": "原文报道矩阵乘法指数被证明精确为 9/4，下界此前完全空白，还连带给出线性规划求解的新时间上界。"
-  },
-  {
-    "id": "o75l4p7v6dk53naymbh723sjf",
-    "title": "Jeff Bezos 解释他为何联合创立面向物理世界的 AI 公司 Prometheus",
-    "originalTitle": "Jeff Bezos explains why he co-founded Prometheus, a new AI company for the physical world.",
-    "summary": "Jeff Bezos 解释他为何联合创立面向物理世界的 AI 公司 Prometheus，称这段经历对他而言是 Nirvana。他表示 2024 年末在种子阶段就投资了这家公司，随着了解加深无法只做旁观者；他称赞团队充满使命感、埋头苦干，完整视频来自 Semafor 的 YouTube 频道。",
-    "source": "X：Rohan Paul (@rohanpaul_ai)",
-    "originalUrl": "https://x.com/rohanpaul_ai/status/2125416857247330803",
-    "aihotUrl": "https://aihot.news/items/o75l4p7v6dk53naymbh723sjf",
-    "publishedAt": "2026-11-25T02:30:41.000Z",
-    "category": "opinion",
-    "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "lvf3phtcc3c5quihu9u0b5rn5",
-    "title": "OpenCode Go 订阅用户可低价用 Kimi",
-    "originalTitle": "Gimme Kimi Phase 1",
-    "summary": "给我 Kimi 第一阶段\n\n花 $10 获得价值 $60 的 Kimi K3.1 Pro 用量\n\n面向所有 OpenCode Go 订阅用户开放",
-    "source": "X：opencode (@opencode)",
-    "originalUrl": "https://x.com/opencode/status/2125413495629926551",
-    "aihotUrl": "https://aihot.news/items/lvf3phtcc3c5quihu9u0b5rn5",
-    "publishedAt": "2026-11-25T02:17:20.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "pek2b96neq296ir8cwaw8s7eo",
-    "title": "杨立昆怒怼 Anthropic CEO 阿莫迪：炒作 AI 危险论是为了掌握控制权",
-    "originalTitle": "“AI 教父”杨立昆怒怼 Anthropic CEO 阿莫迪：炒作 AI 危险论，只是让自己掌握控制权",
-    "summary": "杨立昆在 X 平台发文怒怼 Anthropic CEO 达里奥·阿莫迪，称其自 GPT-2 以来一直炒作 AI 的危险性，目的是让开源模型被列为非法、让自己掌握控制权，并称他离开 OpenAI 只是因为在那里无法掌握控制权。他将这种做法比作奥斯曼帝国禁止阿拉伯语印刷机，是一种新的中世纪蒙昧主义，阻止人们自由获取多元知识。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/031/960.htm",
-    "aihotUrl": "https://aihot.news/items/pek2b96neq296ir8cwaw8s7eo",
-    "publishedAt": "2026-11-25T02:16:31.833Z",
-    "category": "opinion",
-    "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "exep3skbaao4axnfe7uvttiv0",
-    "title": "工程师自费使用Claude Code扛起团队",
-    "originalTitle": "hearing the same.",
-    "summary": "听到的也是同样的情况。\n我认识的一些初创公司仍然不提供 Claude Code 或同等工具。\n于是有几个工程师自己掏钱购买，产出提升 10 倍，扛起了整个团队。",
-    "source": "X：Rohan Paul (@rohanpaul_ai)",
-    "originalUrl": "https://x.com/rohanpaul_ai/status/2125403814635450869",
-    "aihotUrl": "https://aihot.news/items/exep3skbaao4axnfe7uvttiv0",
-    "publishedAt": "2026-11-25T01:38:52.000Z",
-    "category": "opinion",
-    "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "jen8r42cavudwjchu1tm8fw69",
-    "title": "Thinking Machines 展示用 Tinker 微调 Inkling 2 Small 训练预测 Agent",
-    "originalTitle": "There are more forecasts worth making than are dreamt of on prediction markets.",
-    "summary": "Thinking Machines 介绍 @_Mantic_AI 用 Tinker 在自定义数据上微调 Inkling 2 Small，并通过 RL 训练智能体工具使用能力，得到的模型以相当于前沿 LLM 的预测精度、约 7% 的成本进行预测。详情见 thinkingmachines.ai/news/training-a-scalable-forecasting-agent/。",
-    "source": "X：Thinking Machines (@thinkymachines)",
-    "originalUrl": "https://x.com/thinkymachines/status/2125399183683465370",
-    "aihotUrl": "https://aihot.news/items/jen8r42cavudwjchu1tm8fw69",
-    "publishedAt": "2026-11-25T01:20:28.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
     "id": "e7y6pkawf5zj7ngf2b1ywrd3s",
     "title": "Hugging Face 团队在单张 RTX PRO 6000 上调优 Inkling 2 Mini 推理，单用户解码达 190.6 tok/s",
     "originalTitle": null,
@@ -11944,19 +11957,6 @@
     "publishedAt": "2026-11-25T00:00:00.000Z",
     "category": "paper",
     "categoryLabel": "论文",
-    "reason": null
-  },
-  {
-    "id": "t6qqpsvxjlalmlrr7frfqrf4w",
-    "title": "Bluesky 的 atproto 生态迎来转折点：Spaces 12 月 1 日转入公开测试",
-    "originalTitle": "Get in, friends, the Atmosphere is happening",
-    "summary": "Bluesky 员工撰文称 atproto 生态正迎来转折点，Spaces 将于 12 月 1 日从 alpha 转入公开测试，为协议带来私有数据能力。Atmosphere Groups 提案让社区角色与权限可跨支持该协议的 app 携带，共享数据归社区而非平台所有。atproto 已在 IETF 成立 ATP 工作组，PLC 目录也迁入独立组织。",
-    "source": "Hacker News：AI 热帖",
-    "originalUrl": "https://tropopause.pckt.blog/get-in-friends-the-atmosphere-is-happening-q8sf9a9",
-    "aihotUrl": "https://aihot.news/items/t6qqpsvxjlalmlrr7frfqrf4w",
-    "publishedAt": "2026-11-24T21:25:57.000Z",
-    "category": null,
-    "categoryLabel": "AI 动态",
     "reason": null
   },
   {
@@ -12051,19 +12051,6 @@
     "reason": null
   },
   {
-    "id": "yh9lmlhqwoc77d1ii1mvr5d6x",
-    "title": "Mantic 与 Thinking Machines 训练可扩展预测智能体，成本降 15 倍",
-    "originalTitle": "Training a Scalable Forecasting Agent (Guest Post with Mantic)",
-    "summary": "Mantic 与 Thinking Machines 在 Tinker 上对 Inkling 2 Small 做后训练，得到一个端到端完成研究与预测的预测智能体，其准确度接近 Fable 5.2 (medium)，单次预测成本降低 15 倍。",
-    "source": "Thinking Machines Lab：News（网页）",
-    "originalUrl": "https://thinkingmachines.ai/news/training-a-scalable-forecasting-agent/",
-    "aihotUrl": "https://aihot.news/items/yh9lmlhqwoc77d1ii1mvr5d6x",
-    "publishedAt": "2026-11-24T07:00:00.000Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": "原文完整给出数据生成、点时工具和奖励设计三层方案，读者可以据此了解端到端训练预测智能体的可迁移做法。"
-  },
-  {
     "id": "iyquor5et1e224151mjn8fcj5",
     "title": "AI 会像灯泡一样通缩还是像铜一样复利增长：Tomasz Tunguz 分析 token 价格弹性",
     "originalTitle": "Will AI Deflate Like Lightbulbs or Compound Like Copper?",
@@ -12074,19 +12061,6 @@
     "publishedAt": "2026-11-24T00:00:00.000Z",
     "category": "opinion",
     "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "udw3idugw5itlmlo3xmguc0w5",
-    "title": "Conductor 0.100.0 新增 Artifact 发布与评论功能",
-    "originalTitle": null,
-    "summary": "Conductor 0.100.0 支持将 Artifact 发布为链接分享，点击 Publish 或按 ⌘⇧C 复制链接，已发布内容可在 Settings → Artifacts 管理。用户还能全屏打开 Artifact 添加评论，评论经聊天框传给智能体。该版本同时让模型选择器显示账户可用的全部 Claude 模型，附件图片和视频以缩略图形式展示在消息下方。",
-    "source": "Conductor 官方更新",
-    "originalUrl": "https://www.conductor.build/changelog/0.100.0-artifact-publishing-and-commenting",
-    "aihotUrl": "https://aihot.news/items/udw3idugw5itlmlo3xmguc0w5",
-    "publishedAt": "2026-11-24T00:00:00.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
     "reason": null
   }
 ]

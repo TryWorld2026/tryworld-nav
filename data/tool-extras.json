@@ -166651,5 +166651,1073 @@
     ],
     "linkStatus": "ok",
     "linkCheckedAt": "2026-12-02"
+  },
+  "workany": {
+    "prose": "<h2>产品简介</h2>\n<p>WorkAny 是开源的桌面智能体，模型与数据都在本机运行，适合在意隐私、又想让 AI 直接操作电脑的用户。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://workany.ai/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">workany.ai</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://workany.ai/",
+    "updated": "2026-01-26T18:29:12+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "WorkAny 是开源的桌面智能体，模型与数据都在本机运行，适合在意隐私、又想让 AI 直接操作电脑的用户。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "70852",
+    "sourceUpdatedAt": "2026-01-26T18:29:12+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/70852.html",
+      "https://workany.ai/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "speedai": {
+    "prose": "<h2>产品简介</h2>\n<p>SpeedAI 面向科研写作，做 AIGC 检测、降重与降 AI 率，适合提交论文前自查。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://speedai.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">speedai.com</a>。价格按官网可见信息记为「免费增值」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://speedai.com/",
+    "updated": "2026-07-02T15:51:49+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "SpeedAI 面向科研写作，做 AIGC 检测、降重与降 AI 率，适合提交论文前自查。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "70682",
+    "sourceUpdatedAt": "2026-07-02T15:51:49+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/70682.html",
+      "https://speedai.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "shijue-gongchang": {
+    "prose": "<h2>产品简介</h2>\n<p>视觉工厂把 AI 生图与生视频放进同一个创作台，适合需要成套素材的短视频与电商团队。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://aigv.net/#/home\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">aigv.net</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://aigv.net/#/home",
+    "updated": "2026-01-23T19:10:17+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "视觉工厂把 AI 生图与生视频放进同一个创作台，适合需要成套素材的短视频与电商团队。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "70659",
+    "sourceUpdatedAt": "2026-01-23T19:10:17+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/70659.html",
+      "https://aigv.net/#/home"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "monkeycode-ai": {
+    "prose": "<h2>产品简介</h2>\n<p>百智办公是团队办公工作台，把任务、文档与 AI 助手放在一起协作。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://monkeycode-ai.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">monkeycode-ai.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://monkeycode-ai.com/",
+    "updated": "2026-10-27T11:44:52+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      },
+      {
+        "name": "iOS",
+        "icon": ""
+      }
+    ],
+    "description": "百智办公是团队办公工作台，把任务、文档与 AI 助手放在一起协作。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "70526",
+    "sourceUpdatedAt": "2026-10-27T11:44:52+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/70526.html",
+      "https://monkeycode-ai.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "luxreal": {
+    "prose": "<h2>产品简介</h2>\n<p>LuxReal 是群核科技的 3D 视频创作平台，用 AI 生成空间与产品演示视频。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.luxreal.ai/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">luxreal.ai</a>。价格按官网可见信息记为「免费」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.luxreal.ai/",
+    "updated": "2026-01-19T13:41:44+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "LuxReal 是群核科技的 3D 视频创作平台，用 AI 生成空间与产品演示视频。",
+    "pricing": "免费",
+    "source": "ai-bot.cn",
+    "sourceSlug": "69990",
+    "sourceUpdatedAt": "2026-01-19T13:41:44+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/69990.html",
+      "https://www.luxreal.ai/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "yunmuts": {
+    "prose": "<h2>产品简介</h2>\n<p>云幕同声做视频翻译与配音，面向短剧出海和跨境电商的多语种分发。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.yunmuts.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">yunmuts.com</a>。价格按官网可见信息记为「免费增值」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.yunmuts.com/",
+    "updated": "2026-01-07T12:04:28+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "云幕同声做视频翻译与配音，面向短剧出海和跨境电商的多语种分发。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "69629",
+    "sourceUpdatedAt": "2026-01-07T12:04:28+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/69629.html",
+      "https://www.yunmuts.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "dwsj": {
+    "prose": "<h2>产品简介</h2>\n<p>多维视界分析音视频内容，自动提取信息与要点，适合整理会议、课程与素材。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://dwsj.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">dwsj.cn</a>。价格按官网可见信息记为「免费增值」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://dwsj.cn/",
+    "updated": "2026-01-06T12:00:15+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "多维视界分析音视频内容，自动提取信息与要点，适合整理会议、课程与素材。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "69537",
+    "sourceUpdatedAt": "2026-01-06T12:00:15+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/69537.html",
+      "https://dwsj.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "imgak": {
+    "prose": "<h2>产品简介</h2>\n<p>imgAK 是在线图像处理平台，覆盖抠图、放大、去水印等常见操作。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.imgak.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">imgak.com</a>。价格按官网可见信息记为「免费增值」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.imgak.com/",
+    "updated": "2026-01-06T12:30:29+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "imgAK 是在线图像处理平台，覆盖抠图、放大、去水印等常见操作。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "69515",
+    "sourceUpdatedAt": "2026-01-06T12:30:29+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/69515.html",
+      "https://www.imgak.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "anygen": {
+    "prose": "<h2>产品简介</h2>\n<p>AnyGen 是字节跳动的办公智能体，把文档、表格与信息整理交给 AI。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.anygen.io/home\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">anygen.io</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.anygen.io/home",
+    "updated": "2026-01-06T18:52:49+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "AnyGen 是字节跳动的办公智能体，把文档、表格与信息整理交给 AI。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "69424",
+    "sourceUpdatedAt": "2026-01-06T18:52:49+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/69424.html",
+      "https://www.anygen.io/home"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "tokfinity": {
+    "prose": "<h2>产品简介</h2>\n<p>InfCode 是词元无限的企业级编程助手，面向团队代码库做补全与问答。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.tokensinfinity.com/infcode\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">tokensinfinity.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.tokensinfinity.com/infcode",
+    "updated": "2025-12-30T16:27:25+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "InfCode 是词元无限的企业级编程助手，面向团队代码库做补全与问答。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "69316",
+    "sourceUpdatedAt": "2025-12-30T16:27:25+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/69316.html",
+      "https://www.tokensinfinity.com/infcode"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "yh": {
+    "prose": "<h2>产品简介</h2>\n<p>亿话做数字人对话智能体，可用于客服、讲解与互动内容。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://yh.bdbdigital.com/platform\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">yh.bdbdigital.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://yh.bdbdigital.com/platform",
+    "updated": "2025-12-26T18:01:41+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "亿话做数字人对话智能体，可用于客服、讲解与互动内容。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "69201",
+    "sourceUpdatedAt": "2025-12-26T18:01:41+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/69201.html",
+      "https://yh.bdbdigital.com/platform"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "classppt": {
+    "prose": "<h2>产品简介</h2>\n<p>课灵 PPT 按主题生成课件，适合教师快速准备课堂演示。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.classppt.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">classppt.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.classppt.cn/",
+    "updated": "2025-12-26T12:31:58+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "课灵 PPT 按主题生成课件，适合教师快速准备课堂演示。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "69127",
+    "sourceUpdatedAt": "2025-12-26T12:31:58+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/69127.html",
+      "https://www.classppt.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "imiaohua": {
+    "prose": "<h2>产品简介</h2>\n<p>妙话AI 为内容创作者生成配图与创意图片，适合社媒与文章配图。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://imiaohua.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">imiaohua.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://imiaohua.com/",
+    "updated": "2025-12-24T16:20:55+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "妙话AI 为内容创作者生成配图与创意图片，适合社媒与文章配图。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "68984",
+    "sourceUpdatedAt": "2025-12-24T16:20:55+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/68984.html",
+      "https://imiaohua.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "tenorshare": {
+    "prose": "<h2>产品简介</h2>\n<p>Diagrimo 是 Tenorshare 的图表工具，用 AI 把文字转成结构图与流程图。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.tenorshare.ai/zh-tw/diagrimo.html\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">tenorshare.ai</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.tenorshare.ai/zh-tw/diagrimo.html",
+    "updated": "2026-01-22T15:45:45+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "Diagrimo 是 Tenorshare 的图表工具，用 AI 把文字转成结构图与流程图。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "68868",
+    "sourceUpdatedAt": "2026-01-22T15:45:45+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/68868.html",
+      "https://www.tenorshare.ai/zh-tw/diagrimo.html"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "localbanana": {
+    "prose": "<h2>产品简介</h2>\n<p>LocalBanana 收集并结构化图像 Prompt，方便复用与查找。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.localbanana.io/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">localbanana.io</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.localbanana.io/",
+    "updated": "2026-02-02T09:56:52+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "LocalBanana 收集并结构化图像 Prompt，方便复用与查找。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "68915",
+    "sourceUpdatedAt": "2026-02-02T09:56:52+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/68915.html",
+      "https://www.localbanana.io/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "bimiantong": {
+    "prose": "<h2>产品简介</h2>\n<p>笔面通提供 AI 面试与笔试辅助，实时给出回答提示。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://bimiantong.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">bimiantong.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://bimiantong.com/",
+    "updated": "2025-12-22T11:48:57+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "笔面通提供 AI 面试与笔试辅助，实时给出回答提示。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "68863",
+    "sourceUpdatedAt": "2025-12-22T11:48:57+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/68863.html",
+      "https://bimiantong.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "mtywatch": {
+    "prose": "<h2>产品简介</h2>\n<p>猫头鹰用一句话设置网页监控，内容变化后推送提醒。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://mtywatch.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">mtywatch.com</a>。价格按官网可见信息记为「免费增值」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://mtywatch.com/",
+    "updated": "2025-12-19T12:48:54+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "猫头鹰用一句话设置网页监控，内容变化后推送提醒。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "68533",
+    "sourceUpdatedAt": "2025-12-19T12:48:54+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/68533.html",
+      "https://mtywatch.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "xingyun3d": {
+    "prose": "<h2>产品简介</h2>\n<p>魔珐星云是 3D 数字人平台，提供具身智能驱动的虚拟人对话与视频。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.xingyun3d.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">xingyun3d.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.xingyun3d.com/",
+    "updated": "2025-12-18T13:34:26+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "魔珐星云是 3D 数字人平台，提供具身智能驱动的虚拟人对话与视频。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "68669",
+    "sourceUpdatedAt": "2025-12-18T13:34:26+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/68669.html",
+      "https://www.xingyun3d.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "paperfake": {
+    "prose": "<h2>产品简介</h2>\n<p>PaperFake 做论文降重与降 AI 率，适配知网、维普、万方的检测口径。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://paperfake.cn/aigc\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">paperfake.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://paperfake.cn/aigc",
+    "updated": "2025-12-11T13:05:05+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "PaperFake 做论文降重与降 AI 率，适配知网、维普、万方的检测口径。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "68164",
+    "sourceUpdatedAt": "2025-12-11T13:05:05+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/68164.html",
+      "https://paperfake.cn/aigc"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "mornai": {
+    "prose": "<h2>产品简介</h2>\n<p>晨涧云提供 GPU 算力租赁，按需开实例跑训练与推理。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.mornai.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">mornai.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.mornai.cn/",
+    "updated": "2025-12-10T11:05:32+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "晨涧云提供 GPU 算力租赁，按需开实例跑训练与推理。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "68111",
+    "sourceUpdatedAt": "2025-12-10T11:05:32+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/68111.html",
+      "https://www.mornai.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "tago": {
+    "prose": "<h2>产品简介</h2>\n<p>Tago 是电商运营智能体，接手选品、上架与内容等店铺任务。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://agent.bitaihub.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">agent.bitaihub.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://agent.bitaihub.com/",
+    "updated": "2025-12-08T11:58:34+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "Tago 是电商运营智能体，接手选品、上架与内容等店铺任务。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "67818",
+    "sourceUpdatedAt": "2025-12-08T11:58:34+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/67818.html",
+      "https://agent.bitaihub.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "flowmuse": {
+    "prose": "<h2>产品简介</h2>\n<p>FlowMuse 用无限画布组织图像与视频生成，适合做分镜与视觉探索。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://flowmuse.ai/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">flowmuse.ai</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://flowmuse.ai/",
+    "updated": "2025-12-06T14:06:55+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "FlowMuse 用无限画布组织图像与视频生成，适合做分镜与视觉探索。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "67911",
+    "sourceUpdatedAt": "2025-12-06T14:06:55+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/67911.html",
+      "https://flowmuse.ai/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "neodomain": {
+    "prose": "<h2>产品简介</h2>\n<p>NeoDomain 生成创意内容，按主题产出文案与视觉素材。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://story.neodomain.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">story.neodomain.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://story.neodomain.cn/",
+    "updated": "2026-02-16T01:11:50+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "NeoDomain 生成创意内容，按主题产出文案与视觉素材。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "67677",
+    "sourceUpdatedAt": "2026-02-16T01:11:50+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/67677.html",
+      "https://story.neodomain.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "uxbot": {
+    "prose": "<h2>产品简介</h2>\n<p>UXbot 生成 UI 与可交互原型，适合产品经理快速验证设计。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.uxbot.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">uxbot.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.uxbot.cn/",
+    "updated": "2025-11-05T16:06:51+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "UXbot 生成 UI 与可交互原型，适合产品经理快速验证设计。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "65752",
+    "sourceUpdatedAt": "2025-11-05T16:06:51+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/65752.html",
+      "https://www.uxbot.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "aigcarena": {
+    "prose": "<h2>产品简介</h2>\n<p>MagicArena 是字节的视觉生成模型对战平台，用盲测比较不同模型的出图效果。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://aigcarena.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">aigcarena.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://aigcarena.com/",
+    "updated": "2025-11-03T16:48:03+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "MagicArena 是字节的视觉生成模型对战平台，用盲测比较不同模型的出图效果。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "65640",
+    "sourceUpdatedAt": "2025-11-03T16:48:03+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/65640.html",
+      "https://aigcarena.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "kuxuanai": {
+    "prose": "<h2>产品简介</h2>\n<p>酷宣AI 用智能体完成文案、图片与视频等内容创作。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://kuxuanai.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">kuxuanai.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://kuxuanai.com/",
+    "updated": "2025-10-24T11:02:39+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "酷宣AI 用智能体完成文案、图片与视频等内容创作。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "60693",
+    "sourceUpdatedAt": "2025-10-24T11:02:39+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/60693.html",
+      "https://kuxuanai.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "mianduoduo": {
+    "prose": "<h2>产品简介</h2>\n<p>面多多提供沉浸式模拟面试，按岗位追问并给出反馈。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://ai.mianshiya.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">ai.mianshiya.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://ai.mianshiya.com/",
+    "updated": "2025-10-23T11:14:40+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "面多多提供沉浸式模拟面试，按岗位追问并给出反馈。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "65119",
+    "sourceUpdatedAt": "2025-10-23T11:14:40+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/65119.html",
+      "https://ai.mianshiya.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "moonstatistics": {
+    "prose": "<h2>产品简介</h2>\n<p>月亮树用商品数据做亚马逊选品分析，辅助判断需求与竞争。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.moonstatistics.com/home\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">moonstatistics.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.moonstatistics.com/home",
+    "updated": "2026-08-19T14:33:22+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "月亮树用商品数据做亚马逊选品分析，辅助判断需求与竞争。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "64927",
+    "sourceUpdatedAt": "2026-08-19T14:33:22+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/64927.html",
+      "https://www.moonstatistics.com/home"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "tokenpony": {
+    "prose": "<h2>产品简介</h2>\n<p>小马算力聚合多家模型 API，按需调用与比价。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.tokenpony.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">tokenpony.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.tokenpony.cn/",
+    "updated": "2025-10-20T10:19:19+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "小马算力聚合多家模型 API，按需调用与比价。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "64827",
+    "sourceUpdatedAt": "2025-10-20T10:19:19+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/64827.html",
+      "https://www.tokenpony.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "transor": {
+    "prose": "<h2>产品简介</h2>\n<p>Transor 提供网页、文档与会议的实时翻译。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://transor.ai/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">transor.ai</a>。价格按官网可见信息记为「免费增值」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://transor.ai/",
+    "updated": "2025-10-17T11:25:41+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "Transor 提供网页、文档与会议的实时翻译。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "64787",
+    "sourceUpdatedAt": "2025-10-17T11:25:41+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/64787.html",
+      "https://transor.ai/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "bailing": {
+    "prose": "<h2>产品简介</h2>\n<p>百灵是蚂蚁 Ling-1T 的对话体验入口，可直接试用模型能力。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://chat.ant-ling.com/chat\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">chat.ant-ling.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://chat.ant-ling.com/chat",
+    "updated": "2026-01-20T10:57:41+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "百灵是蚂蚁 Ling-1T 的对话体验入口，可直接试用模型能力。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "64622",
+    "sourceUpdatedAt": "2026-01-20T10:57:41+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/64622.html",
+      "https://chat.ant-ling.com/chat"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "jiangai-66": {
+    "prose": "<h2>产品简介</h2>\n<p>66降AI率针对知网检测口径改写文本，降低 AIGC 痕迹。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://aigc.66paper.cn/AI_A2E1C09\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">aigc.66paper.cn</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://aigc.66paper.cn/AI_A2E1C09",
+    "updated": "2025-12-02T17:30:35+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "66降AI率针对知网检测口径改写文本，降低 AIGC 痕迹。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "67595",
+    "sourceUpdatedAt": "2025-12-02T17:30:35+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/67595.html",
+      "https://aigc.66paper.cn/AI_A2E1C09"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "xingchen-maas": {
+    "prose": "<h2>产品简介</h2>\n<p>讯飞星辰 MaaS 提供模型体验、调用、部署与精调的一站式平台。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://maas.xfyun.cn/modelSquare\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">maas.xfyun.cn</a>。价格按官网可见信息记为「免费增值」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://maas.xfyun.cn/modelSquare",
+    "updated": "2026-07-07T17:30:49+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "讯飞星辰 MaaS 提供模型体验、调用、部署与精调的一站式平台。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "71659",
+    "sourceUpdatedAt": "2026-07-07T17:30:49+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/71659.html",
+      "https://maas.xfyun.cn/modelSquare"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "wulv": {
+    "prose": "<h2>产品简介</h2>\n<p>吾律面向法律任务，能检索法条、起草文书并交付可用的工作成果。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://wulv.milvzn.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">wulv.milvzn.com</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://wulv.milvzn.com/",
+    "updated": "2025-09-08T15:50:21+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "吾律面向法律任务，能检索法条、起草文书并交付可用的工作成果。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "62107",
+    "sourceUpdatedAt": "2025-09-08T15:50:21+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/62107.html",
+      "https://wulv.milvzn.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "seelesai": {
+    "prose": "<h2>产品简介</h2>\n<p>Seele 用端到端方式生成 3D 游戏，输入描述即可得到可玩的场景。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.seeles.ai/workspace\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">seeles.ai</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.seeles.ai/workspace",
+    "updated": "2025-08-16T11:50:29+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "Seele 用端到端方式生成 3D 游戏，输入描述即可得到可玩的场景。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "59644",
+    "sourceUpdatedAt": "2025-08-16T11:50:29+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/59644.html",
+      "https://www.seeles.ai/workspace"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "fingenius": {
+    "prose": "<h2>产品简介</h2>\n<p>FinGenius 面向 A 股，用多智能体做行情推演与策略博弈；不构成投资建议。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://fingenius.cn/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">fingenius.cn</a>。价格按官网可见信息记为「免费增值」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://fingenius.cn/",
+    "updated": "2025-07-18T16:29:19+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "FinGenius 面向 A 股，用多智能体做行情推演与策略博弈；不构成投资建议。",
+    "pricing": "免费增值",
+    "source": "ai-bot.cn",
+    "sourceSlug": "57411",
+    "sourceUpdatedAt": "2025-07-18T16:29:19+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/57411.html",
+      "https://fingenius.cn/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "wispaper": {
+    "prose": "<h2>产品简介</h2>\n<p>WisPaper 是复旦团队的学术搜索工具，用于查文献与追踪研究进展。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://www.wispaper.ai/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">wispaper.ai</a>。价格、平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://www.wispaper.ai/",
+    "updated": "2025-09-17T17:58:05+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "WisPaper 是复旦团队的学术搜索工具，用于查文献与追踪研究进展。",
+    "pricing": "",
+    "source": "ai-bot.cn",
+    "sourceSlug": "62394",
+    "sourceUpdatedAt": "2025-09-17T17:58:05+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/62394.html",
+      "https://www.wispaper.ai/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
+  },
+  "aivinla": {
+    "prose": "<h2>产品简介</h2>\n<p>无阶未来提供 AI 应用与弹性算网，按需调度算力运行模型服务。</p>\n<h2>产品信息概览</h2>\n<p>官网：<a href=\"https://vylai.com/\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">vylai.com</a>。价格按官网可见信息记为「免费」；平台与停运状态尚未逐项核对，以官网为准。收录于 2026-12-02。</p>",
+    "external": "https://vylai.com/",
+    "updated": "2025-12-14T17:09:42+08:00",
+    "more": [],
+    "related": [],
+    "latest": [],
+    "platforms": [
+      {
+        "name": "Web",
+        "icon": ""
+      }
+    ],
+    "description": "无阶未来提供 AI 应用与弹性算网，按需调度算力运行模型服务。",
+    "pricing": "免费",
+    "source": "ai-bot.cn",
+    "sourceSlug": "50603",
+    "sourceUpdatedAt": "2025-12-14T17:09:42+08:00",
+    "contentUpdatedAt": "2026-12-02",
+    "status": "active",
+    "changeSummary": "来自 ai-bot.cn 的候选，已打开官网核对可访问性并抓取截图；价格与平台只填页面明确写出的。",
+    "sources": [
+      "https://ai-bot.cn/sites/50603.html",
+      "https://vylai.com/"
+    ],
+    "linkStatus": "ok",
+    "linkCheckedAt": "2026-12-02"
   }
 }

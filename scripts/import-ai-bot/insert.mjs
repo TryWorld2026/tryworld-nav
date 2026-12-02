@@ -73,7 +73,7 @@ const TRACKING = new Set([
   'clienttype-gstarrender', 'type', 'pic', 'code', 'regfrom', 'redirect',
   'invite', 'channel', 'cgv', 'cg_click_id', 'dutoken', 'qhclickid', 'planid',
   'unitid', 'a_keywordid', 'a_creative', 'aid', 'ad_channel', 'sub_track',
-  'keyword', 'keyfrom',
+  'keyword', 'keyfrom', 'utm', 'invitation_code', 'invitationcode',
 ]);
 function cleanUrl(raw) {
   try {
@@ -83,7 +83,7 @@ function cleanUrl(raw) {
         u.searchParams.delete(key);
       }
     }
-    u.hash = '';
+    // 不删 hash：aigv.net/#/home、yikeai.com/#/home 这类 SPA 的路由就在 hash 里。
     return u.toString();
   } catch {
     return String(raw).trim();
