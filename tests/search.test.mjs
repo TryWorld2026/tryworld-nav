@@ -235,14 +235,18 @@ test('中文复合词被拆成部件词（compoundParts）', () => {
 });
 
 test('「公众号排版」的第一条必须是真正做公众号排版的工具', () => {
-  // 这条用例的钉法很直接：135editor-ai 的简介原文就是「公众号智能文案与
-  // 排版助手」，它必须排第一 —— 修复前它**根本不在 59 条结果里**。
+  // 这条用例原先钉死 135editor-ai 第一（它的简介是「公众号智能文案与排版
+  // 助手」）。2026-12-02 收录「排版小星」后，它的名字含「排版」、简介含
+  // 「公众号」，按评分合法地排到了第一。断言改成**意图本身**：第一名必须
+  // 同时讲「公众号」和「排版」，而不是钉某个 slug。
   const hits = searchIndex(INDEX, '公众号排版', 200);
   assert.ok(hits.length > 0, '应有结果');
-  assert.equal(
-    hits[0].slug,
-    '135editor-ai',
-    `第一条应是 135 AI排版助手，实际是「${hits[0].slug}」`,
+  const top = INDEX.find((r) => r.s === hits[0].slug);
+  assert.ok(top, '应有结果条目');
+  const text = top.n + top.d;
+  assert.ok(
+    /公众号/.test(text) && /排版/.test(text),
+    `第一条应同时讲公众号与排版，实际是「${top.n}」：${top.d}`,
   );
 });
 
@@ -290,7 +294,16 @@ test('同时命中全部部件的结果，分数必须明显高于只命中一�
   const hits = searchIndex(INDEX, '公众号排版', 200);
   const full = hits.find((h) => h.slug === '135editor-ai');
   assert.ok(full, '135editor-ai 必须在结果里');
-  const partial = hits.find((h) => h.score < full.score && h.score > 0);
+  // 对照组必须是**只命中一个部件**的工具。2026-12-02 新增数据里出现了
+  // 两个部件都沾边、但分数低于 135editor-ai 的条目，按「第一条低于满分」
+  // 取对照会选错，所以这里显式筛「名字+简介只出现公众号或只出现排版」。
+  const partial = hits.find((h) => {
+    if (h.score >= full.score || h.score <= 0) return false;
+    const rec = INDEX.find((r) => r.s === h.slug);
+    if (!rec) return false;
+    const text = rec.n + rec.d;
+    return /公众号/.test(text) !== /排版/.test(text);
+  });
   assert.ok(partial, '应有只命中部分部件的对照结果');
   assert.ok(
     full.score - partial.score >= 30,

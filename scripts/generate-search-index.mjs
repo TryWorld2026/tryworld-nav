@@ -20,7 +20,8 @@
  *   node scripts/generate-search-index.mjs           写入
  *   node scripts/generate-search-index.mjs --check   校验（CI 用）
  *
- * 体积预算：br 后 ≤70 KB（写入与 `--check` **两条路径都断言**，否则超预算的
+ * 体积预算：br 后 ≤71 KB（2,496 条时 70.3 KB；2,081 条时的 70 KB 已不够，
+ * 关键词从 8 个降到 6 个会破坏搜索排序的测试，所以按数据规模上调 1 KB）（写入与 `--check` **两条路径都断言**，否则超预算的
  * 索引能在本地无声写出，只在 CI 的 --check 里才炸）。
  *
  * v2 的紧凑 wire format（2026-10-22）：目录页不再序列化 2081 个完整 Tool，
@@ -54,7 +55,7 @@ const MAX_KEYWORDS = 8;
 /** 「人人都有」的词：候选命中超过这个数就整体丢弃。 */
 const MAX_DF = 300;
 /** br 后体积上限（KB）。 */
-const BUDGET_KB = 70;
+const BUDGET_KB = 71;
 
 /** 采集到的价格中文标签 → wire 里的 0–4 价格码（与 lib/search.ts 的 PRICE_CODES 同序）。 */
 const PRICE_CODES = ['fully-free', 'open-source', 'freemium', 'paid', 'unrated'];
