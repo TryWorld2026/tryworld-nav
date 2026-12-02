@@ -1,5 +1,122 @@
 [
   {
+    "id": "x6pl98bjhtdsd1pfkicrq71mp",
+    "title": "a16z：顶尖 AI 初创公司为何转向\"倒置招聘\"",
+    "originalTitle": "Upside-down hiring",
+    "summary": "a16z 发文分析顶尖 AI 初创公司正在放弃以岗位说明书为核心的招聘流程，转而先锁定人才再为其创造岗位。文章以 Cursor 为例：在 Slack 的 #hiring-ideas 频道提名优秀人选、团队集中面试，双方合意后周一到岗。其逻辑是人才呈幂律分布，真正稀缺的是人而非岗位。",
+    "source": "a16z：News（RSS）",
+    "originalUrl": "https://www.a16z.news/p/upside-down-hiring",
+    "aihotUrl": "https://aihot.news/items/x6pl98bjhtdsd1pfkicrq71mp",
+    "publishedAt": "2026-12-02T15:00:53.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": null
+  },
+  {
+    "id": "fvb99bj6ya2vimxu2sgkbp4ih",
+    "title": "Suno 上线 40 多首公版节日金曲的 Remix 功能",
+    "originalTitle": "Remix the Holiday Classics on Suno",
+    "summary": "Suno 上线节日经典 Remix 功能，加入超过 40 首多语言公版季节金曲，包括 Jingle Bells、Silent Night、The Twelve Days of Christmas 等。",
+    "source": "Suno：Blog（网页）",
+    "originalUrl": "https://suno.com/blog/remix-the-holiday-classics-on-suno",
+    "aihotUrl": "https://aihot.news/items/fvb99bj6ya2vimxu2sgkbp4ih",
+    "publishedAt": "2026-12-02T15:00:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "s915yvkz56efzmqg0h6hr7js2",
+    "title": "ChatGPT Dots 向 Plus 等用户开放",
+    "originalTitle": "Dots to Plus when???? When EU????",
+    "summary": "什么时候从点变成加号？？？欧盟什么时候？？？？\n\n今天！\n\nDots 现在正向所有 Plus、Pro、Business 和 Enterprise 用户推出，包括欧盟、英国、冰岛、挪威、瑞士和列支敦士登。\n\nhttps://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+    "source": "X：ChatGPT (@ChatGPT)",
+    "originalUrl": "https://x.com/ChatGPT/status/2128138256768528505",
+    "aihotUrl": "https://aihot.news/items/s915yvkz56efzmqg0h6hr7js2",
+    "publishedAt": "2026-12-02T14:44:33.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "hqattynr1dhmwpu36d306qzn7",
+    "title": "OpenAI 推出全新移动端体验",
+    "originalTitle": "We’re also rolling out a new mobile experience for Plus, Pro, and Business users.",
+    "summary": "我们还将为 Plus、Pro 和 Business 用户推出全新的移动端体验。\n\n它能让你更轻松地访问常用功能、更快进入你的 dot，并发现更多可以做的事情。\n\n将常用功能固定到标签栏，或点击新的“更多”标签，找到你的下一个心头好。",
+    "source": "X：OpenAI (@OpenAI)",
+    "originalUrl": "https://x.com/OpenAI/status/2128136991359504664",
+    "aihotUrl": "https://aihot.news/items/hqattynr1dhmwpu36d306qzn7",
+    "publishedAt": "2026-12-02T14:39:32.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "a6m1khmwj80evyb2l0j95tfxa",
+    "title": "Anthropic 与 AWS 推出 Claude Managed Agents，在 Amazon Bedrock 上全托管运行自主智能体",
+    "originalTitle": "Anthropic 与亚马逊推出 Claude Managed Agents，支持在 AWS 环境中运行自主 AI 智能体",
+    "summary": "亚马逊 AWS 与 Anthropic 推出 Claude Managed Agents 全托管服务，用户可在 AWS 环境中运行 Claude 智能体。开发者可构建长期运行的自主智能体，自主规划任务、编写和运行代码、调用工具并处理多步骤任务，输入输出数据保留在 AWS 内，权限由现有 AWS 身份认证体系控制。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/036/008.htm",
+    "aihotUrl": "https://aihot.news/items/a6m1khmwj80evyb2l0j95tfxa",
+    "publishedAt": "2026-12-02T14:24:45.433Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "je1q7vs1snfynrcys26pwl4i2",
+    "title": "Manus 支持微软 MXC 沙箱",
+    "originalTitle": "Manus now supports @Microsoft Execution Containers (MXC) on compatible Windows 11 devices.",
+    "summary": "Manus 现已在兼容的 Windows 11 设备上支持 @Microsoft 执行容器（MXC）。\n\n以往在 Windows 上设置本地沙箱会遇到管理员提示和额外的系统配置。借助 MXC，Windows 在操作系统层面原生强制执行文件和网络边界，开箱即用，无需管理员设置或隐藏账户。\n\n更新 Manus Desktop，并在 设置 > 通用 > 安全 中管理 Microsoft 执行容器。",
+    "source": "X：Manus (@ManusAI)",
+    "originalUrl": "https://x.com/ManusAI/status/2128132217302134796",
+    "aihotUrl": "https://aihot.news/items/je1q7vs1snfynrcys26pwl4i2",
+    "publishedAt": "2026-12-02T14:20:34.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "vxkzix77lm0mpphntho3efq77",
+    "title": "智谱 GLM-5.4 上架百度智能云词元所模型市场",
+    "originalTitle": null,
+    "summary": "智谱新一代旗舰模型 GLM-5.4 正式上线词元所模型市场，开发者可两步接入原厂供应资源并通过统一 API 调用。GLM-5.4 是智谱首款采用 Loop Transformer 架构的旗舰模型，新增视觉理解能力，编程拓展到视频制作、游戏开发、3D 建模和机械设计，支持 100 万 tokens 上下文窗口与 128K 最大输出。",
+    "source": "公众号：百度智能云（文心）",
+    "originalUrl": "https://mp.weixin.qq.com/s/-bpG9tQX5TpeVHrWLKa4pQ",
+    "aihotUrl": "https://aihot.news/items/vxkzix77lm0mpphntho3efq77",
+    "publishedAt": "2026-12-02T14:14:12.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "ylvybtsfbfta3bnrnktwqgwoj",
+    "title": "Grok Build 新增 /learn 命令",
+    "originalTitle": "TUI Tip: /learn in Grok Build reads your past sessions for things you keep typing",
+    "summary": "TUI 小技巧：Grok Build 中的 /learn 会读取你过去的会话，找出你反复输入的内容\n\n它会显示成本、生成报告，由你选择要应用哪些，就像针对常见模式的技能一样",
+    "source": "X：Matt Palmer（SpaceXSI，Grok Bot） (@mattyp)",
+    "originalUrl": "https://x.com/mattyp/status/2128126835045400665",
+    "aihotUrl": "https://aihot.news/items/ylvybtsfbfta3bnrnktwqgwoj",
+    "publishedAt": "2026-12-02T13:59:10.000Z",
+    "category": "tip",
+    "categoryLabel": "教程",
+    "reason": null
+  },
+  {
+    "id": "tcfwryfl74p3wadtl7rzjbp3l",
+    "title": "火山引擎推出火山 AI 版权商业化平台版权安全沙箱，近期将上架近百个 IP",
+    "originalTitle": "字节：近期火山 AI 版权商业化平台会上架近百个 IP，如李连杰及其经典动作电影、英皇金曲 MV、TVB 经典电视剧、动漫等",
+    "summary": "字节火山引擎宣布火山 AI 版权商业化平台正式推出版权安全沙箱，企业可基于 Seedance、Seedream 等模型制作经授权的商业化 IP 内容，一站式完成 IP 遴选、授权、制作、审核与履约全流程。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/036/003.htm",
+    "aihotUrl": "https://aihot.news/items/tcfwryfl74p3wadtl7rzjbp3l",
+    "publishedAt": "2026-12-02T13:57:47.127Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
     "id": "h8qokenyvfqw4p8ogpl4uwywj",
     "title": "记者实测 Apple Watch 新功能 Siri Recap 发现旁观者对话也会被记录",
     "originalTitle": "With the New Apple Watch, Everyone Will Record What Everyone Says, All of the Time",
@@ -1194,6 +1311,19 @@
     "category": "industry",
     "categoryLabel": "行业动态",
     "reason": null
+  },
+  {
+    "id": "lk1pi512d2ghitztfsmmmzd4g",
+    "title": "OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力",
+    "originalTitle": "Bringing dots to more people in ChatGPT",
+    "summary": "OpenAI 宣布将主动式个人助理 Dots 扩展到全球 ChatGPT Plus、Pro、Business Standard 和 Business Premium 计划，并在 Enterprise 默认开启，同时覆盖 EEA、英国和瑞士。",
+    "source": "OpenAI 官网动态",
+    "originalUrl": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+    "aihotUrl": "https://aihot.news/items/lk1pi512d2ghitztfsmmmzd4g",
+    "publishedAt": "2026-12-02T00:00:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": "原文给出 dots 的全球开放范围、新登录与支付能力及企业免费试用截止日期，读者可据此评估是否纳入个人或团队工作流。"
   },
   {
     "id": "etg88qbdevovyuz6jcnsn54al",
@@ -9620,6 +9750,19 @@
     "reason": null
   },
   {
+    "id": "ckfffpriitxvqxsrq2xnyy7nz",
+    "title": "Browser Use 团队用约 30 个智能体写了上月 81% 的合并代码",
+    "originalTitle": "The Software Factory, Part 1: What It Is",
+    "summary": "Browser Use 的 Sarath Suresh 介绍其“软件工厂”工作方式，他只与一个聊天线程交互，背后约 30 个智能体自动查找并修复生产问题并上线，最近 30 天 1,250 个合并变更中有 1,014 个（81%）由智能体完成。",
+    "source": "Browser Use",
+    "originalUrl": "https://browser-use.com/posts/software-factory-part-1",
+    "aihotUrl": "https://aihot.news/items/ckfffpriitxvqxsrq2xnyy7nz",
+    "publishedAt": "2026-11-27T00:00:00.000Z",
+    "category": "tip",
+    "categoryLabel": "教程",
+    "reason": "作者以第一手身份拆解自己用约30个智能体承担81%代码产出的工厂式组织方式，展示了角色分工和人工介入点。"
+  },
+  {
     "id": "cdkswjz368inpelrz3f52rekx",
     "title": "实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱",
     "originalTitle": null,
@@ -11921,19 +12064,6 @@
     "reason": null
   },
   {
-    "id": "vkp5a2zizrmgvq0dfd52cq4w0",
-    "title": "GitHub Copilot 工程师详解证据优先的应用现代化方法",
-    "originalTitle": "How to choose the next safe step in application modernization",
-    "summary": "GitHub 博客作者 Sam Quakenbush 介绍一种证据优先的应用现代化方法，核心是先建立证据清单、再按保留、升级、替换、包装、重写的顺序选择破坏性最小的处理方式。",
-    "source": "GitHub Blog",
-    "originalUrl": "https://blog.github.com/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization/",
-    "aihotUrl": "https://aihot.news/items/vkp5a2zizrmgvq0dfd52cq4w0",
-    "publishedAt": "2026-11-25T15:00:00.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
-    "reason": null
-  },
-  {
     "id": "plyjyuhj5ns4e8j3k5f1gnbqo",
     "title": "消息称亚马逊与 Meta 洽谈合作，或对 Meta 的 Muse 购物智能体开放商城",
     "originalTitle": "态度反转：消息称亚马逊与 Meta 洽谈合作，或将开放商城给 Muse AI 购物助手",
@@ -11942,45 +12072,6 @@
     "originalUrl": "https://www.ithome.com/1/032/515.htm",
     "aihotUrl": "https://aihot.news/items/plyjyuhj5ns4e8j3k5f1gnbqo",
     "publishedAt": "2026-11-25T14:45:47.340Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": null
-  },
-  {
-    "id": "w2ggcuo3zrgphoakkhailmvzx",
-    "title": "Wiz 拆解智能体攻击框架 ARTEX 与 Cairn 的 Intent ID 泄漏机制",
-    "originalTitle": "Inside Agentic Offensive Frameworks: Intent IDs",
-    "summary": "Wiz Research 发布分析，解释智能体攻击框架（agentic offensive frameworks）的 Intent ID 机制：框架将攻击拆分为带递增数字 ID 的 intent，模型在创建文件、注册账号、GitHub workflow、User-Agent 等操作时会把 ID 泄漏到目标侧日志。",
-    "source": "Wiz：Research（安全研究）",
-    "originalUrl": "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn",
-    "aihotUrl": "https://aihot.news/items/w2ggcuo3zrgphoakkhailmvzx",
-    "publishedAt": "2026-11-25T14:27:03.000Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": null
-  },
-  {
-    "id": "blhjiy4xks4x7231oet5r7xo7",
-    "title": "Amazon 据报与 Meta 谈判，或解除对 Muse AI 购物智能体的屏蔽",
-    "originalTitle": "Amazon is reportedly in talks to end Muse AI shopping block",
-    "summary": "据 Fortune 报道，Amazon 正与 Meta 就让 Muse AI 智能体在其电商平台上购物进行谈判，可能解除目前对 Muse 的屏蔽。谈判焦点包括 Muse 推荐的产品类型，以及对其广告收入的影响，Amazon 担心允许 Muse 进入会因真人用户减少看到广告而损失收入，还担心搜索结果质量和客户关系。",
-    "source": "The Verge：AI（RSS）",
-    "originalUrl": "https://www.theverge.com/tech/1042071/meta-amazon-muse-ai-shopping-discussions",
-    "aihotUrl": "https://aihot.news/items/blhjiy4xks4x7231oet5r7xo7",
-    "publishedAt": "2026-11-25T14:12:33.000Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": null
-  },
-  {
-    "id": "q7i93yugmmmaykmdxq7ecekig",
-    "title": "Amazon 与 Meta 据报道洽谈解除对 AI 智能体 Muse 的封禁",
-    "originalTitle": "Amazon and Meta reportedly in talks to lift blockade on AI agent Muse",
-    "summary": "据 Fortune 援引知情人士报道，Amazon 与 Meta 已进行多轮谈判，可能允许 Meta 的 AI 智能体 Muse 直接接入 Amazon 商店购物，这与此前的封禁形成反转。谈判焦点是搜索结果展示和广告处理方式；Amazon 担忧第三方购物智能体冲击其广告业务、削弱与消费者的直接关系，且需双方 CEO 批准，两家公司尚未回应 TechCrunch 置评请求。",
-    "source": "TechCrunch：AI（RSS）",
-    "originalUrl": "https://techcrunch.com/2026/11/25/amazon-and-meta-reportedly-in-talks-to-lift-blockade-on-ai-agent-muse/",
-    "aihotUrl": "https://aihot.news/items/q7i93yugmmmaykmdxq7ecekig",
-    "publishedAt": "2026-11-25T14:10:18.000Z",
     "category": "industry",
     "categoryLabel": "行业动态",
     "reason": null
@@ -12009,19 +12100,6 @@
     "publishedAt": "2026-11-25T14:05:23.000Z",
     "category": "ai-products",
     "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "g63tbxn77wd0fi3o9itm0q66u",
-    "title": "用 Fable 5.2、Nano Banana Pro 与 Meshy 把照片转成可绘制到 Unity 地形的游戏级植被",
-    "originalTitle": "Photos to game-ready foliage, painted right onto Unity terrain!",
-    "summary": "Meshy 转发用户工作流：用 Fable 5.2 驱动全流程，Nano Banana Pro 生成图像，Meshy（Smart Low Poly、2.5T）生成轻量游戏可用模型，最后用笔刷绘制到 Unity 地形。示例产出 18 种植物，草叶仅 18 面并带风摆效果，郁金香含 500/250/100 三档 LOD，普通水仙照片一次通过即得可用 3D 植物；总成本约 $4 图像费用和约 8 小时 Fable 5.2（Claude Max）运行时间。",
-    "source": "X：Meshy (@MeshyAI)",
-    "originalUrl": "https://x.com/MeshyAI/status/2125582150867316906",
-    "aihotUrl": "https://aihot.news/items/g63tbxn77wd0fi3o9itm0q66u",
-    "publishedAt": "2026-11-25T13:27:30.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
     "reason": null
   },
   {
