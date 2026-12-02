@@ -86,6 +86,26 @@ npm run gen:all; npm run gen:thumbs; npm run media:check
 - 入库脚本默认从 `work/ai-bot-audit.json` 取 `modified` 作为 `updated`，
   不要用当天日期冒充“更新”。
 
+### 2.2 价格 / 平台巡检（只补有证据的）
+
+```bash
+node scripts/audit-facts.mjs --concurrency=8     # 只读，写 work/facts-audit.json
+node work/verify-platform-links.mjs              # 打开商店页核对 App 名，过滤同公司的别的 App
+node scripts/apply-facts.mjs --audit=work/facts-audit-verified.json   # dry-run
+node scripts/apply-facts.mjs --audit=work/facts-audit-verified.json --apply
+npm run gen:all && npm run build
+```
+
+规则（写死在 `apply-facts.mjs`，改之前先想清楚）：
+
+- **平台**只认 App Store / Google Play / Chrome 商店链接，而且商店页标题必须以
+  工具全名开头；产品页页脚常挂同公司的另一个 App，这一步就是挡它。
+- **价格**只写两种：`完全免费/永久免费/终身免费` 且没有付费信号 → `免费`；
+  有免费额度/试用 + 会员/套餐/订阅/价格页 → `免费增值`。两边都像、或只有
+  「价格」导航的，留空。
+- 纯 SPA 空壳（静态 HTML 文本 < 150 字）不提供证据，直接跳过，不猜。
+- 改完必须 `gen:all`：平台会进搜索索引的 `pl` bitmask，不同步会让筛选器失真。
+
 ## 3. 每月（半天）
 
 - 头部 100 个工具的新鲜度轮换：用 `work/stale-tools-queue.md` 或搜索日志排序；

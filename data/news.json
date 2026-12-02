@@ -1,5 +1,44 @@
 [
   {
+    "id": "f1gso1ccnj2x5t6ro3eaamp8s",
+    "title": "卡兹克提出「AI管理学」：Prompt和Skill之后如何驾驭大规模Agent",
+    "originalTitle": "Prompt和Skill之后，我们可能都得学一点「AI管理学」。",
+    "summary": "作者卡兹克提出，在Prompt和Skill之后，我们可能都需要学习一门新的「AI管理学」。他以3000个Agent的思想实验展开，指出人类驾驭能力的增长远慢于智能供给的增长，并提出未来AI管理者的六项核心能力：问题定义、系统抽象、真值构建、资源配置、制度设计与价值治理。",
+    "source": "X：卡兹克 (@Khazix0918)",
+    "originalUrl": "https://x.com/Khazix0918/status/2127977232861974939",
+    "aihotUrl": "https://aihot.news/items/f1gso1ccnj2x5t6ro3eaamp8s",
+    "publishedAt": "2026-12-02T04:04:42.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": null
+  },
+  {
+    "id": "nxsfcjaxykxzm90xcd0fuitas",
+    "title": "阿里 Qoder 发布 QBot：可云端持续执行任务的多角色 AI 智能体团队",
+    "originalTitle": null,
+    "summary": "阿里旗下智能体编程平台 Qoder 发布 QBot，官方定位为一支 7×24 小时在线、自主完成任务的 AI 团队。用户通过对话交代目标和要求，QBot 在云端拆解工作、调用工具并持续推进任务，个人电脑关机时任务也可继续；支持多个各有职责的 Bot 接力分工，可在云电脑浏览网页、运行程序和处理文件，也可委派给已授权在线设备。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/035/475.htm",
+    "aihotUrl": "https://aihot.news/items/nxsfcjaxykxzm90xcd0fuitas",
+    "publishedAt": "2026-12-02T03:17:21.027Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "jrsi0qeelobv5as2bwa9g4f6h",
+    "title": "AI 初创公司 Warp 取消居家技术测试，改为要求候选人直接使用 AI 应试",
+    "originalTitle": "“所有人都在作弊”：一初创公司取消远程技术面试，转而考察 AI 应用能力",
+    "summary": "据《商业内幕》报道，AI 初创公司 Warp 因应试者成绩趋于雷同而取消居家技术测试，大多数职位改用实时技术测试和线下面试，并要求候选人直接使用 Cursor 和 Claude Code 解决开放式问题。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/035/470.htm",
+    "aihotUrl": "https://aihot.news/items/jrsi0qeelobv5as2bwa9g4f6h",
+    "publishedAt": "2026-12-02T03:14:47.337Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
     "id": "ggcgxw6ba9mwp62m7mdwx7ku5",
     "title": "美国律师当庭依赖 AI 辩护，法官修改法庭准则禁止庭上用 AI",
     "originalTitle": "美国一律师打官司照着 AI 回答内容辩护，气得法官修改法庭准则",
@@ -1843,6 +1882,19 @@
     "publishedAt": "2026-12-01T16:00:18.000Z",
     "category": "ai-models",
     "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "qw6ze32kyryf9840f4gm20rbi",
+    "title": "智谱 GLM-5.4 旗舰模型 API 上线",
+    "originalTitle": "GLM-5.4 模型 API 上线",
+    "summary": "智谱开放平台宣布 GLM-5.4 新一代旗舰模型 API 上线。模型采用 Loop Transformer 架构，通过 Scaling Loop 循环复用网络层实现更深度推理，官方称智能水平比肩 2–3T 级模型；同时具备原生视觉编程能力，支持视频创作、游戏开发、3D 建模与机械设计，并增强了多阶段任务拆解、自我验证与自主工具调用能力。",
+    "source": "智谱开放平台：模型与产品发布记录（网页）",
+    "originalUrl": "https://docs.bigmodel.cn/cn/update/new-releases#2026-12-02",
+    "aihotUrl": "https://aihot.news/items/qw6ze32kyryf9840f4gm20rbi",
+    "publishedAt": "2026-12-01T16:00:00.000Z",
+    "category": null,
+    "categoryLabel": "AI 动态",
     "reason": null
   },
   {
@@ -11828,71 +11880,6 @@
     "category": "ai-models",
     "categoryLabel": "AI 模型",
     "reason": "官方发布页给出能力改进、榜单排名和部署参数，读者可以据此判断它在设计出图场景中的实际用法。"
-  },
-  {
-    "id": "v22psif7vc94qu2djsfb3zdau",
-    "title": "Artificial Analysis 评测 26 款 Search API：Octen Search 以 0.17s 检索速度居首、指数得分 82 排第 3",
-    "originalTitle": "Octen Search (fast, dynamic) returns each search in ~0.17s, the fastest of the 25 Search API products we benchmark, and scores 82 on the ...",
-    "summary": "Artificial Analysis 发布针对 26 款 Search API 产品的新一轮基准评测，Octen Search（fast, dynamic）每次检索约 0.17s。",
-    "source": "X：Artificial Analysis (@ArtificialAnlys)",
-    "originalUrl": "https://x.com/ArtificialAnlys/status/2125439213944664531",
-    "aihotUrl": "https://aihot.news/items/v22psif7vc94qu2djsfb3zdau",
-    "publishedAt": "2026-11-25T03:59:32.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "bbh57m3ieuil06673e4s2o818",
-    "title": "The Information 报道 OpenAI 将网络安全视为可能超越编程的增长引擎",
-    "originalTitle": "OpenAI 眼中的新 AI 金矿：从写代码转向防黑客",
-    "summary": "The Information 报道，OpenAI 正把网络安全视为可能超越编程业务的下一个增长引擎。CFO Sarah Friar 认为外界对超 3,000 亿美元网安市场规模的估计仍低估了长期潜力，总裁 Greg Brockman 提出先建专业模型、再向可信客户开放、最后帮助客户掌握使用的三步路径，并强调将采取较严格的访问与部署控制。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/031/989.htm",
-    "aihotUrl": "https://aihot.news/items/bbh57m3ieuil06673e4s2o818",
-    "publishedAt": "2026-11-25T03:41:20.053Z",
-    "category": "opinion",
-    "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "yhlpti07v4y216qat3ml1qmca",
-    "title": "Anthropic 上市不到一周跌破 83 美元发行价",
-    "originalTitle": "“人类史上最大 IPO”上市不到 1 周就破发，Anthropic 跌破 83 美元发行价",
-    "summary": "Anthropic 于 11 月 24 日首次跌破每股 83 美元的 IPO 发行价，收报 81.91 美元，单日下跌 6.54%，盘中最低约 76 美元，较上市首日高点回撤约 34%，路透社测算其市值一度面临蒸发近 2,000 亿美元的压力。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/031/983.htm",
-    "aihotUrl": "https://aihot.news/items/yhlpti07v4y216qat3ml1qmca",
-    "publishedAt": "2026-11-25T03:29:13.877Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": "原文汇总了 Anthropic 破发的具体价位、回撤幅度和同期科技股表现，可帮助读者了解这轮 AI 估值回调的背景。"
-  },
-  {
-    "id": "wltjxvfnnkpc386x0lkd1n80s",
-    "title": "OpenAI 用 AI 探索计算极限",
-    "originalTitle": "AI is helping us discover better ways to compute, and understand the fundamental limits of computation.",
-    "summary": "AI 正在帮助我们找到更好的计算方式，并理解计算的根本极限。\n\nAI for science 的意义在于创造关于世界的新知识。很高兴能让这类发现能力得到更广泛的普及。",
-    "source": "X：Greg Brockman (@gdb)",
-    "originalUrl": "https://x.com/gdb/status/2125428215347085370",
-    "aihotUrl": "https://aihot.news/items/wltjxvfnnkpc386x0lkd1n80s",
-    "publishedAt": "2026-11-25T03:15:49.000Z",
-    "category": "opinion",
-    "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "rjagqxsbay06gtv4odla2icb9",
-    "title": "阿里千问 Go 全面开放免费代打电话服务，支持订餐厅、找快递、寻失物",
-    "originalTitle": null,
-    "summary": "阿里旗下 AI 智能体千问 Go 于 11 月 25 日全面开放免费代打电话服务。用户告知拨打对象和通话需求并授权后，千问可联系餐厅订包间、向酒店询问遗失物品、联系快递员查询配送进度，还支持定时代打电话。通话中千问会主动表明 AI 助手身份，并设有外呼安全防护机制，对存在风险的请求进行筛查和拦截。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/031/977.htm",
-    "aihotUrl": "https://aihot.news/items/rjagqxsbay06gtv4odla2icb9",
-    "publishedAt": "2026-11-25T03:12:07.287Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
   },
   {
     "id": "e7y6pkawf5zj7ngf2b1ywrd3s",
