@@ -2,8 +2,8 @@
   "source": "AIHOT",
   "sourceUrl": "https://aihot.news/free-tokens",
   "sourceMd": "https://aihot.news/free-tokens.md",
-  "updatedAt": "2026-12-02 15:08",
-  "total": 62,
+  "updatedAt": "2026-12-02 22:09",
+  "total": 63,
   "groups": [
     {
       "key": "daily",
@@ -90,7 +90,7 @@
           "threshold": "限产品内使用、Music 注册账号、不可下载、限非商用",
           "validity": "每天重置，未用额度不累积",
           "deadline": null,
-          "verifiedAt": "2026-11-28 15:02",
+          "verifiedAt": "2026-12-02 22:05",
           "url": "https://acemusic.ai/zh/pricing/"
         },
         {
@@ -126,7 +126,7 @@
           "threshold": "共享每日 50 次、每分钟 20 次",
           "validity": "未公布截止时间",
           "deadline": null,
-          "verifiedAt": "2026-11-25 22:02",
+          "verifiedAt": "2026-12-02 22:09",
           "url": "https://openrouter.ai/baidu/ernie-5.5-flash-preview:free"
         },
         {
@@ -439,12 +439,12 @@
           "title": "电信星辰 MaaS 领 10 亿 Token",
           "provider": "中国电信 星辰MaaS",
           "amount": "10 亿 Token（模型未收录于模型榜，暂不折价）",
-          "how": "每个账号限领一次。领券后在电脑端登录星辰 MaaS，到「开通管理」用券 0 元购买资源包。平台另有按量后付费，开通前在控制台确认额度用完后的计费规则。",
+          "how": "主账号限领一次，子账号不能领。领券后在电脑端登录星辰 MaaS，到「开通管理」用券 0 元购买资源包。平台另有按量后付费，开通前在控制台确认额度用完后的计费规则。",
           "usable": "Xing4.1-Preview",
-          "threshold": "每账号限领一次、电脑端核销",
+          "threshold": "仅主账号、每账号限领一次、电脑端核销",
           "validity": "领券后 10 日内核销",
           "deadline": "2026-12-15 23:59（北京时间）",
-          "verifiedAt": "2026-11-28 09:10",
+          "verifiedAt": "2026-12-02 22:09",
           "url": "https://console.teleai.com.cn/model-service-web/coupon"
         },
         {
@@ -636,7 +636,7 @@
           "threshold": "",
           "validity": "",
           "deadline": null,
-          "verifiedAt": "2026-11-28 09:11",
+          "verifiedAt": "2026-12-02 22:09",
           "url": "https://platform.modelbest.cn/console/docs/models"
         },
         {
@@ -684,7 +684,7 @@
           "threshold": "要实名",
           "validity": "",
           "deadline": null,
-          "verifiedAt": "2026-11-26 22:07",
+          "verifiedAt": "2026-12-02 22:09",
           "url": "https://maas.unisound.com/model-hub/u2-decision"
         },
         {
@@ -692,11 +692,11 @@
           "provider": "Agnes AI",
           "amount": "免费（指定 Flash 型号限时免费）",
           "how": "在中国站用免费／默认账号创建免费 API 密钥后调用，支持文本、图像生成与编辑、视频生成。每分钟请求数随平台容量动态调整，以控制台显示为准；同类型密钥共用限额。仅指定 Flash 型号免费，Pro 系列及普通 Video 2.5 收费；Agent Plan 订阅密钥按刊例价扣积分，不参与限免。",
-          "usable": "文本 Agnes 2.5 Flash、3.0 Flash；图片 Image 2.0／2.1／2.5 Flash；视频 Video 2.5 Flash。不含 Pro 系列和普通 Video 2.5。；Agnes 3.0 Flash、Agnes Image 2.0 Flash、Agnes Image 2.1 Flash、Agnes Image 2.5 Flash、Agnes Video 2.5 Flash",
+          "usable": "文本 Agnes 3.0 Flash；图片 Image 2.0／2.1／2.5 Flash；视频 Video 2.5 Flash。不含 Pro 系列和普通 Video 2.5。；Agnes Image 2.0 Flash、Agnes Image 2.1 Flash、Agnes Image 2.5 Flash、Agnes Video 2.5 Flash",
           "threshold": "仅免费密钥、付费订阅不适用",
           "validity": "",
           "deadline": null,
-          "verifiedAt": "2026-11-25 22:03",
+          "verifiedAt": "2026-12-02 22:06",
           "url": "https://wiki.agnes-ai.cn/zh-Hans/docs/pricing"
         },
         {
@@ -710,6 +710,18 @@
           "deadline": null,
           "verifiedAt": "2026-12-01 09:28",
           "url": "https://opencode.ai/docs/console/models/"
+        },
+        {
+          "title": "ScaleDown 五款专用模型 12 月限免",
+          "provider": "ScaleDown",
+          "amount": "免费（12 月不限量免费）",
+          "how": "可用邮箱注册，免费使用无需绑卡。在控制台创建 API 密钥后可调用五款自研专项模型，适合分类、提取结构化字段、工具选择、长文摘要和上下文压缩。",
+          "usable": "所有模型；ScaleDown Classify、ScaleDown Extract、ScaleDown Toolcall、ScaleDown Summarize、ScaleDown Compress",
+          "threshold": "无需绑卡",
+          "validity": "",
+          "deadline": "2026-12-31 23:59（北京时间）",
+          "verifiedAt": "2026-12-02 22:07",
+          "url": "https://docs.scaledown.ai/introduction"
         },
         {
           "title": "哔哩哔哩 Index-Translate 免费图文翻译接口",

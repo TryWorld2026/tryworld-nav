@@ -1,5 +1,31 @@
 [
   {
+    "id": "h8qokenyvfqw4p8ogpl4uwywj",
+    "title": "记者实测 Apple Watch 新功能 Siri Recap 发现旁观者对话也会被记录",
+    "originalTitle": "With the New Apple Watch, Everyone Will Record What Everyone Says, All of the Time",
+    "summary": "404 Media 记者实测 Apple Watch 的 Live Rewind 和 Siri Recap，Live Rewind 可生成最近 15 秒对话的逐字转录，Siri Recap 全天环境监听并生成 AI 摘要。",
+    "source": "404 Media（RSS）",
+    "originalUrl": "https://www.404media.co/apple-watch-siri-recap-live-rewind-privacy/",
+    "aihotUrl": "https://aihot.news/items/h8qokenyvfqw4p8ogpl4uwywj",
+    "publishedAt": "2026-12-02T13:51:19.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": null
+  },
+  {
+    "id": "vdarxq9k4j0dcyyi72w1on7ml",
+    "title": "阿里 Qwen 发布 Qwen-Audio-3.1-Live 全双工语音模型",
+    "originalTitle": "Alibaba Qwen Releases Qwen-Audio-3.1-Live, a Full-Duplex Voice Model That Talks While Agents Work",
+    "summary": "阿里 Qwen 团队发布 Qwen-Audio-3.1-Live，一个托管式全双工语音服务，前台语音模型负责对话和轮次控制，可同时将复杂推理与工具调用交给可配置的后台模型。",
+    "source": "MarkTechPost（RSS）",
+    "originalUrl": "https://www.marktechpost.com/2026/12/02/alibaba-qwen-audio-3-1-live-full-duplex-speech-model/",
+    "aihotUrl": "https://aihot.news/items/vdarxq9k4j0dcyyi72w1on7ml",
+    "publishedAt": "2026-12-02T13:42:13.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
     "id": "w6gzvccdzpeytzgk9mt6pb1ct",
     "title": "IBM 发布 Granite Docling V2 开源 2B 与 500M 视觉语言模型，可将页面转为 DocLang 结构化文档",
     "originalTitle": "Meet IBM Granite Docling V2: A Family of Open 2B and 500M Models that Converts Pages to DocLang",
@@ -559,6 +585,19 @@
     "reason": null
   },
   {
+    "id": "riybz787fozmeg5wfsfp8qzma",
+    "title": "OpenAI 将 Dots 扩展至 ChatGPT Plus，底层由 GPT-6.2 Sol 驱动",
+    "originalTitle": "Expanding Dots to ChatGPT Plus System Card",
+    "summary": "OpenAI 宣布将 Dots 扩展到 ChatGPT Plus，该功能由 GPT-6.2 Sol 驱动。OpenAI 将该模型在生物和化学领域的能力定为 High 级别，相关评估与防护措施的完整说明见 GPT-6.2 Sol 系统卡中 Biological and Chemical Capabilities 部分。",
+    "source": "OpenAI：部署安全与系统卡（网页）",
+    "originalUrl": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus",
+    "aihotUrl": "https://aihot.news/items/riybz787fozmeg5wfsfp8qzma",
+    "publishedAt": "2026-12-02T07:00:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
     "id": "lm7otu86ffs17jjoc4hdsuyn4",
     "title": "Meshy 祝贺 The Sandbox Studio 上线并赞助其 Game Jam",
     "originalTitle": "Congrats to @TheSandboxGame on the Studio launch 🎉 Excited to sponsor the Game Jam and see what everyone builds!",
@@ -781,9 +820,9 @@
   },
   {
     "id": "hk2q3oqm5q6nw75366kiq4hrx",
-    "title": "2026 年十大 AI 网关排名：Bifrost、Portkey、LiteLLM、Kong、Nexos AI 等入选",
-    "originalTitle": "10 Best AI Gateways in 2026: Bifrost, Portkey, LiteLLM, Kong, Nexos AI and 5 More Ranked",
-    "summary": "MarkTechPost 发布 2026 年十大 AI 网关排名，Bifrost 以 Go 编写、Apache 2.0 许可、5000 RPS 下 11 µs 开销位列自托管性能第一，Portkey 凭 MIT 许可和 1600+ 模型覆盖成为最佳开源带护栏网关。",
+    "title": "2026 年 10 大 AI 网关评测：Bifrost、Portkey、LiteLLM、Kong 等",
+    "originalTitle": "10 Best AI Gateways in 2026: Bifrost, Portkey, LiteLLM, Kong, nexos.ai and 5 More Ranked",
+    "summary": "MarkTechPost 盘点 2026 年 10 款生产级 AI 网关，按性能证据、覆盖、治理、部署、成本和供应链风险六项标准排序。",
     "source": "MarkTechPost（RSS）",
     "originalUrl": "https://www.marktechpost.com/2026/12/01/10-best-ai-gateways/",
     "aihotUrl": "https://aihot.news/items/hk2q3oqm5q6nw75366kiq4hrx",
@@ -1154,6 +1193,45 @@
     "publishedAt": "2026-12-02T00:00:36.607Z",
     "category": "industry",
     "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "etg88qbdevovyuz6jcnsn54al",
+    "title": "Groq 宣布 Sachin Gupta 出任 CEO，定位快速 AI 云并披露 $1B 融资与 54MW 算力",
+    "originalTitle": "Letter from the CEO: Building the new Groq as the fast AI cloud",
+    "summary": "Groq 发布新任 CEO Sachin Gupta 的公开信，介绍其此前任 Google Cloud 基础设施副总裁兼总经理的经历。",
+    "source": "Groq 官方博客",
+    "originalUrl": "https://groq.com/blog/letter-from-the-ceo-building-the-new-groq-as-the-fast-ai-cloud",
+    "aihotUrl": "https://aihot.news/items/etg88qbdevovyuz6jcnsn54al",
+    "publishedAt": "2026-12-02T00:00:00.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "b95m1sg4vq0peieg2o1cn3q2f",
+    "title": "Claude 现可通过 AWS AI Factories 在企业自有数据中心运行",
+    "originalTitle": "Run Claude on premises via AWS AI Factories",
+    "summary": "Anthropic 宣布 Claude via AWS AI Factories 正式可用，企业可在自有数据中心运行 Claude，由 AWS 负责部署和运营，推理通过 Amazon Bedrock 完全在客户本地基础设施上进行，输入输出保留在本地。",
+    "source": "Claude：Blog（网页）",
+    "originalUrl": "https://claude.com/blog/run-claude-on-premises-via-AWS-AI-factories",
+    "aihotUrl": "https://aihot.news/items/b95m1sg4vq0peieg2o1cn3q2f",
+    "publishedAt": "2026-12-02T00:00:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "mkbs4cif354b5bxsu8mel864g",
+    "title": "Anthropic 在 AWS 上推出 Claude Managed Agents 与 AWS AI Factories 部署",
+    "originalTitle": "New ways to build with Claude on AWS",
+    "summary": "Anthropic 在 re:Invent 宣布两种在 AWS 上使用 Claude 的新方式：Claude Managed Agents for Amazon Bedrock 进入公开预览。",
+    "source": "Claude：Blog（网页）",
+    "originalUrl": "https://claude.com/blog/new-ways-to-build-with-claude-on-aws",
+    "aihotUrl": "https://aihot.news/items/mkbs4cif354b5bxsu8mel864g",
+    "publishedAt": "2026-12-02T00:00:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
     "reason": null
   },
   {
@@ -2714,6 +2792,19 @@
     "publishedAt": "2026-12-01T16:00:18.000Z",
     "category": "ai-models",
     "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "rhdmmlxlvgvowosqng55tt4xw",
+    "title": "Sarvam AI 详解 MXFP8 注意力中的因果性修复",
+    "originalTitle": "Ensuring Causality in MXFP8 Attention",
+    "summary": "Sarvam AI 提出一种因果 MXFP8 注意力 kernel，修复块缩放量化中未来 token 通过共享 V 缩放影响可见 token 输出的因果泄漏问题。方法将每个 token 的 V 缩放折入 P 矩阵，边界块单独处理，完整块仍走 MXFP8 批量路径，前向两个矩阵乘均可用 MXFP8。反向传播用反量化的 BF16 代理实现，边界开销随序列长度线性增长。",
+    "source": "Sarvam AI（网页）",
+    "originalUrl": "https://www.sarvam.ai/blogs/causal-mxfp8-attention",
+    "aihotUrl": "https://aihot.news/items/rhdmmlxlvgvowosqng55tt4xw",
+    "publishedAt": "2026-12-01T16:00:00.000Z",
+    "category": "paper",
+    "categoryLabel": "论文",
     "reason": null
   },
   {
@@ -11908,19 +11999,6 @@
     "reason": null
   },
   {
-    "id": "vz3bvc1o7zuki3x2zw8lnnv78",
-    "title": "OpenClaw 2026.11.10 发布，新增 Deep Research、Knowledge 记忆系统与 Browser handoff",
-    "originalTitle": "OpenClaw 2026.11.10 is out! 🦞",
-    "summary": "OpenClaw 发布 2026.11.10 版本，新增聊天内 Deep Research、新的 OpenClaw 记忆系统 Knowledge，以及 Browser handoff 功能。本次版本包含 7,671 个 PR、349 位贡献者，完整说明见 https://docs.openclaw.ai/releases/2026.11.10。",
-    "source": "X：OpenClaw (@openclaw)",
-    "originalUrl": "https://x.com/openclaw/status/2125591827600531554",
-    "aihotUrl": "https://aihot.news/items/vz3bvc1o7zuki3x2zw8lnnv78",
-    "publishedAt": "2026-11-25T14:05:57.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": "官方版本发布，列出 Deep Research、记忆系统和浏览器交接三项新能力，读者可据此评估是否升级。"
-  },
-  {
     "id": "tc5qidt3ntdsq4e8yorfyrqol",
     "title": "SenseNova U1.6 Studio 上线 Hugging Face",
     "originalTitle": "Huge thanks to @_akhaliq for building SenseNova U1.6 Studio on Hugging Face! 🙌",
@@ -11931,45 +12009,6 @@
     "publishedAt": "2026-11-25T14:05:23.000Z",
     "category": "ai-products",
     "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "fruvbmya6rfjtocfrbcb4b88m",
-    "title": "Cloudflare 推出 Search for Agents，一键为站点生成可供 AI 智能体搜索的索引",
-    "originalTitle": "Introducing Search for Agents",
-    "summary": "Cloudflare 推出 Search for Agents，在 dashboard 中开启开关即可自动创建 AI Search 实例，抓取并索引站点内容，并在自己域名下暴露搜索 API 供任意 AI 智能体发现和使用。",
-    "source": "Cloudflare AI 博客",
-    "originalUrl": "https://blog.cloudflare.com/search-for-agents/",
-    "aihotUrl": "https://aihot.news/items/fruvbmya6rfjtocfrbcb4b88m",
-    "publishedAt": "2026-11-25T14:00:00.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "wqq99cv04c6oyv7nxhtplg0ik",
-    "title": "5 大场景实测 AI 视频模型 MAGI-2：1080P 5 毛一秒，约为 Seedance 2.5 十分之一",
-    "originalTitle": "5 大场景实测新 AI 视频模型 MAGI-2，5 毛/秒 10 倍价差的斩杀线我看着都害怕",
-    "summary": "作者在 LibTV 内测中用情绪表演、大动作打斗、风格化、电商动效和动作复刻五类场景实测 Sand.ai 新视频模型 MAGI-2，该模型在 AA 榜单图生视频与无声图生视频登顶。MAGI-2 采用自研 MagiMoE 架构，支持原生 30 秒 1080P 直出和最多 16 份多模态参考，1080P 定价 5 毛/秒，约为 Seedance 2.5 的十分之一，团队还计划开源 400B 参数权重。",
-    "source": "X：卡尔的 AI 沃茨 (@aiwarts)",
-    "originalUrl": "https://x.com/aiwarts/status/2125588819152167256",
-    "aihotUrl": "https://aihot.news/items/wqq99cv04c6oyv7nxhtplg0ik",
-    "publishedAt": "2026-11-25T13:54:00.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
-    "reason": null
-  },
-  {
-    "id": "cbfpgjkc6i8z40kkzro9m6dax",
-    "title": "商汤开源 SenseNova-RoboRSI-27B 机器人模型",
-    "originalTitle": "🤖 SenseNova-RoboRSI-27B Official Release: From Simulation to Real Robot Arms",
-    "summary": "商汤发布并开源 SenseNova-RoboRSI-27B（Apache 2.0），具身后训练未用真实机器人数据，同一权重在两条真实机械臂上完成积木堆叠 9/10、物体抓取放置 6/10 成功。",
-    "source": "X：商汤 SenseTime (@SenseTime_AI)",
-    "originalUrl": "https://x.com/SenseTime_AI/status/2125586674830959069",
-    "aihotUrl": "https://aihot.news/items/cbfpgjkc6i8z40kkzro9m6dax",
-    "publishedAt": "2026-11-25T13:45:29.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
     "reason": null
   },
   {
