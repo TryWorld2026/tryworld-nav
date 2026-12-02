@@ -7,6 +7,7 @@ import { Menu, Search, X } from 'lucide-react';
 import { CommandDialog } from './command-dialog';
 import { NavMark } from './nav-mark';
 import { SITE } from '@/lib/site';
+import { navCounts } from '@/lib/nav';
 
 /**
  * 全站页眉（2026-11-29 浅色极简版）。
@@ -151,13 +152,13 @@ export function Header() {
           </div>
           <nav className="content-container flex-1 overflow-y-auto pt-6" aria-label="移动导航">
             <Link prefetch={false} href="/tools" onClick={() => setMenuOpen(false)} aria-current={isActive('/tools') ? 'page' : undefined} className={mobileClass('/tools')}>
-              工具<span className="text-sm text-muted-foreground">2081</span>
+              工具<span className="text-sm text-muted-foreground">{navCounts.tools}</span>
             </Link>
             <Link prefetch={false} href="/categories" onClick={() => setMenuOpen(false)} aria-current={isActive('/categories') ? 'page' : undefined} className={mobileClass('/categories')}>
-              场景<span className="text-sm text-muted-foreground">26</span>
+              场景<span className="text-sm text-muted-foreground">{navCounts.categories}</span>
             </Link>
             <Link prefetch={false} href="/decide" onClick={() => setMenuOpen(false)} aria-current={isActive('/decide') ? 'page' : undefined} className={mobileClass('/decide')}>
-              怎么选<span className="text-sm text-muted-foreground">363</span>
+              怎么选<span className="text-sm text-muted-foreground">{navCounts.verdicts}</span>
             </Link>
             <Link prefetch={false} href="/news" onClick={() => setMenuOpen(false)} aria-current={isActive('/news') ? 'page' : undefined} className={mobileClass('/news')}>
               资讯

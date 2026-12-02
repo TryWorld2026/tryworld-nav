@@ -12,6 +12,7 @@ import rawNav from '../../data/nav.json';
 import { asset } from './assets';
 
 type RawNav = {
+  counts: { tools: number; categories: number; verdicts: number };
   categories: {
     slug: string;
     name: string;
@@ -31,6 +32,8 @@ type RawNav = {
 };
 
 const nav = rawNav as RawNav;
+
+export const navCounts = nav.counts;
 
 /** 26 个分类，保持 categories.json 的顺序（`order` 已在生成时排好）。 */
 export const navCategories = nav.categories.map((c) => ({ ...c }));

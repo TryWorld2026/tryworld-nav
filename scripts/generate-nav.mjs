@@ -29,6 +29,7 @@ const categories = read('data/categories.json');
 const tags = read('data/tags.json');
 const featured = read('data/featured.json');
 const tools = read('data/tools.json');
+const verdicts = read('data/verdict-index.json');
 
 const toolSlugs = new Set(tools.map((t) => t.slug));
 
@@ -67,6 +68,11 @@ const navTags = tags.map((t) => ({
 
 /** 键顺序写死，保证逐字节可复现。 */
 const payload = {
+  counts: {
+    tools: tools.length,
+    categories: categories.length,
+    verdicts: verdicts.count,
+  },
   categories: navCategories,
   featured: navFeatured,
   tags: navTags,

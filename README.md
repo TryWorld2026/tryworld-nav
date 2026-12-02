@@ -1,6 +1,6 @@
 # 试界 TryWorld · tryworld-nav
 
-> 2081 个 AI 工具，26 个场景，363 条编辑判断。  
+> 2534 个 AI 工具，26 个场景，485 条编辑判断。\
 > 不按热度排，按你要做的事找。
 
 [线上站点](https://nav.tryworld.com.cn) · [怎么选](https://nav.tryworld.com.cn/decide) · [资讯](https://nav.tryworld.com.cn/news) · [Token 羊毛](https://nav.tryworld.com.cn/free-tokens) · [仓库](https://github.com/TryWorld2026/tryworld-nav)
@@ -19,8 +19,8 @@
 
 | | |
 |---|---|
-| 工具 | **2081** 个，26 个分类 |
-| 编辑判断 | **363** 条（17.4%），覆盖 26/26 分类的 rank 1–12 |
+| 工具 | **2534** 个，26 个分类 |
+| 编辑判断 | **485** 条（19.1%），覆盖 26/26 分类的 rank 1–12 |
 | 静态页 | **2600+**（2026-11-30 构建为 2637 个 HTML） |
 | 资讯 | AIHOT 全量流；打开页面后客户端同步最新 100 条 |
 | Token 羊毛 | **67** 条，打开页面后经同源 Worker 同步 |
@@ -32,7 +32,7 @@
 |---|---|---|
 | 工具 | [`/tools`](https://nav.tryworld.com.cn/tools) | 搜索、分类、标签、价格、平台、排序；筛选条件全写进 URL，刷新/分享不丢 |
 | 场景 | [`/categories`](https://nav.tryworld.com.cn/categories) | 26 个场景，从「写代码」到「做视频」 |
-| 怎么选 | [`/decide`](https://nav.tryworld.com.cn/decide) | 16 个任务 × 预算 × 平台 × 偏好 → 3 个候选 + 「我们没选它」的反推荐；候选池只有 363 条有编辑判断的工具 |
+| 怎么选 | [`/decide`](https://nav.tryworld.com.cn/decide) | 16 个任务 × 预算 × 平台 × 偏好 → 3 个候选 + 「我们没选它」的反推荐；候选池只有 485 条有编辑判断的工具 |
 | 对比 | [`/compare`](https://nav.tryworld.com.cn/compare) | 由人工 `vs` 字段生成的二选一对比页，先摆事实，再并排判断 |
 | 资讯 | [`/news`](https://nav.tryworld.com.cn/news) | AIHOT 资讯流 + 日报 / 周报 / 月报 / 热点；打开后客户端直连 AIHOT 同步 |
 | Token 羊毛 | [`/free-tokens`](https://nav.tryworld.com.cn/free-tokens) | 每天 / 每周 / 每月可领的免费额度，按官方价折算人民币；打开后经同源 Worker 同步 |
@@ -66,7 +66,7 @@
 scripts/fetch-aihot.mjs         → data/news.json          资讯流（ETag 增量）
 scripts/fetch-aihot-daily.mjs   → data/aihot-daily.json   日报 / 周报 / 月报 / 热点
 scripts/fetch-free-tokens.mjs   → data/free-tokens.json   Token 羊毛
-scripts/gen-verdict-index.mjs   → data/verdict-index.json 363 条判断的客户端版本
+scripts/gen-verdict-index.mjs   → data/verdict-index.json 485 条判断的客户端版本
 ```
 
 - `npm run build` 的第一步就是抓取；断网时保留上一版数据并继续构建。
@@ -126,7 +126,7 @@ CI（`.github/workflows/deploy.yml`）每天定时构建并部署；媒体从 Gi
 
 ## 质量
 
-- `npm test`：**193 项**（2026-11-30），含解析器、Worker 代理、搜索结果、收藏 v1→v2、筛选 URL、卡片排序、产物断言与交互回归。
+- `npm test`：全量 Node 测试，含解析器、Worker 代理、搜索结果、收藏 v1→v2、筛选 URL、卡片排序、产物断言与交互回归。
 - CI 跑：assets:check / news 字段校验 / census / test / lint / tsc / **build**；`deploy.yml` 另跑媒体校验。
 - 两份「不许漂移」的实现用测试比对：`sortCards()` 与 `sortRecords()`，以及构建脚本与浏览器端共用同一个 `parseFreeTokens()`。
 - 改数据后跑 `npm run gen:all`；校验用 `npm run gen:check`、`npm run verdicts:check`、`npm run census`。

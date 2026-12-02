@@ -9,9 +9,9 @@
  *
  * ## 这一页的产品定义（不要在别处另发明一套）
  *
- * 用户带着一个模糊的任务来（「我要做个短视频」），站内 2081 个工具，`/tools`
+ * 用户带着一个模糊的任务来（「我要做个短视频」），站内工具很多，`/tools`
  * 只能让他自己一页页挑。`/decide` 用**三个可验证的条件**从**有编辑判断**的
- * 363 条里筛出 3 个，并写清楚为什么是它们、为什么不推荐另外几个。
+ * 条目里筛出 3 个，并写清楚为什么是它们、为什么不推荐另外几个。
  *
  * 三个条件全部可选、默认「不限」：① 想做什么（16 个分类入口）② 预算
  * ③ 平台。④ 偏好（编辑推荐 / 大厂出品 / 新兴初创）不是硬筛，只加分。
@@ -21,8 +21,8 @@
  *   1. `confidence === 'editor'` +3（编辑自己审过）；`sourced` +2（来自官方定价页）。
  *   2. 命中 ④ 的标签 +3（没选偏好 = 0）。
  *   3. 新鲜度：`updated` 距判断基准日不超过 365 天 +1。
- *      **大多数工具 +0 —— 这是事实，不掩盖**：363 条里 88% 的收录快照超过一年。
- *   4. 目录排位：`+ 1.5 * (1 - order / 2081)`。`order` 是 `tools.json` 的原始
+ *      **大多数工具 +0 —— 这是事实，不掩盖**：多数判断的收录快照超过一年。
+ *   4. 目录排位：`+ 1.5 * (1 - order / catalogSize)`。`order` 是 `tools.json` 的原始
  *      序号，本站没有评分、没有装机量，这是「同类里排第几」唯一可用的客观依据；
  *      页面上必须叫它「目录排位」，不能包装成「热度」「评分」。
  *
@@ -79,9 +79,6 @@ export type DecideEntry = {
 
 /** slug → 条目。`VERDICTS_BY_SLUG` 结构上满足它。 */
 export type DecideEntries = Record<string, DecideEntry>;
-
-/** 站点目录规模 —— 打分里「目录排位」一项的分母，与 `tools.json` 的条数同步。 */
-export const DECIDE_CATALOG_SIZE = 2081;
 
 /** 任务表：16 个入口，每个指向一个真实存在的分类 slug。 */
 export type DecideTask = {
@@ -259,7 +256,7 @@ export function scoreEntry(
   entry: DecideEntry,
   taste: TasteId,
   basisDay: number,
-  catalogSize: number = DECIDE_CATALOG_SIZE,
+  catalogSize: number,
 ): number {
   let score = entry.confidence === 'editor' ? 3 : 2;
 
@@ -307,8 +304,8 @@ export type DecideResult = {
 export type DecideContext = {
   /** 判断基准日（Unix 日序）= `VERDICT_BASIS.generatedAt`。 */
   basisDay: number;
-  /** 目录规模；默认 `DECIDE_CATALOG_SIZE`。测试可以传小值。 */
-  catalogSize?: number;
+  /** 目录规模；由调用方从生成索引传入。 */
+  catalogSize: number;
 };
 
 /**
@@ -359,7 +356,7 @@ export function decide(
       passed.push({
         slug,
         entry,
-        score: scoreEntry(entry, prefs.taste, ctx.basisDay, ctx.catalogSize ?? DECIDE_CATALOG_SIZE),
+        score: scoreEntry(entry, prefs.taste, ctx.basisDay, ctx.catalogSize),
       });
     }
   }

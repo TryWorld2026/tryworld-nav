@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 项目
 
-「试界 TryWorld」(tryworld-nav)：AI 工具导航站，2081 个工具 / 26 个分类 / 2600+ 个预渲染页面。
+「试界 TryWorld」(tryworld-nav)：AI 工具导航站，2534 个工具 / 26 个分类 / 2600+ 个预渲染页面。
 Next.js 15.5 App Router + React 19 + Tailwind 3.4，**纯静态导出**，部署到 Cloudflare Workers
 Static Assets。<https://nav.tryworld.com.cn>
 
@@ -42,23 +42,25 @@ node --test --test-name-pattern="汉堡菜单" tests/interaction.test.mjs   # �
 **不要用 `npx eslint src`**，用 `npm run lint`。测试用 `node --test`，没有 jest/vitest 依赖。
 `work/` 与 `public/sw.js` 已在 eslint ignore 里（一次性分析脚本与生成产物）。
 
-### 2026-10-18 新增的两份**生成物**（改数据后必须重跑）
+### 客户端使用的三份**生成物**（改数据后必须重跑）
 
-客户端组件不能 import `@/lib/data`（那会把 2081 条目录打进 layout chunk，
-每个页面白付约 182 KB br）。所以把客户端真正需要的东西抽成两份生成物：
+客户端组件不能 import `@/lib/data`（那会把 2534 条目录打进 layout chunk，
+每个页面白付约 182 KB br）。所以把客户端真正需要的东西抽成三份生成物：
 
 | 文件 | 生成脚本 | 内容 | 体积 | 谁用 |
 |---|---|---|---|---|
-| `data/nav.json` | `scripts/generate-nav.mjs` | 26 分类 / 5 推荐（href 构建期解析好）/ 9 标签 | 5 KB（br 1.4 KB） | 页眉、移动抽屉、侧栏、搜索面板、页脚 |
-| `data/search-index.json` | `scripts/generate-search-index.mjs` | 2081 条 v2 紧凑 wire（分类/标签/关键词/平台都是共享字典 ID，平台用 bitmask，价格 0–4，更新时间 Unix 日序） | 221 KB（br 58.5 KB） | 命令面板、`/tools` 筛选、`/tools` 与分类页/集合页的卡片、资讯的「站内收录」chip |
-| `data/verdict-index.json` | `scripts/gen-verdict-index.mjs` | **363 条人工判断**的客户端版本：判断原文 + 名称/图标/分类/标签/价格档/平台/更新时间/目录序号 | 214 KB（br 约 55 KB） | 只有 `/decide` 与 `/favorites` 两条路由加载 |
+| `data/nav.json` | `scripts/generate-nav.mjs` | 26 分类 / 5 推荐（href 构建期解析好）/ 9 标签 / 三类计数 | 5.3 KB（br 1.2 KB） | 页眉、移动抽屉、侧栏、搜索面板、页脚 |
+| `data/search-index.json` | `scripts/generate-search-index.mjs` | 2534 条 v2 紧凑 wire（分类/标签/关键词/平台都是共享字典 ID，平台用 bitmask，价格 0–4，更新时间 Unix 日序） | 268 KB（br 71.4 KB） | 命令面板、`/tools` 筛选、`/tools` 与分类页/集合页的卡片、资讯的「站内收录」chip |
+| `data/verdict-index.json` | `scripts/gen-verdict-index.mjs` | **485 条人工判断**的客户端版本：判断原文 + 名称/图标/分类/标签/价格档/平台/更新时间/目录序号 | 278 KB（br 约 46.7 KB） | 只有 `/decide` 与 `/favorites` 两条路由加载 |
 
 > 第三份是 2026-10-23 加的。判断原文住在 `src/lib/tool-verdicts.ts`（3000 行 TS 常量），
 > 客户端不能 import 它，也不能 import `@/lib/data`，所以只能生成一份 JSON。
 > **改判断后必须跑 `npm run gen:verdicts`**（已并入 `gen:all` / `gen:check`）。
 > `generatedAt` 取「条目里最大的 `checkedAt`」，不读墙钟 —— 否则构建产物每天都不一样。
+> 目录/判断计数由 `nav.json.counts` 与 `verdict-index.json.catalogCount` 提供，页面不要硬编码。
+> `npm run census` 同时校验 README / AGENTS / CLAUDE / MAINTENANCE 中的当前计数，漂移会 exit 1。
 
-- 两者都**进 `contentBuildId()` 的输入清单**（`next.config.mjs`），否则「只改了索引」
+- 三份都**进 `contentBuildId()` 的输入清单**（`next.config.mjs`），否则「只改了索引」
   不会换 buildId，浏览器缓存会命中旧 chunk。
 - `data/search-index.json` 的 `keywords` 由 `src/lib/search.ts` 里的 `LEXICON` 扫 prose 得到，
   生成脚本还有一道 `MAX_DF=300` 的文档频次上限——出现超过 300 次的词（营销、报告、识别）
@@ -114,7 +116,7 @@ node --test --test-name-pattern="汉堡菜单" tests/interaction.test.mjs   # �
 ### 「怎么选」判断数据（`src/lib/tool-verdicts.ts`）
 
 - **人工维护，不是抓取产物**。字段：`bestFor / notFor / diff / vs / price / confidence`。
-- 当前 **363 条 / 2081（17.4%）**，覆盖 26/26 分类的 rank 1–12。
+- 当前 **485 条 / 2534（19.1%）**，覆盖 26/26 分类的 rank 1–12。
 - 详情页的 `<ToolVerdict>` **不再「没有条目就整块不渲染」**（2026-10-22 改）：
   没有人工条目的页面降级成**「目录事实」版** —— 同类规模 + 免费占比 +
   同类里已有人工判断的 3 个（按 slug 哈希错开起点，否则 336 个图像类页面会
@@ -133,8 +135,8 @@ node --test --test-name-pattern="汉堡菜单" tests/interaction.test.mjs   # �
 > 2026-10-23 新增。它是这一站「为什么值得用」的落点，改动前先读
 > `work/product-thesis-2026-10-23.md` 与 `src/lib/decide.ts` 顶部注释。
 
-- **候选池只有 363 条有判断的工具**，页面上明说「2081 个里我们写了 363 个」。
-  不要把 1718 个没有判断的工具混进来 —— 那等于用目录顺序冒充判断。
+- **候选池只有 485 条有判断的工具**，页面上明说「2534 个里我们写了 485 个」。
+  不要把其余没有判断的工具混进来 —— 那等于用目录顺序冒充判断。
 - 16 个任务（`DECIDE_TASKS`）各自映射到一个**真实分类 slug**，
   `tests/decide.test.mjs` 会校验 slug 存在。
 - 硬筛三维：预算（`完全免费` 不含 freemium）、平台（**网页版算可用**，见

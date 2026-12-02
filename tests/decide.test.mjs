@@ -83,7 +83,7 @@ test('平台组：网页版算「能用」，iOS 不因 iPadOS 缺失而被误�
 
 test('decide：没选任务就不推荐（宁可空着）', () => {
   const entries = table([['a', entry()]]);
-  const r = decide(entries, { ...DECIDE_DEFAULTS }, { basisDay: dayFromISO('2026-10-22') });
+  const r = decide(entries, { ...DECIDE_DEFAULTS }, { basisDay: dayFromISO('2026-10-22'), catalogSize: 2000 });
   assert.equal(r.task, null);
   assert.deepEqual(r.picks, []);
   assert.equal(r.empty, false);
@@ -102,7 +102,7 @@ test('decide：硬筛后最多 3 个、不重复，反推荐不与推荐撞车',
   const r = decide(
     entries,
     { task: 'video', budget: 'free-tier', plat: 'web', taste: 'any' },
-    { basisDay: dayFromISO('2026-10-22') },
+    { basisDay: dayFromISO('2026-10-22'), catalogSize: 2000 },
   );
 
   assert.equal(r.inCategory, 6, '同分类 6 个（other-cat 不算）');
@@ -124,8 +124,8 @@ test('decide：排序稳定（同一输入两次同序）且目录排位参与�
     ['near', entry({ name: 'Near', order: 10 })],
   ]);
   const prefs = { task: 'video', budget: 'any', plat: 'any', taste: 'any' };
-  const a = decide(entries, prefs, { basisDay: dayFromISO('2026-10-22') });
-  const b = decide(entries, prefs, { basisDay: dayFromISO('2026-10-22') });
+  const a = decide(entries, prefs, { basisDay: dayFromISO('2026-10-22'), catalogSize: 2000 });
+  const b = decide(entries, prefs, { basisDay: dayFromISO('2026-10-22'), catalogSize: 2000 });
   assert.deepEqual(
     a.picks.map((p) => p.slug),
     b.picks.map((p) => p.slug),
@@ -142,7 +142,7 @@ test('decide：空结果时给出可放宽的出口', () => {
   const r = decide(
     entries,
     { task: 'video', budget: 'free', plat: 'web', taste: 'any' },
-    { basisDay: dayFromISO('2026-10-22') },
+    { basisDay: dayFromISO('2026-10-22'), catalogSize: 2000 },
   );
   assert.equal(r.picks.length, 0);
   assert.equal(r.empty, true);
@@ -192,14 +192,14 @@ test('对比链接：只有真的生成了 /compare 页面才给出口', () => {
   assert.equal(compareHref('missing', entries), null);
 });
 
-test('真实数据冒烟：363 条判断能被 decide 消费，且每个任务都有候选', () => {
+test('真实数据冒烟：判断能被 decide 消费，且每个任务都有候选', () => {
   const raw = JSON.parse(readFileSync(join(process.cwd(), 'data', 'verdict-index.json'), 'utf8'));
   const entries = raw.items;
   assert.equal(raw.count, Object.keys(entries).length);
 
   const basis = dayFromISO(raw.generatedAt);
   for (const task of DECIDE_TASKS) {
-    const r = decide(entries, { task: task.id, budget: 'any', plat: 'any', taste: 'any' }, { basisDay: basis });
+    const r = decide(entries, { task: task.id, budget: 'any', plat: 'any', taste: 'any' }, { basisDay: basis, catalogSize: raw.catalogCount });
     assert.ok(r.inCategory >= 3, `${task.id} 只有 ${r.inCategory} 个候选，任务表与分类可能对不上`);
     assert.equal(r.picks.length, 3, `${task.id} 应能给出 3 个候选`);
     for (const p of r.picks) {
@@ -219,7 +219,7 @@ test('decide：主分类命中的排在「只是挂靠这一类」的前面', ()
   const r = decide(
     entries,
     { task: 'video', budget: 'any', plat: 'any', taste: 'any' },
-    { basisDay: dayFromISO('2026-10-22') },
+    { basisDay: dayFromISO('2026-10-22'), catalogSize: 2000 },
   );
   assert.equal(r.picks[0].slug, 'video-first', '主分类命中应压过目录排位更靠前的挂靠条目');
 });

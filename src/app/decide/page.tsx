@@ -13,7 +13,7 @@ import { VERDICT_COUNT } from '@/lib/verdict-index';
 export const metadata: Metadata = withOg(
   {
     ...canonical('/decide'),
-    title: '帮我选 - 三个问题，从 363 条人工判断里缩到 3 个',
+    title: `帮我选 - 三个问题，从 ${VERDICT_COUNT} 条人工判断里缩到 3 个`,
     description:
       '告诉试界 TryWorld 你想做什么、预算和平台，我们从人工写过判断的 AI 工具里筛出 3 个，并写清楚为什么是它们、为什么不推荐另外几个。不卖排名，每条判断都标着核对日期。',
     keywords: ['AI 工具怎么选', 'AI 工具推荐', 'AI 工具对比', 'AI 选型', 'AI 工具导航'],

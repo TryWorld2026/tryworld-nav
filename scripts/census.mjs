@@ -10,10 +10,13 @@
  * Usage: node scripts/census.mjs
  */
 import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = dirname(dirname(fileURLToPath(import.meta.url)));
+const rootArg = process.argv.indexOf('--root');
+const root = rootArg >= 0
+  ? resolve(process.argv[rootArg + 1])
+  : dirname(dirname(fileURLToPath(import.meta.url)));
 
 function readJson(name) {
   return JSON.parse(readFileSync(join(root, 'data', name), 'utf8'));
@@ -58,8 +61,45 @@ const proseChars = keys.reduce((sum, k) => {
   return typeof p === 'string' ? sum + p.length : sum;
 }, 0);
 
+const verdictIndex = readJson('verdict-index.json');
+const verdictCount = verdictIndex.count;
+const verdictShare = ((verdictCount / tools.length) * 100).toFixed(1);
+const docCountDrift = [];
+
+for (const file of ['README.md', 'AGENTS.md', 'CLAUDE.md', 'docs/MAINTENANCE.md']) {
+  const text = readFileSync(join(root, file), 'utf8');
+  const check = (kind, pattern, expected) => {
+    for (const match of text.matchAll(pattern)) {
+      const found = Number(match[1].replaceAll(',', ''));
+      if (found !== expected) docCountDrift.push({ file, kind, found, expected });
+    }
+  };
+  if (file !== 'docs/MAINTENANCE.md') {
+    check('tools', /(?<![\d,–-])(\d[\d,]*)\s*个\s*(?:AI\s*)?工具/g, tools.length);
+    check('verdicts', /(?<![\d,–-])(\d[\d,]*)\s*条[^，。；\n]{0,8}判断/g, verdictCount);
+  }
+  check('verdicts', /有判断的\s*(\d[\d,]*)\s*条/g, verdictCount);
+  for (const match of text.matchAll(/当前\s+(\d[\d,]*)\s*\/\s*(\d[\d,]*)/g)) {
+    const foundVerdicts = Number(match[1].replaceAll(',', ''));
+    const foundTools = Number(match[2].replaceAll(',', ''));
+    if (foundVerdicts !== verdictCount) {
+      docCountDrift.push({ file, kind: 'verdicts', found: foundVerdicts, expected: verdictCount });
+    }
+    if (foundTools !== tools.length) {
+      docCountDrift.push({ file, kind: 'tools', found: foundTools, expected: tools.length });
+    }
+  }
+  if (file === 'README.md') {
+    const row = text.match(/\*\*(\d[\d,]*)\*\*\s*条（([\d.]+)%）/);
+    if (!row || Number(row[1].replaceAll(',', '')) !== verdictCount || row[2] !== verdictShare) {
+      docCountDrift.push({ file, kind: 'verdictShare', found: row?.[2], expected: verdictShare });
+    }
+  }
+}
+
 const out = {
   tools: tools.length,
+  verdicts: verdictCount,
   extras: keys.length,
   extrasInCatalog: inCatalog.length,
   catalogMissingExtras: [...slugs].filter((s) => !extras[s]).length,
@@ -79,8 +119,17 @@ const out = {
   deadRefs,
   proseChars,
   extrasBytes: readFileSync(join(root, 'data', 'tool-extras.json')).length,
+  docCountDrift,
 };
 
 for (const [k, v] of Object.entries(out)) {
   console.log(`${k}=${typeof v === 'object' ? JSON.stringify(v) : v}`);
+}
+
+if (docCountDrift.length) {
+  console.error('文档计数与数据源不一致：');
+  for (const drift of docCountDrift) {
+    console.error(`${drift.file}: ${drift.kind} 写的是 ${drift.found}，应为 ${drift.expected}`);
+  }
+  process.exitCode = 1;
 }

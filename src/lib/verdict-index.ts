@@ -2,7 +2,7 @@
  * 客户端判断数据 —— 「怎么选」在浏览器侧的唯一入口。
  *
  * 数据由 `scripts/gen-verdict-index.mjs` 从 `src/lib/tool-verdicts.ts`
- * 生成到 `data/verdict-index.json`（363 条，约 210 KB / br 后约 55 KB）。
+ * 生成到 `data/verdict-index.json`（条数与体积由数据决定，br 后约 47 KB）。
  * 为什么不让客户端直接 import 那个 TS 模块：它是服务端常量表，直接 import
  * 会把 3000 行源码打进 bundle；而 `@/lib/data` 更不可能（14 MB 正文）。
  *
@@ -64,6 +64,8 @@ type Wire = {
   generatedAt: string;
   source: string;
   count: number;
+  /** 目录总条数，供「怎么选」的目录排位打分使用。 */
+  catalogCount: number;
   items: Record<string, VerdictEntry>;
 };
 
@@ -76,8 +78,11 @@ if (!wire || wire.v !== 1) {
 /** slug → 判断。顺序 = `tool-verdicts.ts` 的书写顺序（分类分组）。 */
 export const VERDICTS_BY_SLUG: Record<string, VerdictEntry> = wire.items;
 
-/** 判断条数（用于「363 条里有几条和你相关」这类口径）。 */
+/** 判断条数（用于「有多少条和你相关」这类口径）。 */
 export const VERDICT_COUNT: number = wire.count;
+
+/** 目录总条数（目录排位打分的分母）。 */
+export const VERDICT_CATALOG_COUNT: number = wire.catalogCount;
 
 /** 判断层的数据口径：最新核对日期 + 来源文件。 */
 export const VERDICT_BASIS = {

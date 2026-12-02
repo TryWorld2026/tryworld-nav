@@ -99,6 +99,7 @@ const payload = {
   generatedAt: maxChecked || '',
   source: 'src/lib/tool-verdicts.ts',
   count: Object.keys(items).length,
+  catalogCount: records.length,
   items,
 };
 

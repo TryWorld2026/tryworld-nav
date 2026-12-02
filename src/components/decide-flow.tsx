@@ -17,7 +17,7 @@ import {
 import { asset } from '@/lib/assets';
 import { mergeFavorites, readStore, writeStore } from '@/lib/favorites';
 import { navCategories } from '@/lib/nav';
-import { VERDICTS_BY_SLUG, VERDICT_BASIS, VERDICT_COUNT } from '@/lib/verdict-index';
+import { VERDICTS_BY_SLUG, VERDICT_BASIS, VERDICT_CATALOG_COUNT, VERDICT_COUNT } from '@/lib/verdict-index';
 import {
   DECIDE_BUDGETS,
   DECIDE_DEFAULTS,
@@ -41,7 +41,7 @@ import {
 /**
  * `/decide`（帮我选）的交互层。
  *
- * 页面只做一件事：**把 2081 条目录缩成 3 个候选，并说清为什么**。所以这里
+ * 页面只做一件事：**把目录缩成 3 个候选，并说清为什么**。所以这里
  * 刻意不做「AI 生成」的观感 —— 没有打字机、没有"分析中"、没有置信度百分比。
  * 屏幕上出现的每一句话都必须能指回三样东西之一：编辑写的判断原文、收录快照
  * 里的价格/平台事实、`tools.json` 的目录排位。
@@ -355,7 +355,10 @@ export function DecideFlow() {
     });
   }, []);
 
-  const result = useMemo(() => decide(ENTRIES, prefs, { basisDay: BASIS_DAY }), [prefs]);
+  const result = useMemo(
+    () => decide(ENTRIES, prefs, { basisDay: BASIS_DAY, catalogSize: VERDICT_CATALOG_COUNT }),
+    [prefs],
+  );
 
   /**
    * 把这一组三个候选一次存进本机工具栈。
@@ -475,7 +478,7 @@ export function DecideFlow() {
           <Compass className="mx-auto mb-3 h-7 w-7 text-foreground/25" aria-hidden="true" />
           <p className="text-sm font-medium text-foreground/80">先在上面的 16 个场景里选一个</p>
           <p className="mx-auto mt-1.5 max-w-[42ch] text-xs leading-relaxed text-muted-foreground">
-            选一个你想做的事，我们用 {VERDICT_COUNT} 条人工判断把 2081 个工具缩到 3 个。
+            选一个你想做的事，我们用 {VERDICT_COUNT} 条人工判断把 {VERDICT_CATALOG_COUNT} 个工具缩到 3 个。
             没有任务就没有「相关」，所以这里不会先塞给你一堆热门工具。
           </p>
         </section>
@@ -661,7 +664,7 @@ export function DecideFlow() {
               这 3 个是怎么排出来的
             </summary>
             <div className="mt-2.5 space-y-1.5 text-xs leading-relaxed text-muted-foreground">
-              <p>候选池只有「编辑写过判断」的 {VERDICT_COUNT} 个工具（全站 2081 个收录里）。先按你的预算与平台做硬筛，再按下面的依据排序：</p>
+              <p>候选池只有「编辑写过判断」的 {VERDICT_COUNT} 个工具（全站 {VERDICT_CATALOG_COUNT} 个收录里）。先按你的预算与平台做硬筛，再按下面的依据排序：</p>
               <ol className="list-decimal space-y-1 pl-5">
                 <li><strong className="font-medium text-foreground/75">主分类就是这个场景</strong>的排在前面 —— 有些工具同时挂在 3 个分类下，主业算第一个；</li>
                 <li>编辑自己审过的判断（editor）优先于「来自官方定价页」（sourced）；</li>
