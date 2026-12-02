@@ -3,7 +3,7 @@
   "sourceUrl": "https://aihot.news/free-tokens",
   "sourceMd": "https://aihot.news/free-tokens.md",
   "updatedAt": "2026-12-02 22:09",
-  "total": 63,
+  "total": 62,
   "groups": [
     {
       "key": "daily",
@@ -229,7 +229,7 @@
           "title": "LiveKit 每月送 2.50 美元模型推理额度",
           "provider": "LiveKit",
           "amount": "≈¥17（每月 · 2.5 美元，按模型榜汇率）",
-          "how": "Build 免费档通过 LiveKit Inference 调用文本、语音识别、语音合成和实时语音模型，支持 SDK 接入。额度用尽后停止新请求，不产生超额费用。另送的 1,000 分钟 Agent 托管时长不等于模型推理时长。约合 DeepSeek V4.1 Flash 2714 万 Token。",
+          "how": "Build 免费档通过 LiveKit Inference 调用文本、语音识别、语音合成和实时语音模型，支持 SDK 接入。额度用尽后停止新请求，不产生超额费用。另送的 1,000 分钟 Agent 托管时长不等于模型推理时长。约合 DeepSeek V4.1 Flash 2712 万 Token。",
           "usable": "LiveKit Inference 支持的模型，如 Gemma 4 31B、DeepSeek V4.1 Flash、GPT-6.1 Sol、Gemini 4 Hydrogen、Deepgram Flux、Cartesia Sonic 3.6；自带厂商 API Key 的插件费用不抵扣；Gemma 4 31 B、DeepSeek V4 Pro、Kimi K2.6、Gemini 3.8 Flash、GPT-6.1 Terra、GPT-6 Sol、GPT-6 Luna、GPT-5.6 Luna、GPT-5.6 Sol、GPT-5.6 Terra、Deepgram Nova-3、Fish Audio S2.1 Pro、AssemblyAI Universal-3.6 Pro Streaming、Rime Coda、Rime Prism、GPT Realtime 2.1、Gemini 3.8 Live、Gemini 4 Argon、Gemini 4 Neon",
           "threshold": "无需绑卡、需开发接入",
           "validity": "每月 1 日刷新，未用额度不结转",
@@ -314,18 +314,6 @@
           "deadline": "2026-12-05 23:59（北京时间）",
           "verifiedAt": "2026-11-27 22:11",
           "url": "https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0008.html"
-        },
-        {
-          "title": "千问办公限时免费用 MiniMax M3.1 Flash",
-          "provider": "阿里 千问办公",
-          "amount": "免费（文本推理限时免积分）",
-          "how": "千问办公个人版（含免费版）和企业标准版用户，无需报名，在网页、桌面端或钉钉电脑端选择带「限免」标识的 MiniMax M3.1 Flash。仅文本推理不扣积分，联网搜索、图片和音视频等附加能力仍可能扣积分。欠费账户无法调用，高峰期可能排队。",
-          "usable": "MiniMax M3.1 Flash 的文本推理；MiniMax-M3.1-Flash",
-          "threshold": "限产品内使用、个人免费版可用、仅文本推理免积分",
-          "validity": "",
-          "deadline": "2026-12-02 23:59（北京时间）",
-          "verifiedAt": "2026-12-01 22:04",
-          "url": "https://docs.qwenwork.cn/activity/minimax-m3-1-flash-free"
         },
         {
           "title": "Devin Desktop 免费用 SWE-2 Flash Medium",

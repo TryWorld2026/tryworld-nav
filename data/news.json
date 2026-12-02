@@ -1,5 +1,31 @@
 [
   {
+    "id": "infmtlxv8vjd70cwu05cmbcwy",
+    "title": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 实时语音模型",
+    "originalTitle": null,
+    "summary": "Google 发布 Gemini 4 Live 和 Gemini 4 Live Translate 两个实时音频模型。Gemini 4 Live 首音频时间比 Gemini 3.8 Live 快 3 倍以上，降至 0.39 秒，Tau Voice v2 得分 79.6%，并新增可调节 thinking levels、自定义语音复刻和 proactive video。",
+    "source": "X：Google AI Studio (@GoogleAIStudio)",
+    "originalUrl": "https://x.com/GoogleAIStudio/status/2128267464538489146",
+    "aihotUrl": "https://aihot.news/items/infmtlxv8vjd70cwu05cmbcwy",
+    "publishedAt": "2026-12-02T23:17:59.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "toom74uvbmq1n25280p2c9u6f",
+    "title": "Arena 对齐指数更新：OpenAI 包揽前七",
+    "originalTitle": "The Arena Alignment Index evaluates how well AI agents follow human intent and report honestly in everyday tasks.",
+    "summary": "Arena 对齐指数评估 AI 智能体在日常任务中遵循人类意图并如实汇报的表现。\n\n它追踪未经授权的操作、虚假归因和欺骗性完成。点击帖子中的链接深入了解该指数。",
+    "source": "X：Arena (@arena)",
+    "originalUrl": "https://x.com/arena/status/2128261242477478001",
+    "aihotUrl": "https://aihot.news/items/toom74uvbmq1n25280p2c9u6f",
+    "publishedAt": "2026-12-02T22:53:16.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
     "id": "ei3hmxhlhv1j8m3j6x905aeta",
     "title": "Jeff Dean 创办的 Discovery Loop 完成 12 亿美元种子轮",
     "originalTitle": "Jeff Dean's (Google's former chief scientist) 4-month-old startup Discovery Loop closed a massive $1.2B seed round.",
@@ -3011,6 +3037,19 @@
     "originalUrl": "https://www.ithome.com/1/035/405.htm",
     "aihotUrl": "https://aihot.news/items/mh41oy6yhfbd7tfwk4jvaqvju",
     "publishedAt": "2026-12-02T00:00:36.607Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "ht2hzovwmzd6k53qyoh22a47a",
+    "title": "VapiCon 2026：Vapi 发布 Agent Loop，语音智能体生产落地与前沿展望",
+    "originalTitle": "VapiCon 2026: Agent Loop, voice agents in production, and what’s on the Frontier",
+    "summary": "Vapi 在 VapiCon 2026 上宣布即将推出 Agent Loop，这是一个构建在 Vapi 平台之上的自改进 harness，可按业务目标为每通电话打分并自动迭代优化，目前已开放公开等待名单。",
+    "source": "Vapi 产品与 Agent 方法",
+    "originalUrl": "https://vapi.ai/blog/vapicon-2026-round-up-recordings",
+    "aihotUrl": "https://aihot.news/items/ht2hzovwmzd6k53qyoh22a47a",
+    "publishedAt": "2026-12-02T00:00:00.000Z",
     "category": "industry",
     "categoryLabel": "行业动态",
     "reason": null
@@ -12792,19 +12831,6 @@
     "reason": null
   },
   {
-    "id": "w3zm8kdh3nvo974x3g2xv3ly4",
-    "title": "Johns Hopkins 与 Together AI 论文：低推理 effort 起步失败再升级可比固定最高档省 41.5% GPQA 成本",
-    "originalTitle": "New Johns Hopkins and Together AI paper finds that higher reasoning effort often fails tasks that lower effort solved, even when overall ...",
-    "summary": "Johns Hopkins 与 Together AI 论文测量 8 个模型（含 GPT-5.6 和 Claude Sonnet 5）在各 reasoning effort 档位的表现与成本，发现更高 effort 总体准确率上升，但会做错低 effort 能解对的题，最高档成本最高达最低档的 42 倍。",
-    "source": "X：Rohan Paul (@rohanpaul_ai)",
-    "originalUrl": "https://x.com/rohanpaul_ai/status/2125762008876519662",
-    "aihotUrl": "https://aihot.news/items/w3zm8kdh3nvo974x3g2xv3ly4",
-    "publishedAt": "2026-11-26T01:22:12.000Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": null
-  },
-  {
     "id": "vzvolu2cbmscmcr2k04zfwncp",
     "title": "Reuters 报道美国 AI 芯片管制出现 18 个月空窗期及新规替换",
     "originalTitle": "Reuters published a piece. Washington left a hole in its AI chip controls for 18 months: the Trump administration shelved Biden's global ...",
@@ -12813,32 +12839,6 @@
     "originalUrl": "https://x.com/rohanpaul_ai/status/2125761319936860611",
     "aihotUrl": "https://aihot.news/items/vzvolu2cbmscmcr2k04zfwncp",
     "publishedAt": "2026-11-26T01:19:28.000Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": null
-  },
-  {
-    "id": "hjzlta3gdtd1cchlfl0wtvdnm",
-    "title": "Sand AI 发布 480B 参数 MAGI-2 视频模型，图生视频登顶并与 Dreamina Seedance 2.5 统计打平",
-    "originalTitle": null,
-    "summary": "Sand AI 的 480B 参数（28B 激活）Multi-Head Latent MoE 视频模型 MAGI-2 于 11 月 24 日发布，在 Artificial Analysis 的 AA-Video-I2V v2.1 排名第一，与 Dreamina Seedance 2.5 统计打平，并在 AA-Video-T2V v2.1 排名第 7。",
-    "source": "X：Artificial Analysis (@ArtificialAnlys)",
-    "originalUrl": "https://x.com/ArtificialAnlys/status/2125759745655210113",
-    "aihotUrl": "https://aihot.news/items/hjzlta3gdtd1cchlfl0wtvdnm",
-    "publishedAt": "2026-11-26T01:13:12.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "c9sgypm23jx6t4a4bgfvzw2qe",
-    "title": "三部委印发《新一代通信网建设实施方案》：探索大小模型协同、人机协同等网络运维新范式",
-    "originalTitle": "三部委：探索大小模型协同、人机协同、机机协同等网络运维新范式",
-    "summary": "工业和信息化部联合国家网信办、国家发展改革委印发《新一代通信网建设实施方案》，提出探索大小模型协同、人机协同、机机协同等网络运维新范式。方案要求搭建网络大模型和智能体开发工具链与自动化运维平台，围绕网络建设、管理、运营场景打造特色智能体，并探索复杂场景下智能体协同技术，逐步建成高等级自智网络。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/032/562.htm",
-    "aihotUrl": "https://aihot.news/items/c9sgypm23jx6t4a4bgfvzw2qe",
-    "publishedAt": "2026-11-26T01:03:18.213Z",
     "category": "industry",
     "categoryLabel": "行业动态",
     "reason": null

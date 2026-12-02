@@ -51,7 +51,7 @@ node --test --test-name-pattern="汉堡菜单" tests/interaction.test.mjs   # �
 |---|---|---|---|---|
 | `data/nav.json` | `scripts/generate-nav.mjs` | 26 分类 / 5 推荐（href 构建期解析好）/ 9 标签 / 三类计数 | 5.3 KB（br 1.2 KB） | 页眉、移动抽屉、侧栏、搜索面板、页脚 |
 | `data/search-index.json` | `scripts/generate-search-index.mjs` | 2534 条 v2 紧凑 wire（分类/标签/关键词/平台都是共享字典 ID，平台用 bitmask，价格 0–4，更新时间 Unix 日序） | 268 KB（br 71.4 KB） | 命令面板、`/tools` 筛选、`/tools` 与分类页/集合页的卡片、资讯的「站内收录」chip |
-| `data/verdict-index.json` | `scripts/gen-verdict-index.mjs` | **485 条人工判断**的客户端版本：判断原文 + 名称/图标/分类/标签/价格档/平台/更新时间/目录序号 | 278 KB（br 约 46.7 KB） | 只有 `/decide` 与 `/favorites` 两条路由加载 |
+| `data/verdict-index.json` | `scripts/gen-verdict-index.mjs` | **508 条人工判断**的客户端版本：判断原文 + 名称/图标/分类/标签/价格档/平台/更新时间/目录序号 | 278 KB（br 约 46.7 KB） | 只有 `/decide` 与 `/favorites` 两条路由加载 |
 
 > 第三份是 2026-10-23 加的。判断原文住在 `src/lib/tool-verdicts.ts`（3000 行 TS 常量），
 > 客户端不能 import 它，也不能 import `@/lib/data`，所以只能生成一份 JSON。
@@ -116,7 +116,7 @@ node --test --test-name-pattern="汉堡菜单" tests/interaction.test.mjs   # �
 ### 「怎么选」判断数据（`src/lib/tool-verdicts.ts`）
 
 - **人工维护，不是抓取产物**。字段：`bestFor / notFor / diff / vs / price / confidence`。
-- 当前 **485 条 / 2534（19.1%）**，覆盖 26/26 分类的 rank 1–12。
+- 当前 **508 条 / 2534（20.0%）**，覆盖 26/26 分类的 rank 1–12。
 - 详情页的 `<ToolVerdict>` **不再「没有条目就整块不渲染」**（2026-10-22 改）：
   没有人工条目的页面降级成**「目录事实」版** —— 同类规模 + 免费占比 +
   同类里已有人工判断的 3 个（按 slug 哈希错开起点，否则 336 个图像类页面会
@@ -135,7 +135,7 @@ node --test --test-name-pattern="汉堡菜单" tests/interaction.test.mjs   # �
 > 2026-10-23 新增。它是这一站「为什么值得用」的落点，改动前先读
 > `work/product-thesis-2026-10-23.md` 与 `src/lib/decide.ts` 顶部注释。
 
-- **候选池只有 485 条有判断的工具**，页面上明说「2534 个里我们写了 485 个」。
+- **候选池只有 508 条有判断的工具**，页面上明说「2534 个里我们写了 508 个」。
   不要把其余没有判断的工具混进来 —— 那等于用目录顺序冒充判断。
 - 16 个任务（`DECIDE_TASKS`）各自映射到一个**真实分类 slug**，
   `tests/decide.test.mjs` 会校验 slug 存在。
