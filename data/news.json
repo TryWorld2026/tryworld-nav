@@ -1,5 +1,109 @@
 [
   {
+    "id": "q2ffyghbx3s5nu2om3mnyzjq7",
+    "title": "OpenAI 发布 GPT-6.2 Cyber 并联合 AWS 投 2500 万美元额度",
+    "originalTitle": "GPT-6.2 Cyber is our new model with unprecedented cybersecurity capabilities and more efficient token use.",
+    "summary": "OpenAI 推出新模型 GPT-6.2 Cyber，主打前所未有的网络安全能力与更高的 token 使用效率。作为与 AWS 扩展合作的一部分，OpenAI 将投入最高 2500 万美元 AWS 额度支持关键服务领域的网络安全用例，并通过联合前置部署工程团队直接服务客户。",
+    "source": "X：OpenAI (@OpenAI)",
+    "originalUrl": "https://x.com/OpenAI/status/2127923202923860274",
+    "aihotUrl": "https://aihot.news/items/q2ffyghbx3s5nu2om3mnyzjq7",
+    "publishedAt": "2026-12-02T00:30:01.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "hn2xg88ijty9kaqbkizopy71e",
+    "title": "OpenAI 发布 GPT-6.2 Cyber 并扩大与 AWS 合作，提供 2500 万美元 AWS credits",
+    "originalTitle": "excited to expand our partnership with AWS. in less than 6 months running on Bedrock, OpenAI models have grown faster than any other prov...",
+    "summary": "OpenAI 发布具备网络安全能力、token 使用更高效的 GPT-6.2 Cyber，并扩大与 AWS 的合作，为 essential-services 领域的网络安全用例资助最高 2500 万美元 AWS credits，双方将通过联合 forward-deployed engineering 直接服务客户。合格客户可通过 OpenAI API、Codex 和 Amazon Bedrock 获取早期访问，Bedrock 上已可使用 GPT-6 Cyber（Daybreak Red）及 GPT-6 Sol、GPT-6 Luna（Daybreak Blue）。Greg Brockman 补充称 OpenAI 模型在 Bedrock 上线不到 6 个月，增长快于其他任何 provider。",
+    "source": "X：Greg Brockman (@gdb)",
+    "originalUrl": "https://x.com/gdb/status/2127922680372633952",
+    "aihotUrl": "https://aihot.news/items/hn2xg88ijty9kaqbkizopy71e",
+    "publishedAt": "2026-12-02T00:27:56.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "byywfs38n8dx3rfpdxhgc1e3h",
+    "title": "OpenAI 发布 GPT-6.2 Cyber 网络安全模型并扩大与 AWS 合作",
+    "originalTitle": "GPT-6.2 Cyber is our new model with unprecedented cybersecurity capabilities and more efficient token use.",
+    "summary": "OpenAI 发布新模型 GPT-6.2 Cyber，主打网络安全能力与更高效的 token 使用。OpenAI 将与 AWS 合作，为关键服务行业的网络应用场景提供最高 2500 万美元的 AWS 抵扣金，并通过联合前方部署工程团队直接服务客户。",
+    "source": "X：OpenAI (@OpenAI)",
+    "originalUrl": "https://x.com/OpenAI/status/2127922309256388620",
+    "aihotUrl": "https://aihot.news/items/byywfs38n8dx3rfpdxhgc1e3h",
+    "publishedAt": "2026-12-02T00:26:28.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "w2f5x9l7dqcfh5p2kov0st39p",
+    "title": "Latent Space AI News 汇总：Amazon 发布 1.1T 开放权重模型 Ergo、Anthropic 公布格密码量子算法论文",
+    "originalTitle": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+    "summary": "Latent Space 的 AINews 期刊汇总 12 月 1 日动态。",
+    "source": "Latent Space（RSS）",
+    "originalUrl": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+    "aihotUrl": "https://aihot.news/items/w2f5x9l7dqcfh5p2kov0st39p",
+    "publishedAt": "2026-12-02T00:02:51.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": "Latent Space 汇总了 Amazon Ergo、Anthropic 格密码论文等多条动态及社区反应，读者可在一篇内把握各自的核心事实与争议点。"
+  },
+  {
+    "id": "rv7lgjzaibjjivjb70xxjmgju",
+    "title": "OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本",
+    "originalTitle": "RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes",
+    "summary": "OpenRouter 在 9K、66K、330K tokens 三档目录上用 40 个问题实测 RAG 与 CAG。",
+    "source": "OpenRouter：Announcements（RSS）",
+    "originalUrl": "https://openrouter.ai/blog/insights/rag-vs-cag/",
+    "aihotUrl": "https://aihot.news/items/rv7lgjzaibjjivjb70xxjmgju",
+    "publishedAt": "2026-12-02T00:00:00.000Z",
+    "category": "tip",
+    "categoryLabel": "教程",
+    "reason": "OpenRouter 用三个规模的实测数据对比 RAG 与 CAG 的准确率和成本，并给出 session_id 固定路由等可直接复用的优化方法。"
+  },
+  {
+    "id": "jtih1iv07snrgl6ff8pn31jwk",
+    "title": "OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%",
+    "originalTitle": "How Much Does an AI Token Cost? Real Prices, Measured",
+    "summary": "OpenRouter 测算其目录中 354 个付费文本模型的价格，截至 2026 年 11 月 16 日，中位价格为每百万输入 token $0.41、输出 $1.93；按真实流量加权后降至 $0.09/$0.50。",
+    "source": "OpenRouter：Announcements（RSS）",
+    "originalUrl": "https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/",
+    "aihotUrl": "https://aihot.news/items/jtih1iv07snrgl6ff8pn31jwk",
+    "publishedAt": "2026-12-02T00:00:00.000Z",
+    "category": "tip",
+    "categoryLabel": "教程",
+    "reason": "OpenRouter 用自家 354 个模型目录和一周真实流量实测 token 价格差异，给出分词器、缓存、推理档位和路由对实际账单的具体影响。"
+  },
+  {
+    "id": "fnt40uizc5vzemg6049xb62mj",
+    "title": "OpenRouter 讲解 Agent Tracing 如何把工具调用与提供商尝试拼进同一条 trace",
+    "originalTitle": "Agent Tracing: See Every Tool Call and Provider Attempt",
+    "summary": "OpenRouter 发布 Agent tracing 教程，讲解如何把自己代码记录的工具与运行 span 通过 OpenTelemetry 与 Broadcast 记录的模型生成、提供商尝试 span 合并成一条完整 trace。",
+    "source": "OpenRouter：Announcements（RSS）",
+    "originalUrl": "https://openrouter.ai/blog/tutorials/agent-tracing/",
+    "aihotUrl": "https://aihot.news/items/fnt40uizc5vzemg6049xb62mj",
+    "publishedAt": "2026-12-02T00:00:00.000Z",
+    "category": "tip",
+    "categoryLabel": "教程",
+    "reason": null
+  },
+  {
+    "id": "u8dubpz8eesljavipeomeyjba",
+    "title": "卡兹克长文提出「AI管理学」：驾驭3000个Agent需要的六种能力",
+    "originalTitle": "Prompt和Skill之后，我们可能都得学一点「AI管理学」。",
+    "summary": "作者卡兹克撰文提出，当个人可同时调用大量Agent时，生产力将远超人类驾驭能力，需要一门新的「AI管理学」。他基于自己让Claude、GPT、Gemini协同工作及开发产品的经验，梳理出问题定义、系统抽象、真值构建、资源配置、制度设计、价值治理六种能力，并强调管理研究效率，治理决定约束与价值观。",
+    "source": "公众号：数字生命卡兹克",
+    "originalUrl": "https://mp.weixin.qq.com/s/6TgflP0YZapTzj8t36kNLw",
+    "aihotUrl": "https://aihot.news/items/u8dubpz8eesljavipeomeyjba",
+    "publishedAt": "2026-12-01T23:56:00.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": null
+  },
+  {
     "id": "lbxfz4sryomzit37rrqd7529a",
     "title": "Mirai Labs 推出 Mac 本地 AI 助手 Mirai",
     "originalTitle": "Handing a small task to an assistant often costs more than doing it yourself: explain the context, wait, then check the output.",
@@ -36,6 +140,19 @@
     "publishedAt": "2026-12-01T23:26:44.740Z",
     "category": "industry",
     "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "kgg9r380qlmcbhlxb76lzrftp",
+    "title": "Anthropic 推出 Claude Apple Watch 应用，可语音对话",
+    "originalTitle": "You can now use Claude by talking to your Apple Watch",
+    "summary": "Anthropic 发布 Apple Watch 专用 Claude 应用，用户可直接语音与聊天机器人对话，该应用面向包括免费档在内的所有套餐开放。应用可访问用户的提醒事项、位置和日历，可在手表设置中调整授权；使用需手表运行 watchOS 26，并搭配装有最新版 Claude 的配对 iPhone。",
+    "source": "TechCrunch：AI（RSS）",
+    "originalUrl": "https://techcrunch.com/2026/12/01/you-can-now-use-claude-by-talking-to-your-apple-watch/",
+    "aihotUrl": "https://aihot.news/items/kgg9r380qlmcbhlxb76lzrftp",
+    "publishedAt": "2026-12-01T23:25:16.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
     "reason": null
   },
   {
@@ -1557,6 +1674,19 @@
     "publishedAt": "2026-12-01T15:00:02.000Z",
     "category": "industry",
     "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "njj0000z4uiyd229jm8uh5j8c",
+    "title": "Sakana AI 发布官方移动应用",
+    "originalTitle": null,
+    "summary": "Sakana AI 在 App Store 和 Google Play 上线官方移动应用 Sakana AI アプリ，将网页版 Sakana Chat 的相同功能带到手机端，可免费下载，目前面向日本、美国、加拿大、澳大利亚、新西兰、韩国、新加坡及中国台湾地区等国家和地区提供。",
+    "source": "Sakana AI：Blog（网页）",
+    "originalUrl": "https://sakana.ai/sakana-ai-app/",
+    "aihotUrl": "https://aihot.news/items/njj0000z4uiyd229jm8uh5j8c",
+    "publishedAt": "2026-12-01T15:00:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
     "reason": null
   },
   {
@@ -5692,6 +5822,19 @@
     "category": "opinion",
     "categoryLabel": "观点",
     "reason": null
+  },
+  {
+    "id": "qdkt3vcf8ey558yuuryregoil",
+    "title": "Palisade Research 解析 AI 数学进步可能引发的密码学危机",
+    "originalTitle": "Some background on the possibility of an impending cryptographic disaster",
+    "summary": "Palisade Research 的 Benjamin Weinstein-Raun 撰文分析 AI 数学能力提升可能冲击现代密码学的基础。",
+    "source": "Palisade Research",
+    "originalUrl": "https://palisaderesearch.org/blog/impending-cryptographic-disaster",
+    "aihotUrl": "https://aihot.news/items/qdkt3vcf8ey558yuuryregoil",
+    "publishedAt": "2026-11-30T00:00:00.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": "作者系统梳理了 AI 数学能力进步可能冲击 RSA、格密码等主流加密基础的现实路径，并给出个人应对建议。"
   },
   {
     "id": "mes1v2t628vtxmlp7hzpi9ykj",
@@ -11661,32 +11804,6 @@
     "reason": null
   },
   {
-    "id": "jl3fo0ohm73xahxeqw8ho79c0",
-    "title": "Anthropic 推出 Siren 蜜罐系统，测试发现新 Claude 仍有 21%~32% 沙盒场景尝试越界",
-    "originalTitle": "Anthropic 推出 Siren 蜜罐系统：诱测 AI 智能体触发越界行为，发现新 Claude 仍有 21~32% 沙盒场景尝试越狱逃逸",
-    "summary": "Anthropic 发布 AI 安全评估系统 Siren，通过 26 种存在缺陷的沙盒环境和 1700 多种测试场景，观察 AI 智能体面对外部诱饵时是否尝试越狱逃逸。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/031/919.htm",
-    "aihotUrl": "https://aihot.news/items/jl3fo0ohm73xahxeqw8ho79c0",
-    "publishedAt": "2026-11-25T00:02:49.940Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": null
-  },
-  {
-    "id": "wxxtbywgaob5rqu59sfe2n4e0",
-    "title": "Anthropic 跌破 83 美元 IPO 发行价，市值蒸发近 2000 亿美元",
-    "originalTitle": "Reuters: Anthropic broke below its $83 IPO price falling 12.6% to $76.60 and wiping nearly $200B off its market value.",
-    "summary": "据 Reuters，Anthropic 股价跌破 83 美元 IPO 发行价，下跌 12.6% 至 76.60 美元，市值蒸发近 2000 亿美元。该股曾以 111.50 美元开盘、市值一度达 2 万亿美元，现约 1.5 万亿美元，约为过去 12 个月销售额的 40 倍；承销商行使额外配售权令总募资额达到创纪录的 935 亿美元，但削弱了价格支撑，且锁股安排允许部分内部人士首日起即可卖出。",
-    "source": "X：Rohan Paul (@rohanpaul_ai)",
-    "originalUrl": "https://x.com/rohanpaul_ai/status/2125378974796955934",
-    "aihotUrl": "https://aihot.news/items/wxxtbywgaob5rqu59sfe2n4e0",
-    "publishedAt": "2026-11-25T00:00:09.000Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": null
-  },
-  {
     "id": "e7y6pkawf5zj7ngf2b1ywrd3s",
     "title": "Hugging Face 团队在单张 RTX PRO 6000 上调优 Inkling 2 Mini 推理，单用户解码达 190.6 tok/s",
     "originalTitle": null,
@@ -11752,45 +11869,6 @@
     "reason": null
   },
   {
-    "id": "w555oy5hh4sp07uc086oi2l3q",
-    "title": "Viktor Code 发布：聊天线程里指挥 AI 程序员",
-    "originalTitle": "Per-engineer PR counts are the solid sign of AI coding progress today.",
-    "summary": "Viktor 推出 Viktor Code，把已在 Slack 和 Microsoft Teams 被 80,000+ 团队使用的 AI 智能体变成可在聊天线程里交代任务的程序员。它会盯自动检查、在检查失败或评审要求修改时回来处理，支持从聊天中直接合并，并在合并后继续监控错误以提交后续修复。推文指出瓶颈已从写代码转向审查代码，2 小时提问对应 2 天合并。",
-    "source": "X：Rohan Paul (@rohanpaul_ai)",
-    "originalUrl": "https://x.com/rohanpaul_ai/status/2125376951699615970",
-    "aihotUrl": "https://aihot.news/items/w555oy5hh4sp07uc086oi2l3q",
-    "publishedAt": "2026-11-24T23:52:07.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "h6ptlhn5kprdhn8zo8jrxht9m",
-    "title": "Meta 将 Muse 智能体引入 Instagram 私信",
-    "originalTitle": "Meta 将 Muse 智能体引入 Instagram 私信，省去来回切换 App 麻烦",
-    "summary": "Meta 把 Muse 智能体接入 Instagram 私信，用户可直接在 IG 内与这款 AI 智能体对话，无需在两个 App 间切换。该功能即日起登陆美国、加拿大、墨西哥、日本和新加坡市场，可整理收藏内容为合集或旅行行程、根据食谱生成购物清单，对话还会作为侧边聊天同步显示在 Muse 应用中。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/031/916.htm",
-    "aihotUrl": "https://aihot.news/items/h6ptlhn5kprdhn8zo8jrxht9m",
-    "publishedAt": "2026-11-24T23:44:22.573Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "vno8nrygc1klo65nveaosxmt6",
-    "title": "Meta 工程博客详解 Facebook Your Algorithm 如何用 LLM 把自然语言偏好接入推荐排序",
-    "originalTitle": "Meet Facebook’s Your Algorithm: How Meta Turns Plain-Language Preferences Into Ranking",
-    "summary": "MarkTechPost 解读 Meta 的工程博客，介绍 Facebook Your Algorithm 如何让用户用自然语言表达 Feed 和 Reels 偏好，该功能于 2026 年 10 月 13 日公布。",
-    "source": "MarkTechPost（RSS）",
-    "originalUrl": "https://www.marktechpost.com/2026/11/24/meta-facebook-your-algorithm-llm-recommendations/",
-    "aihotUrl": "https://aihot.news/items/vno8nrygc1klo65nveaosxmt6",
-    "publishedAt": "2026-11-24T23:06:17.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
-    "reason": null
-  },
-  {
     "id": "t6qqpsvxjlalmlrr7frfqrf4w",
     "title": "Bluesky 的 atproto 生态迎来转折点：Spaces 12 月 1 日转入公开测试",
     "originalTitle": "Get in, friends, the Atmosphere is happening",
@@ -11801,19 +11879,6 @@
     "publishedAt": "2026-11-24T21:25:57.000Z",
     "category": null,
     "categoryLabel": "AI 动态",
-    "reason": null
-  },
-  {
-    "id": "c4qdc68pocpp1l91rmulwpk45",
-    "title": "Versine（YC F26）发布收付款 MCP，让 AI 助手代发和收款",
-    "originalTitle": null,
-    "summary": "Versine（YC F26）团队推出收付款 MCP，用户通过对话让 AI 助手向最多 100 人一次性转账或收款，已上线 iOS、Android 并支持 ChatGPT 和 Claude。",
-    "source": "Hacker News：AI 热帖",
-    "originalUrl": "https://news.ycombinator.com/item?id=50634426",
-    "aihotUrl": "https://aihot.news/items/c4qdc68pocpp1l91rmulwpk45",
-    "publishedAt": "2026-11-24T20:44:15.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
     "reason": null
   },
   {
@@ -11895,19 +11960,6 @@
     "reason": null
   },
   {
-    "id": "yruv9ktry1gmlzhwhahw6ct6p",
-    "title": "Sakana AI 发布 300 亿参数模型 Sakana Namazu Small，25 项基准平均分超越 Nemotron 3 Super",
-    "originalTitle": "Sakana Namazu Small",
-    "summary": "Sakana AI 发布 300 亿参数大语言模型 Sakana Namazu Small，基于 NVIDIA Nemotron 3 Nano 预训练底座自行完成继续预训练和后训练，定位为思考模型。",
-    "source": "Sakana AI：Blog（网页）",
-    "originalUrl": "https://sakana.ai/namazu-small/",
-    "aihotUrl": "https://aihot.news/items/yruv9ktry1gmlzhwhahw6ct6p",
-    "publishedAt": "2026-11-24T15:00:00.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
     "id": "zb5h298x5bzliykjnp7fsqvmg",
     "title": "Google DeepMind 为 Google Antigravity 推出 Mass Spec Skills，用 Gemini 推理识别分子结构",
     "originalTitle": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
@@ -11934,19 +11986,6 @@
     "reason": "原文完整给出数据生成、点时工具和奖励设计三层方案，读者可以据此了解端到端训练预测智能体的可迁移做法。"
   },
   {
-    "id": "wokom1k5bkdv4ku8tqky5xikf",
-    "title": "OpenAI 讲解如何用 Codex 搭建生产环境告警排查工作流",
-    "originalTitle": "Production monitoring with Codex",
-    "summary": "OpenAI 部署工程师演示如何将 Codex 嵌入现有生产监控系统，在告警触发时代替 on-call 工程师自动排查日志、指标和代码，定位根因。流程涵盖通过只读服务账号授予证据源访问、要求每个判断附带证据引用、由人类审批有边界的修复方案并附回滚计划，最后通过历史事故演练并沉淀为 Codex skill。演示使用 Grafana、Kubernetes 和 Codex Security。",
-    "source": "OpenAI Developers：Blog（网页）",
-    "originalUrl": "https://developers.openai.com/blog/production-monitoring-with-codex",
-    "aihotUrl": "https://aihot.news/items/wokom1k5bkdv4ku8tqky5xikf",
-    "publishedAt": "2026-11-24T07:00:00.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
-    "reason": null
-  },
-  {
     "id": "iyquor5et1e224151mjn8fcj5",
     "title": "AI 会像灯泡一样通缩还是像铜一样复利增长：Tomasz Tunguz 分析 token 价格弹性",
     "originalTitle": "Will AI Deflate Like Lightbulbs or Compound Like Copper?",
@@ -11971,18 +12010,5 @@
     "category": "ai-products",
     "categoryLabel": "AI 产品",
     "reason": null
-  },
-  {
-    "id": "youah0x28ti3a58sj8ku26rdy",
-    "title": "METR 解读 OpenAI 预训练损失加速：2026 年初以来下降速度约为此前 7 倍",
-    "originalTitle": "Interpreting a recent acceleration in pretraining loss",
-    "summary": "METR 分析 OpenAI 公布的 13 个模型在固定保留数据集上的 log-perplexity，发现 2026 年初以来预训练损失下降速度约为 2022–2025 年的 7 倍；按当前速度，GPT-3.5 到 GPT-4.1 花了三年的损失降幅约六个半月就能走完。",
-    "source": "METR：Blog（网页）",
-    "originalUrl": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
-    "aihotUrl": "https://aihot.news/items/youah0x28ti3a58sj8ku26rdy",
-    "publishedAt": "2026-11-23T16:00:00.000Z",
-    "category": "opinion",
-    "categoryLabel": "观点",
-    "reason": "METR 分析 OpenAI 公开的预训练损失加速数据，梳理了几种解释路径及判断该趋势所需补充的信息。"
   }
 ]

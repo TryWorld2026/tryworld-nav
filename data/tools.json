@@ -47864,5 +47864,345 @@
       }
     ],
     "link": "/tools/pilex"
+  },
+  {
+    "id": "abc3e74a5710ab",
+    "slug": "bizpeel",
+    "name": "BizPeel",
+    "description": "AI 竞品调研与商业分析工具",
+    "icon": "/assets/icons/bizpeel.png",
+    "image": "/assets/shots/bizpeel.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "lidu041ybv9uo03",
+        "slug": "ai-data-analysis",
+        "name": "AI数据分析",
+        "icon": "chart-area",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/bizpeel"
+  },
+  {
+    "id": "abc04b69ab4360",
+    "slug": "sealreply",
+    "name": "SealReply",
+    "description": "免费的网站在线客服系统",
+    "icon": "/assets/icons/sealreply.png",
+    "image": "/assets/shots/sealreply.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "q88g4vyu09lq49k",
+        "slug": "ai-customer-support",
+        "name": "AI客服系统",
+        "icon": "headset",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/sealreply"
+  },
+  {
+    "id": "ab9ba4d4171c4e",
+    "slug": "wanaka-studio",
+    "name": "Wanaka Studio",
+    "description": "Wanaka 推出的 AI 原生游戏引擎",
+    "icon": "/assets/icons/wanaka-studio.png",
+    "image": "/assets/shots/wanaka-studio.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "abqoeff827632cq",
+        "slug": "ai-coding",
+        "name": "AI代码编程",
+        "icon": "square-terminal",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/wanaka-studio"
+  },
+  {
+    "id": "abb9d1f5a3e996",
+    "slug": "aigrow",
+    "name": "PatX知小寻",
+    "description": "AI 原生专利智能体",
+    "icon": "/assets/icons/aigrow.png",
+    "image": "/assets/shots/aigrow.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "6ky1wvid6179gxp",
+        "slug": "ai-lawer-tools",
+        "name": "AI法律助手",
+        "icon": "scale",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/aigrow"
+  },
+  {
+    "id": "abb15d95edf3e8",
+    "slug": "capafy",
+    "name": "Capafy",
+    "description": "面向 AI Agent 的技能市场平台",
+    "icon": "/assets/icons/capafy.png",
+    "image": "/assets/shots/capafy.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "30vv02cxnnx6iey",
+        "slug": "ai-agents",
+        "name": "AI智能体",
+        "icon": "brain-circuit",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/capafy"
+  },
+  {
+    "id": "ab32673d5d20e3",
+    "slug": "quady3d",
+    "name": "Quady3D",
+    "description": "一站式 AI 3D 创作平台",
+    "icon": "/assets/icons/quady3d.png",
+    "image": "/assets/shots/quady3d.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/quady3d"
+  },
+  {
+    "id": "ab0727ef96d562",
+    "slug": "rena",
+    "name": "Rena览财",
+    "description": "腾讯推出的个人股票分析 Agent",
+    "icon": "/assets/icons/rena.png",
+    "image": "/assets/shots/rena.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "605zwl61375cf86",
+        "slug": "ai-finance-tools",
+        "name": "AI金融投资",
+        "icon": "badge-japanese-yen",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/rena"
+  },
+  {
+    "id": "ab6d9a3c928717",
+    "slug": "larkagent",
+    "name": "百雀智能",
+    "description": "AI 外贸获客服务",
+    "icon": "/assets/icons/larkagent.png",
+    "image": "/assets/shots/larkagent.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "21rjek9p86mn4v7",
+        "slug": "ai-marketing-sales",
+        "name": "AI营销推广",
+        "icon": "megaphone",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/larkagent"
+  },
+  {
+    "id": "abb21e103a09de",
+    "slug": "eazo",
+    "name": "Eazo",
+    "description": "AI App 生成平台",
+    "icon": "/assets/icons/eazo.png",
+    "image": "/assets/shots/eazo.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "abqoeff827632cq",
+        "slug": "ai-coding",
+        "name": "AI代码编程",
+        "icon": "square-terminal",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/eazo"
+  },
+  {
+    "id": "ab2638c2bb95eb",
+    "slug": "lovepsai",
+    "name": "改稿鸦",
+    "description": "免费 AI 辅助图片编辑器",
+    "icon": "/assets/icons/lovepsai.png",
+    "image": "/assets/shots/lovepsai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/lovepsai"
+  },
+  {
+    "id": "abb586a7073efb",
+    "slug": "lightvela",
+    "name": "LightVela",
+    "description": "腾讯推出的云端 AI Agent 托管平台",
+    "icon": "/assets/icons/lightvela.png",
+    "image": "/assets/shots/lightvela.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "e4zlcr926zg947v",
+        "slug": "ai-cloud-platforms",
+        "name": "AI算力平台",
+        "icon": "cpu",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/lightvela"
+  },
+  {
+    "id": "ab2c69e1f8cb2b",
+    "slug": "miaoxiang",
+    "name": "妙响",
+    "description": "汽水音乐旗下 AI 音乐创作发行平台",
+    "icon": "/assets/icons/miaoxiang.png",
+    "image": "/assets/shots/miaoxiang.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "78xx9xbc9zg1464",
+        "slug": "ai-audio-music",
+        "name": "AI音频/音乐",
+        "icon": "audio-waveform",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/miaoxiang"
+  },
+  {
+    "id": "ab4842ff6f9b95",
+    "slug": "sci-draw",
+    "name": "SciDraw AI",
+    "description": "AI 科研绘图平台",
+    "icon": "/assets/icons/sci-draw.png",
+    "image": "/assets/shots/sci-draw.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "853hglzbha6dxb4",
+        "slug": "ai-academic-tools",
+        "name": "AI学术研究",
+        "icon": "graduation-cap",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/sci-draw"
+  },
+  {
+    "id": "ab0dfc9244fce0",
+    "slug": "motiofy",
+    "name": "Motiofy",
+    "description": "一站式 AI 图生视频工作台",
+    "icon": "/assets/icons/motiofy.png",
+    "image": "/assets/shots/motiofy.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "n039af5rfj00581",
+        "slug": "ai-video-animation",
+        "name": "AI视频/动画",
+        "icon": "clapperboard",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/motiofy"
+  },
+  {
+    "id": "ab0ca4eeaf525f",
+    "slug": "wenduoduo",
+    "name": "文朵朵AI办公",
+    "description": "用聊天完成 PPT/表格/文档",
+    "icon": "/assets/icons/wenduoduo.png",
+    "image": "/assets/shots/wenduoduo.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "8vrbi328a85enh8",
+        "slug": "ai-document-tools",
+        "name": "AI文档办公",
+        "icon": "scroll-text",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/wenduoduo"
+  },
+  {
+    "id": "abb676eace19d2",
+    "slug": "selecttranslate",
+    "name": "精挑翻译",
+    "description": "免费的 AI 双语网页翻译插件",
+    "icon": "/assets/icons/selecttranslate.png",
+    "image": "/assets/shots/selecttranslate.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "l64c696nrrn2wxu",
+        "slug": "ai-translation-tools",
+        "name": "AI翻译",
+        "icon": "languages",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/selecttranslate"
+  },
+  {
+    "id": "abe9da10ccf57d",
+    "slug": "danqingmiaobi",
+    "name": "丹青妙笔",
+    "description": "面向体制内的 AI 公文写作工具",
+    "icon": "/assets/icons/danqingmiaobi.png",
+    "image": "/assets/shots/danqingmiaobi.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tj3fkq6bv99cd74",
+        "slug": "ai-writing",
+        "name": "AI写作",
+        "icon": "pen-tool",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/danqingmiaobi"
   }
 ]

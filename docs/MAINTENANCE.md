@@ -41,6 +41,45 @@
    - 合并后必跑 `npm run gen:all`，否则 `gen:check` 会红。
 4. **内容**：补 1–2 条判断，优先“搜索量高但零结果”的工具。
 
+### 2.1 用 ai-bot.cn 补充目录（人工审核，按批入库）
+
+定位是“发现源 + 事实源”，不是复制源。四条纪律：
+
+1. **不整段复制**：描述自己写，短句标签可以留，长描述一律重写；
+2. **截图去官网抓**：`work/capture-pilot.mjs` 用 Playwright 打开官网截图并取 logo，
+   不用 ai-bot 的图片（避免版权与二次转载）；
+3. **价格/平台不猜**：只有落地页明确写“免费 / 定价 / App Store”才填，
+   没有就留空，页面不显示价格胶囊；
+4. **不自动判停运**：状态只写 `active`，死链交给外链巡检的人工流程。
+
+一批 16–18 个的流程（2026-12-02 已跑完三批，共 49 个）：
+
+```bash
+# 1. 从已解析的审核结果里排除已入库的，得到候选
+node -e "..."            # 见 work/ai-bot-remaining.json 的生成方式
+# 2. 写 work/pilotN-selection.json（slug/name/sourceUrl/officialUrl/categorySlug/description/pricing）
+# 3. 抓官网截图与文本
+$env:PILOT_SELECTION='work/pilotN-selection.json'
+$env:PILOT_MEDIA_DIR='work/pilotN-media'
+$env:PILOT_CAPTURE='work/pilotN-capture.json'
+node work/capture-pilot.mjs
+# 4. dry-run 审阅
+$env:PILOT_SELECTION='work/pilotN-valid.json'; $env:PILOT_CAPTURE='work/pilotN-capture.json'
+node work/insert-ai-bot-pilot.mjs
+# 5. 确认后入库并重算生成物
+node work/insert-ai-bot-pilot.mjs --apply
+npm run gen:all; npm run gen:thumbs; npm run media:check
+```
+
+坑：
+
+- ai-bot 连续抓 1,000 次左右会被限流（`UND_ERR_SOCKET`），只用手上已解析的
+  `work/ai-bot-audit.json`，不要重新高频抓；
+- `*.cgref.cn` 的 `/s/xxxx` 是分享短链，去掉路径后根域会 404（熊猫简历、二狗PPT
+  就是这样被刷掉的），入库前必须看截图响应码；
+- 入库脚本默认从 `work/ai-bot-audit.json` 取 `modified` 作为 `updated`，
+  不要用当天日期冒充“更新”。
+
 ## 3. 每月（半天）
 
 - 头部 100 个工具的新鲜度轮换：用 `work/stale-tools-queue.md` 或搜索日志排序；
