@@ -71,36 +71,22 @@ function thumbPath(src: string, kind: 'icons' | 'shots', suffix: string): string
 }
 
 /**
- * 图标候选：88w 的 webp + 原图。
+ * 图标候选：176w 一档缩略图。
  *
- * `sizes="44px"` 对应卡片里 44×44 的盒子，DPR 2 要 88px —— 正好落在 webp 上，
- * 所以 Retina 也吃缩略图。原图只作为 3x 以上的候选，因此**矢量图标不进
- * srcSet**：SVG 没有固有像素宽度，`w` 描符对它没有意义，而矢量本身也没有
- * 「缩到 88px 省流量」这回事。
- */
-/**
- * 图标候选：88w + 176w 两档缩略图。
+ * 卡片里的盒子是 44 CSS px，DPR1–4 需要 44–176 device px，176w 全覆盖。
+ * 2026-12-02 起不再生成 88w：它只省约 1.4 KB/张，却让部署多 2,534 个文件
+ * （Workers 静态资源上限 20,000）。176w 平均 2.78 KB，代价可以接受。
  *
- * 为什么需要 88w **和** 176w 两档：卡片里的盒子是 44 CSS px，DPR1/2 要
- * 44/88 device px，88w 够；**DPR3 的手机要 132px**，88w 不够，浏览器就会在
- * 88w 与「原图 176w」之间挑后者 —— 实测 DPR3 下 390 宽的首页，10 张可见图标
- * 全部退回原图（48 KB，缩略图只要 8 KB），而 icons/ 里最大一张原图 1.25 MB。
- * 176w 把 DPR4 也盖住（44×4），两档合计每个图标约 4 KB。
+ * 原图**刻意不进候选**：176w 已经覆盖到 DPR4，多留一条原图只会给浏览器
+ * 多一个「挑到 1.25 MB」的机会。
  *
- * 原图**刻意不进候选**：这两档已经把 DPR1–4 全覆盖，多留一条原图只会给浏览器
- * 多一个「挑到 1.25 MB」的机会，而没有任何画质收益（44px 的盒子里看不出
- * 176px 与 1024px 的差别）。`src` 属性仍然指向原图，那是清单关闭时的出口。
- *
- * **矢量图标不进来**：SVG 没有固有像素宽度，`w` 描符对它没有意义，而矢量
- * 本身也没有「缩小省流量」这回事。
+ * **矢量图标不进来**：SVG 没有固有像素宽度，`w` 描符对它没有意义。
  */
 export function iconSrcSet(src: string): string | undefined {
   if (!HAS_ICON_THUMBS || !src) return undefined;
   if (/\.svg$/i.test(src)) return undefined;
-  const thumb = thumbPath(src, 'icons', '.webp');
   const big = thumbPath(src, 'icons', '-176.webp');
-  if (!thumb || !big) return undefined;
-  return `${thumb} 88w, ${big} 176w`;
+  return big ? `${big} 176w` : undefined;
 }
 
 /**

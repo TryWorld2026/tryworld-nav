@@ -19,12 +19,10 @@
  *
  * 输出的**命名规则必须与页面侧一致**（`thumbPath()` 在 tool-card.tsx）：
  *
- *   /assets/icons/{slug}.{png,jpg,jpeg,webp,avif,svg} → /assets/thumbs/icons/{slug}.webp      (88w)
- *                                                     → /assets/thumbs/icons/{slug}-176.webp  (176w)
+ *   /assets/icons/{slug}.{png,jpg,jpeg,webp,avif,svg} → /assets/thumbs/icons/{slug}-176.webp  (176w)
  *   /assets/shots/{slug}.{…}                          → /assets/thumbs/shots/{slug}-800.webp  (800w)
  *
- * 图标两档的原因见下面 `ICON_SIZES` 的注释 —— 一句话：DPR3 手机上 88w 不够用，
- * 浏览器会去拿原图，而 icons/ 里最大一张 1.25 MB。
+ * 图标只留 176w 一档：DPR1–4 都覆盖，且比「88w + 176w」少 2,534 个部署文件。
  *
  * 三个约定值得记下来：
  *
@@ -45,7 +43,7 @@
  * 会让页面把 srcSet 指向不存在的文件，所以它不碰清单 —— 页面侧看到清单为 0
  * 就不输出 srcSet，自然退回原图。
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
@@ -65,18 +63,14 @@ const FORCE = argv.includes('--force');
 const CONCURRENCY = 8;
 
 /**
- * 图标要两档，不是一档。
+ * 图标只做 176w 一档。
  *
- * 卡片里的图标盒子是 44 CSS px。DPR1/2 需要 44/88 device px，88w 的缩略图正好
- * 够；但 **DPR3 的手机要 132px**，88w 不够，浏览器会在 88w 与「原图 176w」
- * 之间挑后者 —— 实测 DPR3 下 390 宽的首页，10 张可见图标全部退回原图
- * （48 KB vs 缩略图 8 KB），而 icons/ 里最大一张原图 1.25 MB，那是几十倍的差距。
- *
- * 176w 一档把 DPR4 也覆盖住（44×4=176）。代价量过：88w 平均 1.36 KB、176w 平均
- * 2.78 KB，全站 2082 个合计 2.8 MB → 5.7 MB。多出来的 2.9 MB 是**部署体积**，
- * 不是用户流量 —— 每张卡片实际只会下载其中一档。
+ * 卡片里的图标盒子是 44 CSS px：DPR1/2 要 44/88，DPR3/4 要 132/176。留 176w
+ * 一档就能覆盖到 DPR4，DPR1/2 用同一张也只是多解码几 KB —— 实测 176w 平均
+ * 2.78 KB。2026-12-02 起删掉 88w：它只省约 1.4 KB/张，却让部署多 2,534 个
+ * 文件，而 Cloudflare Workers 的静态资源上限是 20,000 个文件。
  */
-const ICON_SIZES = [88, 176];
+const ICON_WIDTHS = [176];
 const ICON_QUALITY = 80;
 
 /**
@@ -152,11 +146,10 @@ async function makeIcons() {
 
   await pool(entries, async ([slug, file]) => {
     const src = join(ICONS, file);
-    // 一档一个文件：`{slug}.webp`（88w）与 `{slug}-176.webp`（176w）。
-    // 两个都要判断新旧 —— 只看 88w 的话，加了 176w 之后已生成的条目会被整批跳过。
-    const targets = ICON_SIZES.map((size) => ({
+    // 一档一个文件：`{slug}-{width}.webp`。88w 已于 2026-12-02 停用。
+    const targets = ICON_WIDTHS.map((size) => ({
       size,
-      out: join(dir, size === ICON_SIZES[0] ? `${slug}.webp` : `${slug}-${size}.webp`),
+      out: join(dir, `${slug}-${size}.webp`),
     }));
     const todo = targets.filter((t) => !isFresh(t.out, src));
     if (todo.length === 0) {
@@ -249,14 +242,9 @@ function writeManifest() {
   const iconDir = join(THUMBS, 'icons');
   const shotDir = join(THUMBS, 'shots');
 
-  // 图标按**放大档**清点，再要求基础档存在。反过来数不行：`veo-3` 这个 slug
-  // 让「基础档文件名以 -数字 结尾」这个判据失效（`veo-3.webp` 会被误当成
-  // `veo-3-176.webp` 的编号档），而 `-176` 后缀只会由本脚本产生，没有歧义。
+  // 图标只有 176w 一档，数 `-176.webp` 就是 slug 数。
   const icons = existsSync(iconDir)
-    ? readdirSync(iconDir).filter((f) => {
-        if (!f.endsWith(`-${ICON_SIZES[1]}.webp`)) return false;
-        return existsSync(join(iconDir, f.replace(new RegExp(`-${ICON_SIZES[1]}\\.webp$`), '.webp')));
-      }).length
+    ? readdirSync(iconDir).filter((f) => f.endsWith(`-${ICON_WIDTHS[0]}.webp`)).length
     : 0;
 
   // 截图只有 800w 一档，数全部 webp 就是 slug 数。
@@ -266,15 +254,38 @@ function writeManifest() {
   console.log(`  清单 src/thumbs.json → {"icons":${icons},"shots":${shots}}`);
 }
 
+/**
+ * 清掉已停用的 88w 图标缩略图（`{slug}.webp` / `{slug}-88.webp`）。
+ *
+ * 老版本给每个图标生成两档，部署因此多出 2,534 个文件；Cloudflare Workers
+ * 静态资源上限 20,000 个，先从这里腾空间。只删不是当前档位的 webp，原图不受影响。
+ */
+function pruneLegacyIconThumbs() {
+  const dir = join(THUMBS, 'icons');
+  if (!existsSync(dir)) return 0;
+  let removed = 0;
+  for (const f of readdirSync(dir)) {
+    if (!f.endsWith('.webp')) continue;
+    if (f.endsWith(`-${ICON_WIDTHS[0]}.webp`)) continue;
+    unlinkSync(join(dir, f));
+    removed += 1;
+  }
+  return removed;
+}
+
 const started = Date.now();
 console.log(
-  `缩略图${LIMIT ? `（--limit ${LIMIT} 验证模式）` : ''}: 图标 ${ICON_SIZES.join('/')}px q${ICON_QUALITY} / 截图 ${SHOT_WIDTH}w q${SHOT_QUALITY}`,
+  `缩略图${LIMIT ? `（--limit ${LIMIT} 验证模式）` : ''}: 图标 ${ICON_WIDTHS.join('/')}px q${ICON_QUALITY} / 截图 ${SHOT_WIDTH}w q${SHOT_QUALITY}`,
 );
 
 const icons = await makeIcons();
 report('icons', icons);
 const shots = await makeShots();
 report('shots', shots);
+if (!LIMIT) {
+  const removed = pruneLegacyIconThumbs();
+  if (removed) console.log(`  清理旧 88w 图标缩略图 ${removed} 个`);
+}
 
 if (LIMIT) {
   console.log('  --limit 模式不写 src/thumbs.json（清单保持关闭，页面不会引用残缺集合）');
