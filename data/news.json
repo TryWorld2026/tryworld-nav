@@ -1,5 +1,31 @@
 [
   {
+    "id": "jnelbiem0ips1h0mw3t5lu7sa",
+    "title": "OpenRouter 介绍 GLM 5.4 新增图像与视频输入能力",
+    "originalTitle": "@Zai_org GLM 5.4 also takes image and video input. GLM 5.3 was text only.",
+    "summary": "OpenRouter 表示智谱 GLM 5.4 支持图像和视频输入，而 GLM 5.3 仅支持文本。文中称 Z.ai 在编码和视觉方面均有提升，可编写代码生成和编辑视频、构建完整游戏，并处理 3D 建模与机械设计，模型已在 openrouter.ai/z-ai/glm-5.4 上线。",
+    "source": "X：OpenRouter (@OpenRouter)",
+    "originalUrl": "https://x.com/OpenRouter/status/2127999644949229700",
+    "aihotUrl": "https://aihot.news/items/jnelbiem0ips1h0mw3t5lu7sa",
+    "publishedAt": "2026-12-02T05:33:46.000Z",
+    "category": "ai-models",
+    "categoryLabel": "AI 模型",
+    "reason": null
+  },
+  {
+    "id": "t7eheikwqqtiujdmozlfgzrvd",
+    "title": "Bloomberg 报道黄仁勋宣誓承认部分 Nvidia AI 芯片流入中国",
+    "originalTitle": "Bloomberg just reported that Jensen Huang said under oath that some of Nvidia AI chips were diverted to China.",
+    "summary": "Bloomberg 报道，黄仁勋宣誓承认部分 Nvidia AI 芯片被转移至中国，此前的否认立场出现转变。据众议院外交事务委员会民主党首席成员 Gregory Meeks 透露，该承认是在一场超过 11 小时的闭门问询中作出的。",
+    "source": "X：Rohan Paul (@rohanpaul_ai)",
+    "originalUrl": "https://x.com/rohanpaul_ai/status/2127993154502885536",
+    "aihotUrl": "https://aihot.news/items/t7eheikwqqtiujdmozlfgzrvd",
+    "publishedAt": "2026-12-02T05:07:58.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
     "id": "k93izewmuivdp4lzbpx496c0v",
     "title": "DSPy 优化器 SideQuestions 提升 Jev 准确率",
     "originalTitle": "first you learn to Jev",
@@ -3303,9 +3329,9 @@
   },
   {
     "id": "ujcyisztmamjgdrm6kup6zqyf",
-    "title": "Vercel AI Gateway 上线智谱 GLM 5.4",
+    "title": "GLM 5.4 上线 Vercel AI Gateway",
     "originalTitle": "GLM 5.4 now available on AI Gateway",
-    "summary": "Z.ai 的 GLM 5.4 现已登陆 Vercel AI Gateway，是其面向编码和智能体工作的旗舰模型，也是首个采用 Loop Transformer 架构的 GLM 模型，共享层块每次前向传播运行两次以加深推理。",
+    "summary": "Vercel 宣布智谱旗舰模型 GLM 5.4 上线 AI Gateway，模型名为 zai/glm-5.4，支持 Zero Data Retention，并可用于 Claude Code、Codex、Cursor 等编程智能体。",
     "source": "Vercel AI 动态",
     "originalUrl": "https://vercel.com/changelog/glm-5-4-now-available-on-ai-gateway",
     "aihotUrl": "https://aihot.news/items/ujcyisztmamjgdrm6kup6zqyf",
@@ -11778,19 +11804,6 @@
     "reason": null
   },
   {
-    "id": "ywzl0i3i4p7hmy3lt53e7hm6r",
-    "title": "字节跳动开源异步强化学习后训练框架 Laminar",
-    "originalTitle": "ByteDance Researchers Open-Sources Laminar, an Async Reinforcement Learning RL Post-Training Framework",
-    "summary": "香港大学与字节跳动 Seed 团队开源异步 RL 后训练框架 Laminar，将 rollout、缓冲、训练与权重传输解耦为独立循环。在 Qwen3-Coder-30B-A3B-Instruct 上，SWE-bench Verified 得分从 46.6% 提升至 52.2%，样本量减少 33%、GPU 小时减少 64%，论文中吞吐最高提升 5.48 倍。",
-    "source": "MarkTechPost（RSS）",
-    "originalUrl": "https://www.marktechpost.com/2026/11/24/bytedance-seed-laminar-async-rl-post-training-framework/",
-    "aihotUrl": "https://aihot.news/items/ywzl0i3i4p7hmy3lt53e7hm6r",
-    "publishedAt": "2026-11-25T05:42:05.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
     "id": "tnu20y2d6mji25u5lovt6s590",
     "title": "Grok Bot 帮你查证黑五优惠真伪",
     "originalTitle": "Grok Bot can research the best Black Friday deals for you and confirm they’re authentic",
@@ -11801,58 +11814,6 @@
     "publishedAt": "2026-11-25T05:40:44.000Z",
     "category": "ai-products",
     "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
-    "id": "ia14rp1da3s7lsog103kesjs8",
-    "title": "Rohan Paul 评 Kaggle 复现的 ShellBench：智能体失败多因遗漏已收集的信息",
-    "originalTitle": "This is a solid real-world benchmark for agent harnesses.",
-    "summary": "Rohan Paul 转评 Kaggle 与 OpenClaw、Parsewaveai 合作复现的 ShellBench 基准，该基准用 100 项真实个人 AI 任务评估前沿模型。其数据显示 51% 的失败任务涉及信息遗漏，其中 87% 的信息智能体已经收集到；GPT-6 Astra 在 5 个 harness 平均下至少一次通过 75.1% 的任务，三项全部通过为 48.8%。榜单见 https://www.kaggle.com/benchmarks/openclaw-foundation/shellbench",
-    "source": "X：Rohan Paul (@rohanpaul_ai)",
-    "originalUrl": "https://x.com/rohanpaul_ai/status/2125464526149890399",
-    "aihotUrl": "https://aihot.news/items/ia14rp1da3s7lsog103kesjs8",
-    "publishedAt": "2026-11-25T05:40:06.000Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": null
-  },
-  {
-    "id": "ppktjkehrqbtl7m1f5yi9gvan",
-    "title": "PrismML 发布 Ternary Bonsai 2.5 27B：约 1/9 体积保留 93.7% 编程能力，手机电脑可跑",
-    "originalTitle": "约 1/9 体积保留 93.7% 编程能力：Bonsai 2.5 27B AI 模型登场，手机、电脑都能跑",
-    "summary": "美国 AI 公司 PrismML 于 11 月 24 日发布 Ternary Bonsai 2.5 27B 模型，基于 Qwen3.8 27B 基座，采用权重仅取 -1、0、1 的三值量化，最紧凑格式下仅占 5.9GB 内存，约为全精度版本（约 53.8GB）的九分之一，保留约 93.7% 的 SWE-bench Verified 得分（75.6 对 80.6）。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/032/101.htm",
-    "aihotUrl": "https://aihot.news/items/ppktjkehrqbtl7m1f5yi9gvan",
-    "publishedAt": "2026-11-25T05:36:32.167Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "hyofqy3ukzks1eyr4bu317bez",
-    "title": "MIT 与 Microsoft 论文：GitHub Copilot 使初级软件工程师招聘下降约 40%",
-    "originalTitle": "A great new paper from MIT and Microsoft",
-    "summary": "MIT 和 Microsoft 的新论文《AI-Assisted Programming and Labor Demand》利用 5,414 家跨国公司（覆盖 38% 美国程序员）的 GitHub 合同审查时点构造自然实验，估计 Copilot 采用对劳动力需求的影响。",
-    "source": "X：Rohan Paul (@rohanpaul_ai)",
-    "originalUrl": "https://x.com/rohanpaul_ai/status/2125461932111229203",
-    "aihotUrl": "https://aihot.news/items/hyofqy3ukzks1eyr4bu317bez",
-    "publishedAt": "2026-11-25T05:29:48.000Z",
-    "category": "paper",
-    "categoryLabel": "论文",
-    "reason": "论文用合同审查时点构造自然实验，给出了 Copilot 采用对初级工程师招聘影响的因果证据，可作讨论 AI 与就业的依据。"
-  },
-  {
-    "id": "hnk77zmg3vdso055pjmnbcmte",
-    "title": "Perplexity 内 Gemini 4 Neon 周二消耗 44.52B tokens，超周一全天 23.5%",
-    "originalTitle": "Gemini 4 Neon has consumed 44.52 billion tokens inside Perplexity on Tuesday, 23.5% above all of full-day Monday (36.06B) with more than ...",
-    "summary": "Perplexity CEO Aravind Srinivas 称周二 Gemini 4 Neon 在 Perplexity 内消耗 44.52B tokens，距当日结束还有 3 小时以上，已比周一全天 36.06B 高 23.5%。他表示很久没在 Perplexity 内见过如此快的模型日环比增长，其引用内容提到 3 天内日 token 量翻倍至 120B，并将 Neon 智能体水平定位在 Opus 与 Fable 之间。",
-    "source": "X：Aravind Srinivas（Perplexity CEO） (@AravSrinivas)",
-    "originalUrl": "https://x.com/AravSrinivas/status/2125458638823379123",
-    "aihotUrl": "https://aihot.news/items/hnk77zmg3vdso055pjmnbcmte",
-    "publishedAt": "2026-11-25T05:16:43.000Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
     "reason": null
   },
   {
