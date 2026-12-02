@@ -46,7 +46,7 @@
 定位是“发现源 + 事实源”，不是复制源。四条纪律：
 
 1. **不整段复制**：描述自己写，短句标签可以留，长描述一律重写；
-2. **截图去官网抓**：`work/capture-pilot.mjs` 用 Playwright 打开官网截图并取 logo，
+2. **截图去官网抓**：`scripts/import-ai-bot/harvest.mjs` 用 Playwright 打开官网截图并取 logo，
    不用 ai-bot 的图片（避免版权与二次转载）；
 3. **价格/平台不猜**：只有落地页明确写“免费 / 定价 / App Store”才填，
    没有就留空，页面不显示价格胶囊；
@@ -61,19 +61,21 @@
 ```bash
 # 1. 从已解析的审核结果里排除已入库的，得到候选
 node -e "..."            # 见 work/ai-bot-remaining.json 的生成方式
-# 2. 写 work/pilotN-selection.json（slug/name/sourceUrl/officialUrl/categorySlug/description/pricing）
-# 3. 抓官网截图与文本
-$env:PILOT_SELECTION='work/pilotN-selection.json'
-$env:PILOT_MEDIA_DIR='work/pilotN-media'
-$env:PILOT_CAPTURE='work/pilotN-capture.json'
-node work/capture-pilot.mjs
-# 4. dry-run 审阅
-$env:PILOT_SELECTION='work/pilotN-valid.json'; $env:PILOT_CAPTURE='work/pilotN-capture.json'
-node work/insert-ai-bot-pilot.mjs
+# 2. 写 work/candidates.json（slug/name/sourceUrl/officialUrl/categorySlug/short/description/updated）
+# 3. 抓官网截图与文本（断点续跑）
+node scripts/import-ai-bot/harvest.mjs work/candidates.json work/harvest
+# 4. dry-run 审阅：分类分布、跳过原因、价格与平台
+node scripts/import-ai-bot/insert.mjs \
+  --candidates=work/candidates.json \
+  --capture=work/harvest/capture.json \
+  --pricing=work/harvest/pricing.json \
+  --date=2026-12-02
 # 5. 确认后入库并重算生成物
-node work/insert-ai-bot-pilot.mjs --apply
+node scripts/import-ai-bot/insert.mjs ... --apply
 npm run gen:all; npm run gen:thumbs; npm run media:check
 ```
+
+细节与输入字段见 `scripts/import-ai-bot/README.md`。
 
 坑：
 
