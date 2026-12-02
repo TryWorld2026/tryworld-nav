@@ -2,7 +2,7 @@
   "source": "AIHOT",
   "sourceUrl": "https://aihot.news/free-tokens",
   "sourceMd": "https://aihot.news/free-tokens.md",
-  "updatedAt": "2026-12-02 09:14",
+  "updatedAt": "2026-12-02 15:08",
   "total": 62,
   "groups": [
     {
@@ -58,15 +58,15 @@
           "url": "https://support.huaweicloud.com/offers-codeartsagent/codeartsagent_offers_0004.html"
         },
         {
-          "title": "秒悟每天登录领 2000 积分",
+          "title": "秒悟免费版每天登录领 500 积分",
           "provider": "秒悟 Meoo",
-          "amount": "2000 积分（每天 · 暂无适用的积分单独售价，暂不折价）",
-          "how": "每天首次登录获赠 2000 积分，可在秒悟使用模型生成应用。例如 DeepSeek V4.1 Flash 每千输入 Token 扣 2 积分、每千输出扣 8 积分。",
+          "amount": "500 积分（每天 · 暂无适用的积分单独售价，暂不折价）",
+          "how": "免费版每天首次登录获赠 500 积分，可在秒悟的应用内调用模型。例如 DeepSeek V4.1 Flash 每千输入 Token 扣 2 积分、每千输出扣 8 积分。",
           "usable": "所有模型，如 Qwen4-Max、DeepSeek V4.1 Flash、Kimi K3.1 Pro、MiniMax M3.1 Flash、GLM-5.3-Flash，以及图像、视频等模型；Qwen3.8-Flash、Qwen4 Max、DeepSeek V4 Pro 0813、MiniMax-M3.1-Flash、GLM-5.3 Flash、qwen-image-3.0、wan3.0-video",
           "threshold": "限产品内使用",
           "validity": "领取后 7 天",
           "deadline": null,
-          "verifiedAt": "2026-11-30 22:08",
+          "verifiedAt": "2026-12-02 15:08",
           "url": "https://docs.meoo.com/pricing"
         },
         {
