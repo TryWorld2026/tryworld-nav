@@ -229,7 +229,7 @@
           "title": "LiveKit 每月送 2.50 美元模型推理额度",
           "provider": "LiveKit",
           "amount": "≈¥17（每月 · 2.5 美元，按模型榜汇率）",
-          "how": "Build 免费档通过 LiveKit Inference 调用文本、语音识别、语音合成和实时语音模型，支持 SDK 接入。额度用尽后停止新请求，不产生超额费用。另送的 1,000 分钟 Agent 托管时长不等于模型推理时长。约合 DeepSeek V4.1 Flash 2709 万 Token。",
+          "how": "Build 免费档通过 LiveKit Inference 调用文本、语音识别、语音合成和实时语音模型，支持 SDK 接入。额度用尽后停止新请求，不产生超额费用。另送的 1,000 分钟 Agent 托管时长不等于模型推理时长。约合 DeepSeek V4.1 Flash 2714 万 Token。",
           "usable": "LiveKit Inference 支持的模型，如 Gemma 4 31B、DeepSeek V4.1 Flash、GPT-6.1 Sol、Gemini 4 Hydrogen、Deepgram Flux、Cartesia Sonic 3.6；自带厂商 API Key 的插件费用不抵扣；Gemma 4 31 B、DeepSeek V4 Pro、Kimi K2.6、Gemini 3.8 Flash、GPT-6.1 Terra、GPT-6 Sol、GPT-6 Luna、GPT-5.6 Luna、GPT-5.6 Sol、GPT-5.6 Terra、Deepgram Nova-3、Fish Audio S2.1 Pro、AssemblyAI Universal-3.6 Pro Streaming、Rime Coda、Rime Prism、GPT Realtime 2.1、Gemini 3.8 Live、Gemini 4 Argon、Gemini 4 Neon",
           "threshold": "无需绑卡、需开发接入",
           "validity": "每月 1 日刷新，未用额度不结转",
@@ -342,7 +342,7 @@
         {
           "title": "Telnyx 新用户送 25 美元 AI 额度",
           "provider": "Telnyx",
-          "amount": "≈¥166（25 美元，按模型榜汇率）",
+          "amount": "≈¥167（25 美元，按模型榜汇率）",
           "how": "用邮箱注册预试用账户后自动到账，无需绑卡；可抵 Telnyx Inference 等 AI 产品用量，用完即停。主动升级为完整账户后，原 25 美元优惠会被替换为 5 美元通用额度。约合 DeepSeek V4.1 Flash 1017 2.7 亿 Token。",
           "usable": "Telnyx AI 产品中的所有模型，包括自营 Inference 的 DeepSeek V4.1 Flash、GLM-5.3、GLM-5.3 Flash、Kimi K3 等；也会与其他 AI 产品共用这份额度；DeepSeek V4.1 Flash 1017",
           "threshold": "无需绑卡、升级后改为 5 美元",

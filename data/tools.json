@@ -47544,5 +47544,325 @@
       }
     ],
     "link": "/tools/iflytranslate"
+  },
+  {
+    "id": "abb113cd3f7cc3",
+    "slug": "e2sci",
+    "name": "元空AI Science",
+    "description": "元空智能推出的通用科研智能实验台",
+    "icon": "/assets/icons/e2sci.png",
+    "image": "/assets/shots/e2sci.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "30vv02cxnnx6iey",
+        "slug": "ai-agents",
+        "name": "AI智能体",
+        "icon": "brain-circuit",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/e2sci"
+  },
+  {
+    "id": "ab80519f5f6b20",
+    "slug": "biaodaren",
+    "name": "标达人",
+    "description": "AI 标书智写工具",
+    "icon": "/assets/icons/biaodaren.png",
+    "image": "/assets/shots/biaodaren.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tj3fkq6bv99cd74",
+        "slug": "ai-writing",
+        "name": "AI写作",
+        "icon": "pen-tool",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/biaodaren"
+  },
+  {
+    "id": "ab5a353087010f",
+    "slug": "easymofang",
+    "name": "易智魔方",
+    "description": "跨境电商一站式 AI 创作平台",
+    "icon": "/assets/icons/easymofang.png",
+    "image": "/assets/shots/easymofang.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "tg8ri1e9y87823h",
+        "slug": "ai-image-design",
+        "name": "AI图像/设计",
+        "icon": "image",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/easymofang"
+  },
+  {
+    "id": "ab8fabaae59b37",
+    "slug": "oiiyao",
+    "name": "Oiiyao",
+    "description": "AI 视频本地化平台",
+    "icon": "/assets/icons/oiiyao.png",
+    "image": "/assets/shots/oiiyao.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "n039af5rfj00581",
+        "slug": "ai-video-animation",
+        "name": "AI视频/动画",
+        "icon": "clapperboard",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/oiiyao"
+  },
+  {
+    "id": "ab7e18c74a64e3",
+    "slug": "miya-fm",
+    "name": "miya.fm",
+    "description": "ACE 推出的个人音乐 Agent",
+    "icon": "/assets/icons/miya-fm.png",
+    "image": "/assets/shots/miya-fm.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "78xx9xbc9zg1464",
+        "slug": "ai-audio-music",
+        "name": "AI音频/音乐",
+        "icon": "audio-waveform",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/miya-fm"
+  },
+  {
+    "id": "abac7649428493",
+    "slug": "swishy",
+    "name": "Swishy",
+    "description": "AI 动态设计与动画生成平台",
+    "icon": "/assets/icons/swishy.png",
+    "image": "/assets/shots/swishy.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "0vv5159w3m2i7sk",
+        "slug": "ai-ppt",
+        "name": "AI PPT制作",
+        "icon": "presentation",
+        "color": "242 105 60"
+      }
+    ],
+    "link": "/tools/swishy"
+  },
+  {
+    "id": "ab4af91ba781d9",
+    "slug": "sheepgeo",
+    "name": "SheepGeo",
+    "description": "AI GEO 分析平台",
+    "icon": "/assets/icons/sheepgeo.png",
+    "image": "/assets/shots/sheepgeo.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "9teznga5f070158",
+        "slug": "ai-search-engine",
+        "name": "AI搜索引擎",
+        "icon": "binoculars",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/sheepgeo"
+  },
+  {
+    "id": "ab8c84575b736f",
+    "slug": "domery",
+    "name": "Domery",
+    "description": "腾讯推出的全链路数据 AI 助手",
+    "icon": "/assets/icons/domery.png",
+    "image": "/assets/shots/domery.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "lidu041ybv9uo03",
+        "slug": "ai-data-analysis",
+        "name": "AI数据分析",
+        "icon": "chart-area",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/domery"
+  },
+  {
+    "id": "abf7bcf37bc7b9",
+    "slug": "syqzai",
+    "name": "数以轻舟Agent",
+    "description": "专注 Excel 数据处理的本地化 AI 智能体",
+    "icon": "/assets/icons/syqzai.png",
+    "image": "/assets/shots/syqzai.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "lidu041ybv9uo03",
+        "slug": "ai-data-analysis",
+        "name": "AI数据分析",
+        "icon": "chart-area",
+        "color": "28 122 94"
+      }
+    ],
+    "link": "/tools/syqzai"
+  },
+  {
+    "id": "ab1d24bc09b48f",
+    "slug": "tinrec",
+    "name": "秒听",
+    "description": "AI 会议录音助手",
+    "icon": "/assets/icons/tinrec.png",
+    "image": "/assets/shots/tinrec.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "7656ou04e35864r",
+        "slug": "ai-notetaker",
+        "name": "AI记录摘要",
+        "icon": "notebook-pen",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/tinrec"
+  },
+  {
+    "id": "ab8a05097b57e4",
+    "slug": "wenzhidoc",
+    "name": "文智Doc",
+    "description": "AI 文档生成与智能排版工具",
+    "icon": "/assets/icons/wenzhidoc.png",
+    "image": "/assets/shots/wenzhidoc.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "8vrbi328a85enh8",
+        "slug": "ai-document-tools",
+        "name": "AI文档办公",
+        "icon": "scroll-text",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/wenzhidoc"
+  },
+  {
+    "id": "aba1ef860b3cdf",
+    "slug": "lantay",
+    "name": "Lantay",
+    "description": "面壁智能推出的文档处理智能工作台",
+    "icon": "/assets/icons/lantay.png",
+    "image": "/assets/shots/lantay.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "8vrbi328a85enh8",
+        "slug": "ai-document-tools",
+        "name": "AI文档办公",
+        "icon": "scroll-text",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/lantay"
+  },
+  {
+    "id": "ab0628aa861863",
+    "slug": "wayground",
+    "name": "Wayground",
+    "description": "专为老师设计的 AI 教学工具",
+    "icon": "/assets/icons/wayground.png",
+    "image": "/assets/shots/wayground.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "ib1oqy7h8f004hd",
+        "slug": "ai-learning-tools",
+        "name": "AI学习教育",
+        "icon": "pyramid",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/wayground"
+  },
+  {
+    "id": "ab57a09ff26f75",
+    "slug": "daxuedao",
+    "name": "大学岛",
+    "description": "大学生的一站式 AI 成长平台",
+    "icon": "/assets/icons/daxuedao.png",
+    "image": "/assets/shots/daxuedao.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "ib1oqy7h8f004hd",
+        "slug": "ai-learning-tools",
+        "name": "AI学习教育",
+        "icon": "pyramid",
+        "color": "11 11 12"
+      }
+    ],
+    "link": "/tools/daxuedao"
+  },
+  {
+    "id": "ab851e2ff1d739",
+    "slug": "askcc",
+    "name": "AskCc",
+    "description": "AI 面试助手",
+    "icon": "/assets/icons/askcc.png",
+    "image": "/assets/shots/askcc.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "x434rp87clo7yen",
+        "slug": "ai-recruiting-tools",
+        "name": "AI求职招聘",
+        "icon": "briefcase-business",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/askcc"
+  },
+  {
+    "id": "ab4463883b4388",
+    "slug": "pilex",
+    "name": "圆周律πLex",
+    "description": "专为律师推出的法律 AI 工作台",
+    "icon": "/assets/icons/pilex.png",
+    "image": "/assets/shots/pilex.jpeg",
+    "variant": "mini",
+    "tags": [],
+    "categories": [
+      {
+        "id": "6ky1wvid6179gxp",
+        "slug": "ai-lawer-tools",
+        "name": "AI法律助手",
+        "icon": "scale",
+        "color": "168 58 26"
+      }
+    ],
+    "link": "/tools/pilex"
   }
 ]
