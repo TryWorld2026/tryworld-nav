@@ -1,5 +1,83 @@
 [
   {
+    "id": "oi97b82whzcrap7og5pn3bf0q",
+    "title": "Jeff Dean 宣布 DiscoLoopAI 完成 12 亿美元种子轮融资",
+    "originalTitle": "I'm delighted to announce that @DiscoLoopAI has raised our seed round of $1.2B to help us towards our mission of accelerating science and...",
+    "summary": "Jeff Dean 宣布其参与创办的 DiscoLoopAI 完成 12 亿美元种子轮融资，用于加速科学与工程使命。",
+    "source": "X：Jeff Dean (@JeffDean)",
+    "originalUrl": "https://x.com/JeffDean/status/2128148742809497633",
+    "aihotUrl": "https://aihot.news/items/oi97b82whzcrap7og5pn3bf0q",
+    "publishedAt": "2026-12-02T15:26:14.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "pv3a9on2pjjvevzx0ez41e6xj",
+    "title": "OpenAI 用 ChatGPT 处理 bug 报告并提 PR",
+    "originalTitle": "to everyone who +1’d “when EU?”",
+    "summary": "致所有给“when EU?”点过 +1 的人：\n\n我们将关闭这个问题。你的 dot 可以接着处理下一个。\n\n在 ChatGPT 中设置你的 dot，用来分诊 bug 报告、编写并测试修复，以及提交 PR 供审查。",
+    "source": "X：OpenAI Developers (@OpenAIDevs)",
+    "originalUrl": "https://x.com/OpenAIDevs/status/2128148538475552819",
+    "aihotUrl": "https://aihot.news/items/pv3a9on2pjjvevzx0ez41e6xj",
+    "publishedAt": "2026-12-02T15:25:25.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "ksbcxt2gmt0errr94f3b4qao4",
+    "title": "OpenAI 为 ChatGPT 增加电影与演唱会搜索，并支持直接购买礼品卡",
+    "originalTitle": "OpenAI 宣布 ChatGPT 支持查找电影、演唱会等线下活动，还可绕过经销商直接购买礼品卡",
+    "summary": "OpenAI 宣布 ChatGPT 新增电影和现场活动搜索功能，用户可在对话中查询附近影院排片，或按城市、场馆查找演唱会、体育赛事、喜剧和剧场演出，并通过第三方票务平台链接购票。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/036/042.htm",
+    "aihotUrl": "https://aihot.news/items/ksbcxt2gmt0errr94f3b4qao4",
+    "publishedAt": "2026-12-02T15:18:21.517Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "oofdxphzdmf9b0h073hat9lv4",
+    "title": "OpenAI 将 Dots 纳入 ChatGPT Plus、Pro、Business 与 Enterprise 计划全球推出",
+    "originalTitle": "dots are a product that combines delight and utility, excited that so many more people can now have a dot helping them",
+    "summary": "OpenAI 宣布 Dots 现已包含在 ChatGPT 的 Plus、Pro、Business 和 Enterprise 计划中，全球推出，并覆盖欧盟、英国、冰岛、挪威、瑞士和列支敦士登。Greg Brockman 转发该消息时称 Dots 是结合趣味与实用的产品，很高兴更多人能拥有一个 dot 提供帮助。",
+    "source": "X：Greg Brockman (@gdb)",
+    "originalUrl": "https://x.com/gdb/status/2128146567425331643",
+    "aihotUrl": "https://aihot.news/items/oofdxphzdmf9b0h073hat9lv4",
+    "publishedAt": "2026-12-02T15:17:35.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "jsjix5tb0ist27sgowga4i4yz",
+    "title": "ServiceNow 发布 EVA-Multilingual，EVA-Bench 扩展到 9 种语言评测语音智能体",
+    "originalTitle": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+    "summary": "ServiceNow AI 团队发布 EVA-Bench 的多语言扩展 EVA-Multilingual，覆盖 213 个企业场景和 9 种语言（英语及法语、西班牙语、德语、印地语、意大利语、荷兰语、日语、韩语），针对实体识别、语法一致性与敬语、跨语言混说三类语言特有挑战，对数据做了本地化并加入语言感知的裁判指引。",
+    "source": "Hugging Face 社区博客",
+    "originalUrl": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+    "aihotUrl": "https://aihot.news/items/jsjix5tb0ist27sgowga4i4yz",
+    "publishedAt": "2026-12-02T15:06:47.000Z",
+    "category": "paper",
+    "categoryLabel": "论文",
+    "reason": null
+  },
+  {
+    "id": "r7cx5vdk94kg1wr6lmtje1gqd",
+    "title": "George Hotz 称 AI 现在比他更聪明且领先不会很快消失",
+    "originalTitle": "US security hacker George Hotz says AI is now smarter than he is and won't lose that lead anytime soon",
+    "summary": "著名黑客 George Hotz 发文称 AI 现在比他更聪明，且这一领先不会很快消失。他表示 GPT-6.2 Astra 写短代码块更优，Gemini 4 Neon 写 GPU kernel 更好，Claude Fable 5.2 协调多个 Opus 实例在时间压力下搭出了性能更好的服务器，并承认自己低估了进展。",
+    "source": "The Decoder：AI News（RSS）",
+    "originalUrl": "https://the-decoder.com/us-security-hacker-george-hotz-says-ai-is-now-smarter-than-he-is-and-wont-lose-that-lead-anytime-soon/",
+    "aihotUrl": "https://aihot.news/items/r7cx5vdk94kg1wr6lmtje1gqd",
+    "publishedAt": "2026-12-02T15:01:49.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": null
+  },
+  {
     "id": "x6pl98bjhtdsd1pfkicrq71mp",
     "title": "a16z：顶尖 AI 初创公司为何转向\"倒置招聘\"",
     "originalTitle": "Upside-down hiring",
@@ -26,6 +104,19 @@
     "reason": null
   },
   {
+    "id": "xvqsl6najpdum8yk9n5n33ila",
+    "title": "OpenAI 向更多 ChatGPT 用户开放 Dots 智能体，移动端将新增专属入口",
+    "originalTitle": "OpenAI 向更多 ChatGPT 用户开放 Dots 智能体，ChatGPT 移动端将新增专属入口",
+    "summary": "据 CNET 报道，OpenAI 正在向 ChatGPT Plus 订阅用户、企业版用户及欧洲地区用户开放 Dots 智能体，该产品于今年 9 月 DevDay 首次推出，基于 GPT-6 Astra 模型，可主动独立完成任务。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/036/035.htm",
+    "aihotUrl": "https://aihot.news/items/xvqsl6najpdum8yk9n5n33ila",
+    "publishedAt": "2026-12-02T14:59:52.560Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
     "id": "s915yvkz56efzmqg0h6hr7js2",
     "title": "ChatGPT Dots 向 Plus 等用户开放",
     "originalTitle": "Dots to Plus when???? When EU????",
@@ -36,6 +127,32 @@
     "publishedAt": "2026-12-02T14:44:33.000Z",
     "category": "ai-products",
     "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "my0pxxjwr4n5r1g4lcvdebazh",
+    "title": "OpenAI 将 Dots 常驻智能体开放给欧洲经济区消费者，先于 Meta Muse 和 Claude Duet",
+    "originalTitle": "OpenAI gets a head start over Meta and Anthropic in bringing always-on AI assistants to European consumers",
+    "summary": "OpenAI 向欧洲经济区、英国和瑞士的消费者开放 Dots 常驻后台智能体，Plus、Pro 和 Business Standard 用户现已可用，早于 Meta Muse 和 Anthropic Claude Duet 在欧洲的消费级开放。",
+    "source": "The Decoder：AI News（RSS）",
+    "originalUrl": "https://the-decoder.com/openai-gets-a-head-start-over-meta-and-anthropic-in-bringing-always-on-ai-assistants-to-european-consumers/",
+    "aihotUrl": "https://aihot.news/items/my0pxxjwr4n5r1g4lcvdebazh",
+    "publishedAt": "2026-12-02T14:43:22.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "wrkmf3qv93075k8paqsklrynh",
+    "title": "布鲁克林 Bushwick 的“小批量数据集农夫市集”：用私人数据对抗 AI 垃圾内容",
+    "originalTitle": "The 'Dataset Farmers' Market' is Bushwick’s Answer to AI Slop",
+    "summary": "布鲁克林 Bushwick 举办第三届 Small Batch Dataset Farmers' Market，艺术家 Claire Hentschker 组织，摊主出售可食用 AI 图像威化纸、2016 年至今的私人短信、400 张 Minecraft 截图等 idiosyncratic 数据集。",
+    "source": "404 Media（RSS）",
+    "originalUrl": "https://www.404media.co/dataset-farmers-market-bushwick/",
+    "aihotUrl": "https://aihot.news/items/wrkmf3qv93075k8paqsklrynh",
+    "publishedAt": "2026-12-02T14:40:21.000Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
     "reason": null
   },
   {
@@ -52,6 +169,32 @@
     "reason": null
   },
   {
+    "id": "wiyp9n2222b86934qwdop6skd",
+    "title": "OpenAI 将 Dots 智能体开放给 ChatGPT Plus 用户",
+    "originalTitle": "OpenAI rolls out Dots agent to ChatGPT Plus",
+    "summary": "OpenAI 宣布 ChatGPT Plus 订阅者可使用 9 月发布的 Dots 智能体，覆盖 EEA、英国和瑞士用户，并同步推向商业和高级套餐。Dots 拥有独立虚拟电脑执行任务，可调用 Slack、Google Drive、Gmail、Figma 等超过 10,000 个插件，能订餐位、下单杂货、代写邮件和监控页面变化。",
+    "source": "TechCrunch：AI（RSS）",
+    "originalUrl": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+    "aihotUrl": "https://aihot.news/items/wiyp9n2222b86934qwdop6skd",
+    "publishedAt": "2026-12-02T14:35:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "ab0wrj82aljz9jzjagzu74qa9",
+    "title": "OpenAI 将 Dots 智能体下探至每月 $20 的 ChatGPT Plus 档",
+    "originalTitle": "OpenAI just dropped the cost of Dots by $80 a month",
+    "summary": "OpenAI 宣布 Dots 常驻 AI 智能体即日起面向每月 $20 的 ChatGPT Plus 用户开放，此前仅限 $100/月的 Pro、Business Premium 和 Enterprise 用户。",
+    "source": "The Verge：AI（RSS）",
+    "originalUrl": "https://www.theverge.com/ai-artificial-intelligence/1048500/openai-chatgpt-dots-plus-mobile-redesign",
+    "aihotUrl": "https://aihot.news/items/ab0wrj82aljz9jzjagzu74qa9",
+    "publishedAt": "2026-12-02T14:30:00.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
     "id": "a6m1khmwj80evyb2l0j95tfxa",
     "title": "Anthropic 与 AWS 推出 Claude Managed Agents，在 Amazon Bedrock 上全托管运行自主智能体",
     "originalTitle": "Anthropic 与亚马逊推出 Claude Managed Agents，支持在 AWS 环境中运行自主 AI 智能体",
@@ -62,6 +205,19 @@
     "publishedAt": "2026-12-02T14:24:45.433Z",
     "category": "ai-products",
     "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "wo5696cu3wse83uiaeqpuqua2",
+    "title": "2026 年 10 家更便宜的 AWS 替代云服务对比：按真实成本排名",
+    "originalTitle": "AWS Alternatives Compared 2026: 10 Cheaper Clouds Ranked by Real Cost",
+    "summary": "MarkTechPost 在 2026 年 12 月发布 AWS 替代云服务对比，指出 AWS 账单主要来自数据出口流量而非计算，首 100 GB 后按 $0.09/GB 计费。",
+    "source": "MarkTechPost（RSS）",
+    "originalUrl": "https://www.marktechpost.com/2026/12/02/cheaper-aws-alternatives/",
+    "aihotUrl": "https://aihot.news/items/wo5696cu3wse83uiaeqpuqua2",
+    "publishedAt": "2026-12-02T14:24:20.000Z",
+    "category": "tip",
+    "categoryLabel": "教程",
     "reason": null
   },
   {
@@ -86,6 +242,19 @@
     "originalUrl": "https://mp.weixin.qq.com/s/-bpG9tQX5TpeVHrWLKa4pQ",
     "aihotUrl": "https://aihot.news/items/vxkzix77lm0mpphntho3efq77",
     "publishedAt": "2026-12-02T14:14:12.000Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "ctr1g5uaqe3jtsw0wzomicou5",
+    "title": "AWS 在 re:Invent 宣布 Claude 首次可通过 AI Factories 本地部署",
+    "originalTitle": "AWS is making Anthropic Claude available on-premises for the first time",
+    "summary": "AWS 与 Anthropic 在 AWS re:Invent 大会上宣布，企业客户首次可在自有数据中心运行 Claude，新方案通过 AWS 的 AI Factories 服务和 Bedrock 提供。",
+    "source": "TechCrunch：AI（RSS）",
+    "originalUrl": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+    "aihotUrl": "https://aihot.news/items/ctr1g5uaqe3jtsw0wzomicou5",
+    "publishedAt": "2026-12-02T14:00:00.000Z",
     "category": "ai-products",
     "categoryLabel": "AI 产品",
     "reason": null
@@ -918,6 +1087,19 @@
     "originalUrl": "https://x.com/typesafeai/status/2127991217942360295",
     "aihotUrl": "https://aihot.news/items/k93izewmuivdp4lzbpx496c0v",
     "publishedAt": "2026-12-02T05:00:17.000Z",
+    "category": "tip",
+    "categoryLabel": "教程",
+    "reason": null
+  },
+  {
+    "id": "p04m66m8lo8lgi3285b2hbpei",
+    "title": "用生成式 AI 编写量子代码：IBM 谈 Qiskit agent skills 与最佳实践",
+    "originalTitle": "Writing quantum code with generative AI",
+    "summary": "IBM 介绍如何用生成式 AI 和 LLM 辅助 Qiskit 量子代码开发，并推出 Qiskit agent skills 将模型连接到可信的 IBM Quantum 资源以减少过时代码。",
+    "source": "IBM Research：AI",
+    "originalUrl": "https://research.ibm.com/blog/ai-for-quantum-code?utm_medium=rss&utm_source=rss",
+    "aihotUrl": "https://aihot.news/items/p04m66m8lo8lgi3285b2hbpei",
+    "publishedAt": "2026-12-02T05:00:00.000Z",
     "category": "tip",
     "categoryLabel": "教程",
     "reason": null
@@ -12064,19 +12246,6 @@
     "reason": null
   },
   {
-    "id": "plyjyuhj5ns4e8j3k5f1gnbqo",
-    "title": "消息称亚马逊与 Meta 洽谈合作，或对 Meta 的 Muse 购物智能体开放商城",
-    "originalTitle": "态度反转：消息称亚马逊与 Meta 洽谈合作，或将开放商城给 Muse AI 购物助手",
-    "summary": "据《财富》援引知情人士报道，亚马逊与 Meta 正洽谈让 Meta 旗下 AI 购物智能体 Muse 接入亚马逊电商平台，与两个月前屏蔽 Muse 下单形成反差。目前谈判卡在商品搜索结果展示和广告安排两个议题，亚马逊顾虑广告收入受损及第三方智能体削弱其用户关系，协议需两家公司 CEO 批准才能落地。",
-    "source": "IT之家·人工智能",
-    "originalUrl": "https://www.ithome.com/1/032/515.htm",
-    "aihotUrl": "https://aihot.news/items/plyjyuhj5ns4e8j3k5f1gnbqo",
-    "publishedAt": "2026-11-25T14:45:47.340Z",
-    "category": "industry",
-    "categoryLabel": "行业动态",
-    "reason": null
-  },
-  {
     "id": "oawspz4ys2x9e80cg17sas6c3",
     "title": "Sierra 谈医疗 AI 智能体：HLTH 2026 的四点经验",
     "originalTitle": "AI agents in healthcare: four lessons from HLTH 2026",
@@ -12087,19 +12256,6 @@
     "publishedAt": "2026-11-25T14:08:16.000Z",
     "category": "opinion",
     "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "tc5qidt3ntdsq4e8yorfyrqol",
-    "title": "SenseNova U1.6 Studio 上线 Hugging Face",
-    "originalTitle": "Huge thanks to @_akhaliq for building SenseNova U1.6 Studio on Hugging Face! 🙌",
-    "summary": "非常感谢 @_akhaliq 在 Hugging Face 上构建了 SenseNova U1.6 Studio！🙌\n\n现在你可以直接在浏览器中体验图像生成、自然语言编辑和创意工作流。\n\n🤗 来试试吧：https://huggingface.co/spaces/akhaliq/sensenova-u1.6-studio",
-    "source": "X：商汤 SenseTime (@SenseTime_AI)",
-    "originalUrl": "https://x.com/SenseTime_AI/status/2125591685069697167",
-    "aihotUrl": "https://aihot.news/items/tc5qidt3ntdsq4e8yorfyrqol",
-    "publishedAt": "2026-11-25T14:05:23.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
     "reason": null
   },
   {
