@@ -29,6 +29,13 @@ const GUIDES = [
     desc: '把 AI 用在论文的正确环节：检索、精读、写作、图表、查重与投稿，以及每一步的边界。',
     meta: '5 个环节 · 约 12 分钟读完',
   },
+  {
+    href: '/guides/ecommerce',
+    no: '03',
+    title: '电商主图与详情页',
+    desc: '从一张实拍到能上架：抠图、场景图、模特图、详情页排版、主图视频与多平台尺寸。',
+    meta: '5 个环节 · 约 10 分钟读完',
+  },
 ] as const;
 
 export default function GuidesPage() {

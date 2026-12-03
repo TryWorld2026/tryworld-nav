@@ -18,6 +18,7 @@ const STATIC_ROUTES = [
   '/guides',
   '/guides/short-drama',
   '/guides/paper',
+  '/guides/ecommerce',
   '/compare',
   '/news',
   '/news/daily',

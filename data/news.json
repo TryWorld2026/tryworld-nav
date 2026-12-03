@@ -13,6 +13,19 @@
     "reason": null
   },
   {
+    "id": "ua15sf3loqssqkgrec0l569pd",
+    "title": "OpenAI 与 Salesforce 扩大合作推出 ChatGPTforce",
+    "originalTitle": "Introducing ChatGPTforce — expanding our partnership with @salesforce",
+    "summary": "推出 ChatGPTforce——扩大我们与 @salesforce 的合作",
+    "source": "X：Greg Brockman (@gdb)",
+    "originalUrl": "https://x.com/gdb/status/2128346455891222668",
+    "aihotUrl": "https://aihot.news/items/ua15sf3loqssqkgrec0l569pd",
+    "publishedAt": "2026-12-03T04:31:52.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
     "id": "jb4ucdupsue7y63accveuw0ft",
     "title": "豆包工作向企业开放“AI 同事”团队智能体",
     "originalTitle": "豆包工作向企业开放“AI 同事”，支持团队共用智能体、协同开展工作",
@@ -12932,19 +12945,6 @@
     "publishedAt": "2026-11-26T13:41:07.000Z",
     "category": "industry",
     "categoryLabel": "行业动态",
-    "reason": null
-  },
-  {
-    "id": "kdrfbyltcdbsi7rix7s8tvb7p",
-    "title": "用 5 个提示词快速读懂陌生领域，从黎曼猜想科普动画到记忆宫殿工作流",
-    "originalTitle": "分享 5 个快速学习陌生领域的新技巧，黎曼猜想我都能看懂了。",
-    "summary": "作者分享一套用 AI 快速学习陌生领域的 5 步方法，以黎曼猜想被 Anthropic 数学家 Alpöge 与 Claude 合作证明、经 Lean 和 Mathlib 社区核验为案例演示。",
-    "source": "X：卡尔的 AI 沃茨 (@aiwarts)",
-    "originalUrl": "https://x.com/aiwarts/status/2125946102226862536",
-    "aihotUrl": "https://aihot.news/items/kdrfbyltcdbsi7rix7s8tvb7p",
-    "publishedAt": "2026-11-26T13:33:43.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
     "reason": null
   },
   {
