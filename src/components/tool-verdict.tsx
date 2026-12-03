@@ -2,7 +2,7 @@ import { Check, Minus, Wallet } from 'lucide-react';
 import Link from 'next/link';
 import { CATALOG_BY_SLUG, CATALOG_INDEX, DATA_EPOCH } from '@/lib/catalog-index';
 import { extrasBySlug, toolBySlug } from '@/lib/data';
-import { updatedLabel } from '@/lib/search';
+import { PRICE_LABELS, updatedLabel } from '@/lib/search';
 import {
   VERDICTS,
   verdictBySlug,
@@ -18,10 +18,10 @@ import {
  * 两种来源，同一个标题，**徽章如实区分**：
  *
  *   1. 人工条目（`lib/tool-verdicts.ts`）—— 徽章「编辑判断」。写适合/不适合/
- *      与同类差异/起价。2081 个工具里目前 363 条（17.4%）。
+ *      与同类差异/起价。2,534 个工具里目前 508 条（20.0%）。
  *   2. 目录事实（本文件下方 `DerivedVerdict`）—— 徽章「目录事实」。**不写任何
- *      判断**，只陈述能从目录里数出来的东西：同类有多少个、其中多少免费、
- *      同类里哪些已经有编辑判断、以及收录信息是否已经过期。
+ *      判断**，只陈述能从目录里数出来的东西：同类排位、价格档、支持平台、
+ *      收录更新、同类里最接近的 3 个、以及收录信息是否已经过期。
  *
  * 为什么必须有第 2 种：实测（2026-10-22）`01agent` 与 `135editor-ai` 这类没有
  * 人工条目的页面，首屏 500 字直接掉进厂商自述的「产品简介」prose，而
@@ -42,50 +42,34 @@ const CATEGORY_STATS: Map<string, CategoryStat> = (() => {
   const m = new Map<string, CategoryStat>();
   for (const r of CATALOG_INDEX) {
     const isFree = r.p === 'fully-free' || r.p === 'open-source';
-    for (const c of r.c) {
-      const s = m.get(c) ?? { total: 0, free: 0 };
-      s.total += 1;
-      if (isFree) s.free += 1;
-      m.set(c, s);
-    }
+    // 只按主分类统计，和「同类排位」用同一口径（副分类会把同一工具重复计入，
+    // 同一页上就会出现「排位第 10 / 366」与「另有 378 个」互相矛盾）。
+    const c = r.c[0];
+    if (!c) continue;
+    const s = m.get(c) ?? { total: 0, free: 0 };
+    s.total += 1;
+    if (isFree) s.free += 1;
+    m.set(c, s);
   }
   return m;
 })();
 
 /**
- * 每个分类下**已有人工判断**的 slug，按目录顺序。
- *
- * 这是降级块最重要的一句话：把读者从「这个工具我没把握」引导到「同分类里
- * 这几个我写过判断」。否则 363 条人工内容在 2081 个页面里等于不存在 ——
- * 只有从分类页或搜索点进去才会碰到它们。
+ * 每个主分类下的目录顺序（slug 列表），用于「同类排位」与「最接近的 3 个」。
+ * 只用主分类（`r.c[0]`）：一个工具挂多个分类时，用副分类算排位会把同一批
+ * 工具重复计数，排位也就失去意义。
  */
-const JUDGED_BY_CATEGORY: Map<string, string[]> = (() => {
+const CATEGORY_ORDER: Map<string, string[]> = (() => {
   const m = new Map<string, string[]>();
   for (const r of CATALOG_INDEX) {
-    if (!VERDICTS[r.s]) continue;
-    for (const c of r.c) {
-      const list = m.get(c) ?? [];
-      list.push(r.s);
-      m.set(c, list);
-    }
+    const c = r.c[0];
+    if (!c) continue;
+    const list = m.get(c) ?? [];
+    list.push(r.s);
+    m.set(c, list);
   }
   return m;
 })();
-
-/**
- * 稳定但分散的起始下标。
- *
- * 若永远取前 3 个，那么「AI图像/设计」的 336 个页面会全部推荐同样 3 个工具，
- * 363 条人工判断里其余 360 条在降级块里等于不存在。按 slug 哈希错开起点，
- * 让同类页面各自看到不同的三个 —— 同一页每次构建结果仍然完全一致（纯静态
- * 导出要求字节稳定，见 `catalog-index.ts` 的 `DATA_EPOCH` 说明）。
- */
-function rotateStart(slug: string, length: number): number {
-  if (length <= 3) return 0;
-  let h = 0;
-  for (let i = 0; i < slug.length; i += 1) h = (h * 31 + slug.charCodeAt(i)) % 100000;
-  return h % length;
-}
 
 /** 超过这个天数就把「收录信息已过期」明说出来。 */
 const STALE_DAYS = 365;
@@ -224,13 +208,29 @@ function DerivedVerdict({ slug }: { slug: string }) {
       : 0;
   const freePeers = primary && stat ? stat.free - (isFreeRecord(rec) ? 1 : 0) : 0;
 
-  // 同类里已有人工判断的（排除自己），按 slug 哈希错开起点取 3 个 ——
-  // 见 `rotateStart` 上方的说明。
-  const judgedAll = (primary ? (JUDGED_BY_CATEGORY.get(primary.slug) ?? []) : []).filter(
-    (s) => s !== slug,
-  );
-  const start = rotateStart(slug, judgedAll.length);
-  const judged = [...judgedAll.slice(start), ...judgedAll.slice(0, start)].slice(0, 3);
+  // 目录顺序里的同分类排位，以及前后最接近的三个（不看有没有判断，
+  // 这是「可比事实」而不是推荐）。
+  const order = primary ? (CATEGORY_ORDER.get(primary.slug) ?? []) : [];
+  const rank = order.indexOf(slug);
+  const nearest = (() => {
+    if (!order.length) return [];
+    const idx = rank >= 0 ? rank : 0;
+    const picks: string[] = [];
+    for (const d of [1, -1, 2, -2, 3, -3]) {
+      const s = order[idx + d];
+      if (s && s !== slug && !picks.includes(s)) picks.push(s);
+      if (picks.length >= 3) break;
+    }
+    return picks;
+  })();
+
+  const priceLabel = rec ? PRICE_LABELS[rec.p] || '未标注' : '未采集';
+  const platformLabel =
+    (extras?.platforms ?? [])
+      .map((p) => p.name)
+      .filter(Boolean)
+      .join(' · ') || '未采集';
+  const updatedText = typeof rec?.u === 'number' ? updatedLabel(rec.u) : '未采集';
 
   // 收录信息是否过期。参照点用 `DATA_EPOCH`（目录里最新的 updated）而不是
   // `Date.now()` —— 纯静态导出要求「没改内容就一个字节不变」，渲染期读当前
@@ -240,7 +240,7 @@ function DerivedVerdict({ slug }: { slug: string }) {
   const stale = typeof ageDays === 'number' && ageDays > STALE_DAYS;
   const staleDate = stale && typeof rec?.u === 'number' ? updatedLabel(rec.u) : '';
 
-  if (peers === 0 && !stale) return null;
+  if (peers === 0 && !stale && !rec && !extras) return null;
 
   return (
     <section
@@ -267,6 +267,29 @@ function DerivedVerdict({ slug }: { slug: string }) {
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
         这个工具还没有编辑判断。下面是可以从目录里直接数出来的事实，供你判断要不要花时间。
       </p>
+
+      <dl className="mt-4 grid gap-x-6 gap-y-2 rounded-lg border border-foreground/[0.07] bg-foreground/[0.02] p-3.5 text-sm sm:grid-cols-2">
+        <div className="flex justify-between gap-3 sm:justify-start">
+          <dt className="text-muted-foreground">同类排位</dt>
+          <dd className="font-medium text-foreground">
+            {rank >= 0 ? `第 ${rank + 1} / ${order.length}` : '未采集'}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-3 sm:justify-start">
+          <dt className="text-muted-foreground">价格档</dt>
+          <dd className="font-medium text-foreground">{priceLabel}</dd>
+        </div>
+        <div className="flex justify-between gap-3 sm:justify-start">
+          <dt className="shrink-0 text-muted-foreground">支持平台</dt>
+          <dd className="min-w-0 text-right font-medium text-foreground sm:text-left">
+            {platformLabel}
+          </dd>
+        </div>
+        <div className="flex justify-between gap-3 sm:justify-start">
+          <dt className="text-muted-foreground">收录更新</dt>
+          <dd className="font-medium text-foreground">{updatedText}</dd>
+        </div>
+      </dl>
 
       {peers > 0 && primary && (
         <div className="mt-4 rounded-lg border border-foreground/[0.07] bg-foreground/[0.02] p-3.5">
@@ -303,17 +326,17 @@ function DerivedVerdict({ slug }: { slug: string }) {
         </div>
       )}
 
-      {judged.length > 0 && (
+      {nearest.length > 0 && (
         <div className="mt-3">
           <h3 className="flex items-center gap-1.5 text-sm font-medium text-foreground/80">
             <Check className="h-3.5 w-3.5 text-gongke-accent" aria-hidden="true" />
-            同类里已有编辑判断的
+            同类里最接近的
           </h3>
           <ul className="mt-2 space-y-1.5">
-            {judged.map((s) => {
+            {nearest.map((s) => {
               const peer = toolBySlug.get(s);
-              const v = VERDICTS[s];
-              const first = v?.bestFor?.[0];
+              const peerRec = CATALOG_BY_SLUG.get(s);
+              const first = VERDICTS[s]?.bestFor?.[0];
               if (!peer) return null;
               return (
                 <li key={s} className="flex gap-2 text-sm leading-relaxed">
@@ -325,9 +348,11 @@ function DerivedVerdict({ slug }: { slug: string }) {
                     >
                       {peer.name}
                     </Link>
-                    {first && (
-                      <span className="text-muted-foreground"> —— 适合：{first}</span>
-                    )}
+                    <span className="text-muted-foreground">
+                      {first
+                        ? ` —— 有判断：${first}`
+                        : ` —— ${PRICE_LABELS[peerRec?.p ?? 'unrated'] || '价格未标注'}`}
+                    </span>
                   </span>
                 </li>
               );

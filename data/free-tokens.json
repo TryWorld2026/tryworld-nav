@@ -2,8 +2,8 @@
   "source": "AIHOT",
   "sourceUrl": "https://aihot.news/free-tokens",
   "sourceMd": "https://aihot.news/free-tokens.md",
-  "updatedAt": "2026-12-02 22:09",
-  "total": 62,
+  "updatedAt": "2026-12-03 09:13",
+  "total": 64,
   "groups": [
     {
       "key": "daily",
@@ -326,6 +326,18 @@
           "deadline": "2026-12-05 02:00（北京时间）",
           "verifiedAt": "2026-12-02 09:14",
           "url": "https://docs.devin.ai/desktop/models"
+        },
+        {
+          "title": "Opper 限时免费调用 Kolibri 1.1",
+          "provider": "Opper",
+          "amount": "免费（限时免费调用）",
+          "how": "在 Opper 注册后，可用体验台或模型接口调用由 Aleph Alpha 自行提供的 Kolibri 1.1。免费期间无需绑卡。限免结束后恢复官方计价。",
+          "usable": "Aleph Alpha Kolibri 1.1",
+          "threshold": "无需绑卡、到期恢复计价",
+          "validity": "",
+          "deadline": "2026-12-06 23:59（北京时间）",
+          "verifiedAt": "2026-12-03 09:13",
+          "url": "https://opper.ai/blog/aleph-alpha-partnership"
         },
         {
           "title": "Telnyx 新用户送 25 美元 AI 额度",
@@ -712,6 +724,18 @@
           "url": "https://docs.scaledown.ai/introduction"
         },
         {
+          "title": "WorkBuddy Hy4 flash 限时免费",
+          "provider": "腾讯 WorkBuddy",
+          "amount": "免费（每天有免费额度，用完后继续使用消耗积分）",
+          "how": "在 WorkBuddy 客户端的模型选择器选 Hy4 flash。订阅用户的每日免费额度更高，额度和刷新时间以客户端显示为准。达到限额后可消耗积分继续使用，生成图片和视频时会切换到其他模型并照常扣积分。",
+          "usable": "WorkBuddy 内的 Hy4 flash；其他模型及腾讯云 TokenHub 接口不包含在本次限免中",
+          "threshold": "限产品内使用、仅电脑端、每日限额、用完后扣积分、图片和视频扣积分",
+          "validity": "",
+          "deadline": "2026-12-31 23:59（北京时间）",
+          "verifiedAt": "2026-12-03 09:09",
+          "url": "https://mp.weixin.qq.com/s/O2Sg_kDe1jaOxuDaA0L5SQ"
+        },
+        {
           "title": "哔哩哔哩 Index-Translate 免费图文翻译接口",
           "provider": "哔哩哔哩",
           "amount": "免费（免费调用，次数以官方为准）",
@@ -744,7 +768,7 @@
           "threshold": "要实名、按模型限速、文生图",
           "validity": "",
           "deadline": null,
-          "verifiedAt": "2026-11-28 22:02",
+          "verifiedAt": "2026-12-03 09:11",
           "url": "https://www.siliconflow.cn/pricing"
         },
         {
