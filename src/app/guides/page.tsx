@@ -22,6 +22,13 @@ const GUIDES = [
     desc: '面向 1–3 人小团队的竖屏短剧流程：剧本、角色、分镜、镜头生成、配音口型、剪辑出海。',
     meta: '5 个环节 · 约 12 分钟读完',
   },
+  {
+    href: '/guides/paper',
+    no: '02',
+    title: '论文从选题到投稿',
+    desc: '把 AI 用在论文的正确环节：检索、精读、写作、图表、查重与投稿，以及每一步的边界。',
+    meta: '5 个环节 · 约 12 分钟读完',
+  },
 ] as const;
 
 export default function GuidesPage() {

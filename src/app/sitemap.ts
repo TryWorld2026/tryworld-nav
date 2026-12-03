@@ -17,6 +17,7 @@ const STATIC_ROUTES = [
   '/collections',
   '/guides',
   '/guides/short-drama',
+  '/guides/paper',
   '/compare',
   '/news',
   '/news/daily',

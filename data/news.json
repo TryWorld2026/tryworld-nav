@@ -1,5 +1,57 @@
 [
   {
+    "id": "vm27xk27v98260dsvt1cfi18b",
+    "title": "四川航空用豆包大模型重做95378热线，AI日均独立办结1500通来电",
+    "originalTitle": null,
+    "summary": "四川航空与火山引擎用豆包实时语音模型重做的95378智能客服已正式运行，在日均1.2万通来电中约1500通由AI独立办结，处理率15%。系统可同时承接60路来电，支持中英文及13种国内方言，并采用本地化部署与受控生成架构降低模型幻觉风险。川航计划将AI独立办结率提升至40%以上。",
+    "source": "公众号：火山引擎",
+    "originalUrl": "https://mp.weixin.qq.com/s/Ak3MR9N1OaO2JIyRr5s0eQ",
+    "aihotUrl": "https://aihot.news/items/vm27xk27v98260dsvt1cfi18b",
+    "publishedAt": "2026-12-03T04:37:33.000Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "jb4ucdupsue7y63accveuw0ft",
+    "title": "豆包工作向企业开放“AI 同事”团队智能体",
+    "originalTitle": "豆包工作向企业开放“AI 同事”，支持团队共用智能体、协同开展工作",
+    "summary": "豆包工作 12 月 3 日宣布向企业客户正式开放“AI 同事”功能，企业可在飞书中创建团队共用的 AI 智能体，以独立身份参与协作、执行任务，开通后可获赠 14 天免费试用额度。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/036/224.htm",
+    "aihotUrl": "https://aihot.news/items/jb4ucdupsue7y63accveuw0ft",
+    "publishedAt": "2026-12-03T04:06:27.787Z",
+    "category": "ai-products",
+    "categoryLabel": "AI 产品",
+    "reason": null
+  },
+  {
+    "id": "k81augslciestqo1eb6eqnu94",
+    "title": "OPPO 与阿里巴巴深化 AI 战略合作，小布助手已支持调用支付宝 200 项服务",
+    "originalTitle": null,
+    "summary": "OPPO 与阿里巴巴宣布进一步深化 AI 战略合作，双方将在个人智能体、生态及企业应用等领域展开探索，共建开放的终端 AI 应用生态。OPPO 基于 A2A 打通支付宝、飞猪、高德等应用，小布助手已支持调用支付宝 200 项服务。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/036/223.htm",
+    "aihotUrl": "https://aihot.news/items/k81augslciestqo1eb6eqnu94",
+    "publishedAt": "2026-12-03T04:01:15.830Z",
+    "category": "industry",
+    "categoryLabel": "行业动态",
+    "reason": null
+  },
+  {
+    "id": "qs51ogzntjt74bpkarjnaycut",
+    "title": "微软苏莱曼称 AI 聊天机器人没有意识，只是预测下一个词元",
+    "originalTitle": "“别把 AI 当人”：微软苏莱曼称聊天机器人没有意识，只是在预测下一个词",
+    "summary": "微软 AI 负责人穆斯塔法·苏莱曼在采访中表示，Copilot、ChatGPT 和 Claude 等聊天机器人不具备意识、感受或痛苦，其情感表达只是基于大量人类文本训练来预测下一个词元，判断意识的关键在于能否真正体验痛苦，而 AI 本质是矩阵运算。",
+    "source": "IT之家·人工智能",
+    "originalUrl": "https://www.ithome.com/1/036/222.htm",
+    "aihotUrl": "https://aihot.news/items/qs51ogzntjt74bpkarjnaycut",
+    "publishedAt": "2026-12-03T03:58:51.510Z",
+    "category": "opinion",
+    "categoryLabel": "观点",
+    "reason": null
+  },
+  {
     "id": "www04zidvbd1f6l4hf6vm7u7j",
     "title": "卡兹克实测PICO Space Pro并用Agent加PICO CLI直出VR过山车",
     "originalTitle": null,
@@ -12909,32 +12961,6 @@
     "reason": "作者基于 Linear、Notion、Atlassian 等真实用量数据解释为何依然看好 MCP，并梳理 Code Mode、Skills、Events、MCP Apps 四个方向。"
   },
   {
-    "id": "m1r8q9y5120xm2v93jtfhggsv",
-    "title": "蚂蚁 inclusionAI 发布 Skill-Venus-Embedding-0.6B：面向智能体技能检索的嵌入模型",
-    "originalTitle": "inclusionAI/Skill-Venus-Embedding-0.6B",
-    "summary": "蚂蚁 inclusionAI 开源 Skill-Venus-Embedding-0.6B，这是一个从 Qwen3-Embedding-0.6B 微调的稠密检索模型，用于智能体在任务执行中检索技能，输出 1,024 维嵌入向量。",
-    "source": "蚂蚁 inclusionAI：HuggingFace 新模型",
-    "originalUrl": "https://huggingface.co/inclusionAI/Skill-Venus-Embedding-0.6B",
-    "aihotUrl": "https://aihot.news/items/m1r8q9y5120xm2v93jtfhggsv",
-    "publishedAt": "2026-11-26T13:12:05.000Z",
-    "category": "ai-models",
-    "categoryLabel": "AI 模型",
-    "reason": null
-  },
-  {
-    "id": "lbi2d8c0vplmucbojuktx0nfc",
-    "title": "面壁智能展示本地找件 Agent「找件」",
-    "originalTitle": "You arrive at the pickup station, open the message, and see a code like A-17-03. In front of you: shelves full of nearly identical parcel...",
-    "summary": "开发者 worryzyy 基于 MiniCPM-V 4.7 1B 做出取件码找包裹 Agent「找件」，用户输入取件码文字、语音或截图后，模型读取货架标签、逐区核对包裹编码并锁定最可能的包裹。遇到近景结果冲突时它会重新裁剪相关区域再验证，而非固守首个答案；代码比对货架与层号辅助排序。模型通过 llama.cpp 在本地运行，手机经局域网或安全隧道连接，无需云端模型。",
-    "source": "X：面壁智能 OpenBMB (@OpenBMB)",
-    "originalUrl": "https://x.com/OpenBMB/status/2125937319068996040",
-    "aihotUrl": "https://aihot.news/items/lbi2d8c0vplmucbojuktx0nfc",
-    "publishedAt": "2026-11-26T12:58:49.000Z",
-    "category": "ai-products",
-    "categoryLabel": "AI 产品",
-    "reason": null
-  },
-  {
     "id": "c0cknpsq7a2l9kt2cno71n5ui",
     "title": "《纽约时报》警告摄影师勿因 AI 功能更新 Photoshop",
     "originalTitle": "The New York Times warns photographers not to update Photoshop over AI features",
@@ -12971,32 +12997,6 @@
     "publishedAt": "2026-11-26T00:00:00.000Z",
     "category": "opinion",
     "categoryLabel": "观点",
-    "reason": null
-  },
-  {
-    "id": "sgdqq2cwviskpyz34yq39kivf",
-    "title": "Hugging Face 教程：用 Qwen3-0.6B 训练四智能体集群学会通信",
-    "originalTitle": "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
-    "summary": "Hugging Face 发布多智能体系列博客第一篇，用 TRL 在 Hugging Face Jobs 上复现 s³ 论文的信息聚合任务，训练四个共享 Qwen3-0.6B 策略的智能体学会通信。",
-    "source": "Hugging Face 官方团队博客",
-    "originalUrl": "https://huggingface.co/blog/training-swarms",
-    "aihotUrl": "https://aihot.news/items/sgdqq2cwviskpyz34yq39kivf",
-    "publishedAt": "2026-11-26T00:00:00.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
-    "reason": null
-  },
-  {
-    "id": "vod7lpxf8aruokcz9hj2zl82w",
-    "title": "Tessl 教程：让文档漂移检查成为 PR 门禁，最好的循环是找不到问题",
-    "originalTitle": "The best loop finds nothing to fix",
-    "summary": "Tessl 博客第三部分教程演示如何把 CLI 文档漂移检查接入每个 pull request 并设为阻断门禁：测试通过 GitHub Actions 运行，验证器由 Tessl Reviewer 的 Verify PRs 执行，结果以 Tessl Reviewer / Tessl Verify 检查呈现。作者随后再跑一次每周扫描，结果为空，并称这正是好循环多数周应有的状态。",
-    "source": "Tessl：产品与工程博客",
-    "originalUrl": "https://tessl.io/blog/the-best-loop-finds-nothing-to-fix",
-    "aihotUrl": "https://aihot.news/items/vod7lpxf8aruokcz9hj2zl82w",
-    "publishedAt": "2026-11-25T16:00:00.000Z",
-    "category": "tip",
-    "categoryLabel": "教程",
     "reason": null
   }
 ]
