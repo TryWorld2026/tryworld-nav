@@ -36,6 +36,13 @@ const GUIDES = [
     desc: '从一张实拍到能上架：抠图、场景图、模特图、详情页排版、主图视频与多平台尺寸。',
     meta: '5 个环节 · 约 10 分钟读完',
   },
+  {
+    href: '/guides/solo',
+    no: '04',
+    title: '一个人公司的最小工具栈',
+    desc: '验证方向、做 MVP、内容获客、收款与交付、自动化与客服：每个环节只留最少的那一件。',
+    meta: '5 个环节 · 约 10 分钟读完',
+  },
 ] as const;
 
 export default function GuidesPage() {
