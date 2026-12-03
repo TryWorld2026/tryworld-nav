@@ -44,6 +44,9 @@ export function SiteFooter() {
             <Link prefetch={false} href="/collections" className="transition-colors hover:text-foreground">
               精选集合
             </Link>
+            <Link prefetch={false} href="/guides" className="transition-colors hover:text-foreground">
+              指南
+            </Link>
             <Link prefetch={false} href="/favorites" className="transition-colors hover:text-foreground">
               收藏
             </Link>
