@@ -116,7 +116,7 @@ test('320/390/768/1024/1440 无横向溢出', async (t) => {
         hasTouch: mobile,
       });
       const page = await ctx.newPage();
-      for (const path of ['/', '/tools', '/compare', '/tools/lovart-ai', '/stack?ids=lovart-ai,liblib']) {
+      for (const path of ['/', '/tools', '/compare', '/guides', '/guides/short-drama', '/tools/lovart-ai', '/stack?ids=lovart-ai,liblib']) {
         await page.goto(BASE + path, { waitUntil: 'domcontentloaded', timeout: 60_000 });
         await page.evaluate(() => document.fonts?.ready);
         const over = await page.evaluate(

@@ -274,6 +274,16 @@ export function HomeScenes() {
           </Link>
         ))}
       </div>
+      <p className="mt-6 text-[13px] text-muted-foreground">
+        按完整工序选工具？看{' '}
+        <Link
+          prefetch={false}
+          href="/guides"
+          className="text-[#B8401C] underline decoration-border underline-offset-4 transition-colors hover:decoration-[#B8401C]"
+        >
+          场景指南（短剧 · 论文 · 电商 · 一人公司）
+        </Link>
+      </p>
     </section>
   );
 }

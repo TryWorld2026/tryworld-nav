@@ -113,4 +113,5 @@ test('首页用行式索引而不是卡片墙，编辑判断在首屏之后', ()
   assert.match(home, /HomeIndex/);
   assert.doesNotMatch(home, /ToolMiniCard/);
   assert.match(home, /不适合谁/);
+  assert.match(home, /href="\/guides"/);
 });

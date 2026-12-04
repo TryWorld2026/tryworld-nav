@@ -66,16 +66,11 @@ export const metadata: Metadata = {
 };
 
 /**
- * 单主题深色站点：画布为 #161D1B，卡片为 #1B2523，正文为纸白，主强调为品牌橙。
+ * 单主题浅色站点：画布为 #FFFFFF，正文为 #0B0B0C，品牌橙 #F2693C 只做标记与焦点。
  * 这里没有 ThemeProvider，也没有 `prefers-color-scheme` 分支；`themeColor` 与
- * `--background` 保持一致，避免移动浏览器在页面加载前显示旧骨白底。
+ * `--background` 保持一致。
  *
- * `viewportFit: 'cover'` 让页面延伸到 iPhone 的刘海与 Home 指示条区域，
- * 底部 Tab 栏再用 `env(safe-area-inset-bottom)` 把内容顶回来。没有它，
- * `env()` 恒为 0，Tab 栏会在有刘海的机型上悬空一截。
- *
- * `appleWebApp` 是 iOS「添加到主屏幕」以独立窗口打开所必需的元数据，与
- * `manifest.ts` 的 Android 路径互补（两套标准各读各的）。
+ * `viewportFit: 'cover'` 让页面延伸到 iPhone 的刘海与 Home 指示条区域。
  */
 export const viewport: Viewport = {
   themeColor: '#FFFFFF',

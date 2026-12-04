@@ -103,6 +103,10 @@ jobs:
         # 内容是否准确只能靠人工，但格式能自动守。
         run: npm run verdicts:check
 
+      - name: Verify guides tool & compare links
+        # 场景指南里的工具 slug 与对比页链接是手写维护的，确保工具删改后不留死链。
+        run: npm run guides:check
+
       - name: Verify raw HTML in tool-extras can be injected safely
         # `tool-details.tsx` 的 prose 与 `tool-info-panel.tsx` 的 logo/icon 都经
         # `dangerouslySetInnerHTML` 注入，它们的安全性**是数据的属性，不是代码

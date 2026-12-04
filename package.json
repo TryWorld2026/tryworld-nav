@@ -17,6 +17,7 @@
     "gen:pwa-icons": "node scripts/gen-pwa-icons.mjs",
     "gen:og": "node scripts/gen-og.mjs",
     "verdicts:check": "node scripts/check-verdicts.mjs",
+    "guides:check": "node scripts/check-guides.mjs",
     "extras:check": "node scripts/check-extras.mjs",
     "verdicts:draft": "node scripts/draft-verdicts.mjs --limit 200",
     "assets:check": "node scripts/sync-assets.mjs --check",

@@ -55,9 +55,14 @@ export default function CategoriesPage() {
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted-foreground">
         <span>共 {sorted.length} 个场景 · {tools.length} 个工具</span>
-        <Link prefetch={false} href="/tools" className="inline-flex items-center gap-2 text-sm text-foreground transition-colors hover:text-gongke-accent">
-          浏览全部工具 <span aria-hidden="true">→</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-6">
+          <Link prefetch={false} href="/guides" className="inline-flex items-center gap-2 text-sm text-foreground transition-colors hover:text-gongke-accent">
+            场景指南 <span aria-hidden="true">→</span>
+          </Link>
+          <Link prefetch={false} href="/tools" className="inline-flex items-center gap-2 text-sm text-foreground transition-colors hover:text-gongke-accent">
+            浏览全部工具 <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       </div>
     </main>
   );

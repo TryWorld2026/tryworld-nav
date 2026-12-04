@@ -400,3 +400,15 @@ test('搜索索引与导航数据都在产物里，且索引不含 prose', (t) =
   // 所以这里只断言面板代码进了 bundle）。
   assert.match(nav, /_next\/static/, '首页应引用静态资源');
 });
+
+test('场景指南 /guides 与四篇工作流子页均已生成', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const indexHtml = page('guides.html');
+  assert.ok(indexHtml, 'guides.html 应存在');
+  assert.match(indexHtml, /按工作流找工具/);
+  for (const slug of ['short-drama', 'paper', 'ecommerce', 'solo']) {
+    const html = page(`guides/${slug}.html`);
+    assert.ok(html, `guides/${slug}.html 应存在`);
+    assert.match(html, /场景指南/);
+  }
+});
