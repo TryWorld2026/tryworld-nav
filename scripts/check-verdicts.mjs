@@ -1,8 +1,9 @@
 /**
- * 校验 `src/lib/tool-verdicts.ts` 里的判断数据。
+ * 校验 `data/verdicts.json` 里的判断数据。
  *
  * 这些是**事实性主张**（缺点、对比、起价），写错比不写更伤信任，所以进 CI：
  *   - slug 必须真的在目录里（否则那一页永远不显示，等于白写）；
+ *   - slug 不能重复（JSON 数组不像对象字面量，重复不会自动覆盖）；
  *   - `bestFor` 至少 1 条、每条不超过 40 字（超过就不是「场景」而是段落）；
  *   - `notFor` 若存在，不许为空数组（空数组说明作者想占位，占位就会渲染出空标题）；
  *   - `diff` 不超过 80 字，且 `vs` 若给出必须是存在的 slug；
@@ -17,57 +18,19 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-/**
- * 直接从 TS 源码里提取对象字面量。
- *
- * 为什么不用 import：Node 解析 `.ts` 时相对 import 必须带扩展名，而这份文件
- * 里 import 了 `./types` 这类无扩展路径（Next 习惯），`node scripts/…` 直接
- * import 会失败。这里用正则 + `JSON.parse` 的宽松替代（Function 求值）读取，
- * 代价是这个脚本只读、不参与构建，风险可控。
- */
-function loadVerdicts() {
-  const src = readFileSync(join(ROOT, 'src', 'lib', 'tool-verdicts.ts'), 'utf8');
-  const marker = 'export const VERDICTS: Record<string, ToolVerdict> =';
-  const start = src.indexOf(marker);
-  if (start < 0) throw new Error('找不到 VERDICTS 定义');
-  const bodyStart = src.indexOf('{', start);
-  // 括号配平（跳过字符串里的花括号）
-  let depth = 0;
-  let inStr = null;
-  let end = -1;
-  for (let i = bodyStart; i < src.length; i++) {
-    const ch = src[i];
-    if (inStr) {
-      if (ch === '\\') i++;
-      else if (ch === inStr) inStr = null;
-      continue;
-    }
-    if (ch === "'" || ch === '"' || ch === '`') {
-      inStr = ch;
-      continue;
-    }
-    if (ch === '{') depth++;
-    else if (ch === '}') {
-      depth--;
-      if (depth === 0) {
-        end = i + 1;
-        break;
-      }
-    }
-  }
-  if (end < 0) throw new Error('VERDICTS 花括号不配平');
-  const literal = src.slice(bodyStart, end);
-  // 该字面量是合法 JS（键用单引号），用 Function 求值最省事。
-  return new Function(`return (${literal});`)();
-}
-
 const tools = JSON.parse(readFileSync(join(ROOT, 'data', 'tools.json'), 'utf8'));
 const slugs = new Set(tools.map((t) => t.slug));
-const verdicts = loadVerdicts();
+const verdicts = JSON.parse(readFileSync(join(ROOT, 'data', 'verdicts.json'), 'utf8'));
+
+if (!Array.isArray(verdicts)) {
+  console.error('data/verdicts.json 必须是一个数组（每条一行）');
+  process.exit(1);
+}
 
 const errors = [];
 const warnings = [];
 const today = new Date().toISOString().slice(0, 10);
+const seen = new Set();
 
 const checkText = (slug, field, value, max) => {
   if (typeof value !== 'string' || !value.trim()) {
@@ -79,13 +42,24 @@ const checkText = (slug, field, value, max) => {
   }
 };
 
-for (const [slug, v] of Object.entries(verdicts)) {
-  if (!slugs.has(slug)) {
-    errors.push(`${slug} 不在 data/tools.json 里（这一页永远不会显示这条判断）`);
+for (const row of verdicts) {
+  if (!row || typeof row !== 'object') {
+    errors.push('存在不是对象的条目');
     continue;
   }
-  if (!v || typeof v !== 'object') {
-    errors.push(`${slug} 的值不是对象`);
+  const { slug, ...v } = row;
+  if (typeof slug !== 'string' || !slug.trim()) {
+    errors.push('存在缺少 slug 的条目');
+    continue;
+  }
+  if (seen.has(slug)) {
+    errors.push(`${slug} 重复（data/verdicts.json 里每个 slug 只能出现一次）`);
+    continue;
+  }
+  seen.add(slug);
+
+  if (!slugs.has(slug)) {
+    errors.push(`${slug} 不在 data/tools.json 里（这一页永远不会显示这条判断）`);
     continue;
   }
 
@@ -140,7 +114,7 @@ for (const [slug, v] of Object.entries(verdicts)) {
   }
 }
 
-const count = Object.keys(verdicts).length;
+const count = verdicts.length;
 console.log(`verdicts：${count} 条 / 目录 ${slugs.size} 个工具（覆盖 ${((count / slugs.size) * 100).toFixed(1)}%）`);
 
 if (warnings.length) {

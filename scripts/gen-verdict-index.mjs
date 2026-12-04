@@ -1,15 +1,13 @@
 /**
  * 生成客户端判断数据 `data/verdict-index.json`。
  *
- * 背景：`src/lib/tool-verdicts.ts` 里 363 条人工判断是**服务端**模块（它是
- * `src/lib/` 下的 TS 常量，约 3000 行）。`/decide`（帮我选）与 `/favorites`
- * （我的工具栈）都要在浏览器里读它 —— 但客户端组件不能 import 它，否则
- * 每页都要背一份 TS 源码；也不该 import `@/lib/data`（14 MB 正文）。
+ * 源数据：`data/verdicts.json`（一条一行，人工维护）。`/decide`（帮我选）与
+ * `/favorites`（我的工具栈）都要在浏览器里读判断，但客户端不能 import
+ * 服务端的 JSON 源，也不该 import `@/lib/data`（14 MB 正文）。
  *
- * 这里把「判断」与「卡片需要的事实」合成一份**只含 363 条**的紧凑数据：
+ * 这里把「判断」与「卡片需要的事实」合成一份只含判断条目的紧凑数据：
  * 名称 / 图标 / 分类 / 标签 / 价格档 / 平台 / 更新时间 + 判断正文。
- * 每小时后的 JSON 约 150–200 KB（br 后约 50 KB），只有 /decide 与 /favorites
- * 两条路由会加载它。
+ * 只有 /decide 与 /favorites 两条路由会加载它。
  *
  *   node scripts/gen-verdict-index.mjs          写入 data/verdict-index.json
  *   node scripts/gen-verdict-index.mjs --check  只校验是否最新（CI 用）
@@ -27,9 +25,7 @@ const OUT = join(ROOT, 'data', 'verdict-index.json');
 
 const read = (rel) => JSON.parse(readFileSync(join(ROOT, rel), 'utf8'));
 
-const { VERDICTS } = await import(
-  new URL('../src/lib/tool-verdicts.ts', import.meta.url).href
-);
+const verdicts = read('data/verdicts.json');
 const { decodeSearchIndex } = await import(
   new URL('../src/lib/search.ts', import.meta.url).href
 );
@@ -37,12 +33,13 @@ const { decodeSearchIndex } = await import(
 const records = decodeSearchIndex(read('data/search-index.json'));
 const bySlug = new Map(records.map((r) => [r.s, r]));
 
-/** 条目按 `VERDICTS` 的书写顺序（分类分组、组内按被比较频次），不重排。 */
+/** 条目按 `data/verdicts.json` 的数组顺序（分类分组、组内按被比较频次），不重排。 */
 const items = {};
 const missing = [];
 let maxChecked = '';
 
-for (const [slug, v] of Object.entries(VERDICTS)) {
+for (const row of verdicts) {
+  const { slug, ...v } = row;
   const rec = bySlug.get(slug);
   if (!rec) {
     missing.push(slug);
@@ -97,7 +94,7 @@ if (missing.length) {
 const payload = {
   v: 1,
   generatedAt: maxChecked || '',
-  source: 'src/lib/tool-verdicts.ts',
+  source: 'data/verdicts.json',
   count: Object.keys(items).length,
   catalogCount: records.length,
   items,
@@ -112,7 +109,7 @@ if (check) {
     process.exit(1);
   }
   if (readFileSync(OUT, 'utf8') !== json) {
-    console.error('data/verdict-index.json 与 tool-verdicts.ts 不一致，跑 npm run gen:verdicts');
+    console.error('data/verdict-index.json 与 data/verdicts.json 不一致，跑 npm run gen:verdicts');
     process.exit(1);
   }
   console.log('verdict-index.json 已是最新');

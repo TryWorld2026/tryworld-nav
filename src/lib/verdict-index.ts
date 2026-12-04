@@ -1,13 +1,15 @@
 /**
  * 客户端判断数据 —— 「怎么选」在浏览器侧的唯一入口。
  *
- * 数据由 `scripts/gen-verdict-index.mjs` 从 `src/lib/tool-verdicts.ts`
+ * 数据由 `scripts/gen-verdict-index.mjs` 从 `data/verdicts.json`
  * 生成到 `data/verdict-index.json`（条数与体积由数据决定，br 后约 47 KB）。
- * 为什么不让客户端直接 import 那个 TS 模块：它是服务端常量表，直接 import
- * 会把 3000 行源码打进 bundle；而 `@/lib/data` 更不可能（14 MB 正文）。
+ * 为什么不让客户端直接 import 那个 TS 模块：它会加载 209 KB 的
+ * `data/verdicts.json`，而客户端只需要 508 条判断的紧凑版本；
+ * `@/lib/data` 更不可能（14 MB 正文）。
  *
  * 只有两条路由会加载这份数据：`/decide`（帮我选）与 `/favorites`（我的工具栈）。
- * 其余页面继续走服务端的 `tool-verdicts.ts`，一个字都不多付。
+ * 其余页面继续走服务端的 `tool-verdicts.ts`（它只加载 `data/verdicts.json`），
+ * 一个字都不多付。
  *
  * **这不是「推荐算法」的数据**：这里只有人工写下的判断原文、价格与平台事实。
  * 任何打分/排序都必须在调用方**可解释**（见 `lib/decide.ts` 的注释），
@@ -75,7 +77,7 @@ if (!wire || wire.v !== 1) {
   throw new Error('verdict-index 需要 v:1 的 wire 格式，跑 npm run gen:verdicts 重新生成');
 }
 
-/** slug → 判断。顺序 = `tool-verdicts.ts` 的书写顺序（分类分组）。 */
+/** slug → 判断。顺序 = `data/verdicts.json` 的数组顺序（分类分组）。 */
 export const VERDICTS_BY_SLUG: Record<string, VerdictEntry> = wire.items;
 
 /** 判断条数（用于「有多少条和你相关」这类口径）。 */
@@ -89,8 +91,3 @@ export const VERDICT_BASIS = {
   generatedAt: wire.generatedAt,
   source: wire.source,
 } as const;
-
-/** slug → 判断；没有写过判断的工具返回 `undefined`（调用方据此降级）。 */
-export function verdictOf(slug: string): VerdictEntry | undefined {
-  return VERDICTS_BY_SLUG[slug];
-}

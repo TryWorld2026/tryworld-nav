@@ -85,16 +85,18 @@ function contentBuildId() {
     'data/llms.txt',
     // 2026-10-18 起，客户端需要的两份派生数据由 `npm run gen:all` 生成：
     //   - nav.json            26 分类 / 5 推荐 / 9 标签（页眉、侧栏、搜索面板）
-    //   - search-index.json   2081 条搜索索引（命令面板与 /tools 的筛选）
+    //   - search-index.json   2534 条搜索索引（命令面板与 /tools 的筛选）
     // 它们都进页面与产物，必须参与哈希；否则「只改了搜索索引」不会换 buildId，
     // 浏览器缓存命中旧 chunk，线上还是旧结果。
     'data/nav.json',
     'data/search-index.json',
-    // 2026-10-23：363 条人工判断的客户端版本（`/decide` 与 `/favorites` 用），
-    // 由 `scripts/gen-verdict-index.mjs` 从 `src/lib/tool-verdicts.ts` 生成。
+    // 人工判断的客户端版本（`/decide` 与 `/favorites` 用），由
+    // `scripts/gen-verdict-index.mjs` 从 `data/verdicts.json` 生成。
     // 只改判断正文却没重新生成时 `gen:check` 会先拦；这里再兜一层缓存失效，
     // 否则浏览器会命中旧的判断 chunk。
     'data/verdict-index.json',
+    // 判断数据的源文件：工具页、对比页、首页都会渲染它，必须参与 buildId。
+    'data/verdicts.json',
   ]) {
     try {
       h.update(rel);

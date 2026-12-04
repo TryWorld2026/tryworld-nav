@@ -53,8 +53,8 @@ node --test --test-name-pattern="汉堡菜单" tests/interaction.test.mjs   # �
 | `data/search-index.json` | `scripts/generate-search-index.mjs` | 2534 条 v2 紧凑 wire（分类/标签/关键词/平台都是共享字典 ID，平台用 bitmask，价格 0–4，更新时间 Unix 日序） | 268 KB（br 71.4 KB） | 命令面板、`/tools` 筛选、`/tools` 与分类页/集合页的卡片、资讯的「站内收录」chip |
 | `data/verdict-index.json` | `scripts/gen-verdict-index.mjs` | **508 条人工判断**的客户端版本：判断原文 + 名称/图标/分类/标签/价格档/平台/更新时间/目录序号 | 278 KB（br 约 46.7 KB） | 只有 `/decide` 与 `/favorites` 两条路由加载 |
 
-> 第三份是 2026-10-23 加的。判断原文住在 `src/lib/tool-verdicts.ts`（3000 行 TS 常量），
-> 客户端不能 import 它，也不能 import `@/lib/data`，所以只能生成一份 JSON。
+> 第三份是 2026-10-23 加的。判断原文住在 `data/verdicts.json`（508 条，一条一行），
+> 服务端由 `src/lib/tool-verdicts.ts` 加载；客户端不能 import 它，也不能 import `@/lib/data`，所以只能生成一份 JSON。
 > **改判断后必须跑 `npm run gen:verdicts`**（已并入 `gen:all` / `gen:check`）。
 > `generatedAt` 取「条目里最大的 `checkedAt`」，不读墙钟 —— 否则构建产物每天都不一样。
 > 目录/判断计数由 `nav.json.counts` 与 `verdict-index.json.catalogCount` 提供，页面不要硬编码。
@@ -113,7 +113,7 @@ node --test --test-name-pattern="汉堡菜单" tests/interaction.test.mjs   # �
   条件已经在 URL 里）。这一站最自然的传播单位是**一组条件**，不是单个工具页。
 
 
-### 「怎么选」判断数据（`src/lib/tool-verdicts.ts`）
+### 「怎么选」判断数据（`data/verdicts.json`）
 
 - **人工维护，不是抓取产物**。字段：`bestFor / notFor / diff / vs / price / confidence`。
 - 当前 **508 条 / 2534（20.0%）**，覆盖 26/26 分类的 rank 1–12。
@@ -256,7 +256,8 @@ TSC 的 `moduleResolution: bundler` 又不接受 `.ts` 后缀。两边都要成�
 - `.ink-band`（`@layer utilities`）是全站唯一的强对比墨色面，用于 hero、资讯报头、
   日报头条。不要在其他地方自造深底。
 - 字体：Noto Sans SC 是 100–900 **可变字体**，所以 `font-weight: 650` 合法且是标题默认档；
-  Fraunces 只用于英文点题。字体在 `public/fonts/`，通过 `@import` 引入。
+  Fraunces 已删除。`src/app/fonts.css` 里有 101 条 `@font-face`，由 `layout.tsx`
+  直接 import（不要改回 `@import`）；woff2 文件在 `public/fonts/`。
 
 ### 标志：试界 TryWorld 的蓝色 T 标
 
@@ -359,6 +360,6 @@ lint / tsc / **build**——其中 build 是**检查而非部署源**，它在�
 | **卡片底部那行价格/平台/新鲜度不显示也不报错** | `ToolMiniCard` 收到裸 `Tool`（没有 `price`/`platforms`/`updated`）。必须过 `cardFromTool()` 或 `cardFromRecord()` |
 | **`node --test` 报 `Cannot find module './xxx'`** | 被测试的 `src/lib/*.ts` 里写了无扩展名的相对 import。Node 原生 TS 解析要求带扩展名，而 TSC 的 bundler 解析不接受 `.ts` 后缀 —— 被测试的文件必须**零 import** |
 | **「验收」报出一个实际不存在的缺陷** | 读了**旧的 `out/`**。这个仓库的产物会被反复重建，拿旧构建下结论会浪费一整轮修复。**验收结论必须标明基于哪次构建** —— 判据是 `ls -la out/index.html` 的 mtime 与 `git log -1` 的时刻对比 |
-| **页面上写了条件性承诺但对应结构不存在** | 文案与条件渲染脱钩（实测三处：`/news` 来源数、`/collections`「六个代表工具」、`/compare`「先看事实差异」）。**判据是「这句话是否描述页面上有什么」，不是「它是不是文案」** —— 凡是「先看 X」「下面有 Y」「每张卡上是 Z」这类描述页面结构的话，旁边必须有对应的条件渲染或数据断言。`npm test` 测不到它，唯一可行的防线是**承诺与渲染写在同一个文件里**（所以这类文案**不要**抽进 `data/`）。反例：`tool-verdicts.ts` 的 `bestFor`/`notFor` 抽在数据里是**安全**的，因为它们描述工具本身、不描述页面结构 |
+| **页面上写了条件性承诺但对应结构不存在** | 文案与条件渲染脱钩（实测三处：`/news` 来源数、`/collections`「六个代表工具」、`/compare`「先看事实差异」）。**判据是「这句话是否描述页面上有什么」，不是「它是不是文案」** —— 凡是「先看 X」「下面有 Y」「每张卡上是 Z」这类描述页面结构的话，旁边必须有对应的条件渲染或数据断言。`npm test` 测不到它，唯一可行的防线是**承诺与渲染写在同一个文件里**（所以这类文案**不要**抽进 `data/`）。反例：`data/verdicts.json` 的 `bestFor`/`notFor` 抽在数据里是**安全**的，因为它们描述工具本身、不描述页面结构 |
 | **`/tools` 右栏只剩搜索框，工具网格被推到整条左栏之后** | 右栏的 `</div>` 提前闭合，结果头与网格落到了两栏 grid 外面。**TSC、eslint、build 全都不报错** —— JSX 标签是配平的，只是层级错了。2026-10-23 实测：1440 首屏一张卡都看不到，`grid.getBoundingClientRect().y` 从 466 变成 1128。判据是**测量**而不是肉眼：卡片的 y 坐标必须小于左栏高度 |
 | **对比表里一个价格被渲染成两条列表**（`$20 / 月` → `$20`、`月`） | 用「字符串里有没有 `LIST_SEP`」决定要不要拆多行。判据必须是**字段语义**（只有 平台/适合/不适合 是多值），不是字符巧合 |

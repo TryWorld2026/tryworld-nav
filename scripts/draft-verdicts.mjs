@@ -2,7 +2,7 @@
  * 从 prose 里抽取「价格 / 适用场景」候选，生成人工审阅用的草稿。
  *
  * ⚠️ **这个脚本绝不写 data/ 或 src/**。它的唯一产物是 `work/verdict-drafts.md`，
- * 供编辑逐条核对后手工写进 `src/lib/tool-verdicts.ts`。
+ * 供编辑逐条核对后手工写进 `data/verdicts.json`。
  *
  * 为什么必须人工：判断数据里有「不适合谁」「与同类差异」「起价」这类事实性
  * 主张。写错一个价格，比不写更伤信任 —— 而这个站的定位是导航，不是评测。
@@ -102,7 +102,7 @@ const lines = [
   '# verdict-drafts · 「怎么选」候选草稿',
   '',
   '> 由 `scripts/draft-verdicts.mjs` 生成，**仅供人工审阅**。',
-  '> 核对后请手工写进 `src/lib/tool-verdicts.ts`（不要直接改这个文件，下次会覆盖）。',
+  '> 核对后请手工写进 `data/verdicts.json`（不要直接改这个文件，下次会覆盖）。',
   '',
   `共 ${list.length} 条。`,
   '',
@@ -135,5 +135,5 @@ mkdirSync(OUT_DIR, { recursive: true });
 writeFileSync(OUT, lines.join('\n'));
 console.log(
   `verdict 草稿写入 ${OUT}\n条目 ${list.length} 条，其中有正文价格段 ${withPrice} 条。\n` +
-    `下一步：人工核对后写进 src/lib/tool-verdicts.ts，再跑 node scripts/check-verdicts.mjs`,
+    `下一步：人工核对后写进 data/verdicts.json，再跑 node scripts/check-verdicts.mjs`,
 );
