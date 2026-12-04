@@ -335,6 +335,34 @@ export type StackVerdictFacts = {
 };
 
 /**
+ * 判断条目 → `toStackTool` 需要的判断字段。
+ *
+ * `/favorites` 与 `/stack` 都要做这一步；两处各写一遍时，价格拼法
+ * （`$20 / 月`）与空值口径曾经有漂移风险。没有条目返回 null。
+ */
+export function stackVerdictFacts(
+  v?: {
+    bestFor?: readonly string[];
+    notFor?: readonly string[];
+    diff?: string;
+    verdictPrice?: { free?: string; from?: number; currency?: string; period?: string };
+  },
+): StackVerdictFacts | null {
+  if (!v) return null;
+  const p = v.verdictPrice;
+  return {
+    bestFor: [...(v.bestFor ?? [])],
+    notFor: [...(v.notFor ?? [])],
+    diff: v.diff ?? '',
+    freeQuota: p?.free ?? '',
+    fromPrice:
+      p?.from !== undefined && p.currency && p.period
+        ? `${p.currency === 'USD' ? '$' : '¥'}${p.from} / ${p.period}`
+        : '',
+  };
+}
+
+/**
  * 合并三方数据成一条 `StackTool`。
  *
  * **一律以目录为准，回退到收藏快照**：收藏快照是「用户点收藏那一刻」的

@@ -10,6 +10,7 @@ import { updatedMonth } from '@/lib/decide';
 import {
   buildStackCompareRows,
   buildStackMarkdown,
+  stackVerdictFacts,
   toStackTool,
   type StackTool,
 } from '@/lib/stack-export';
@@ -171,20 +172,7 @@ export function SharedStack() {
           categoryName: row.cat?.name ?? '',
           updated: row.updated ? `${row.updated}更新` : '',
         },
-        verdict: row.verdict
-          ? {
-              bestFor: row.verdict.bestFor,
-              notFor: row.verdict.notFor,
-              diff: row.verdict.diff,
-              freeQuota: row.verdict.verdictPrice?.free,
-              fromPrice:
-                row.verdict.verdictPrice?.from &&
-                row.verdict.verdictPrice.currency &&
-                row.verdict.verdictPrice.period
-                  ? `${row.verdict.verdictPrice.currency === 'USD' ? '$' : '¥'}${row.verdict.verdictPrice.from} / ${row.verdict.verdictPrice.period}`
-                  : undefined,
-            }
-          : null,
+        verdict: stackVerdictFacts(row.verdict),
         url: `${SITE.url}/tools/${row.slug}`,
         stale: row.stale,
       }),

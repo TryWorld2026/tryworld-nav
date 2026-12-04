@@ -16,5 +16,3 @@ import type { FreeTokensData } from './free-tokens-parse';
 export type { FreeTokenItem, FreeTokenGroup, FreeTokensData } from './free-tokens-parse';
 
 export const FREE_TOKENS = raw as FreeTokensData;
-
-export const FREE_TOKEN_COUNT = FREE_TOKENS.total;

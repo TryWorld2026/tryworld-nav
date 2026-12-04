@@ -81,8 +81,3 @@ export function topComparePairs(count = 7): ComparePair[] {
 export function comparePairBySlug(slug: string): ComparePair | null {
   return allComparePairs().find((p) => p.slug === slug) ?? null;
 }
-
-/** 这个 slug 是否存在于目录（`compare/[slug]` 的 `generateStaticParams` 用）。 */
-export function isCatalogSlug(slug: string): boolean {
-  return toolBySlug.has(slug);
-}

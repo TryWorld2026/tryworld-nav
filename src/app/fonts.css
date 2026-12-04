@@ -19,8 +19,8 @@
  * 构建期的资源清单。public/fonts/ 里的 woff2 文件**没有删**：媒体目录不在 git，
  * 删文件要连带备份与部署守卫，不值得为静态文件冒这个险。
  *
- * 这个文件由品牌包 public/fonts/fonts.css 派生，删块逻辑见下方声明顺序：
- * 101 条 Noto 声明原样保留，12 条 Fraunces 整块移除。
+ * 这个文件是品牌包 101 条 Noto 声明的运行时版本；12 条 Fraunces 已移除。
+ * 原始品牌包 CSS（含 Fraunces）只保留在 git 历史里，运行时不再需要它。
  */
 @font-face {
   font-family: 'Noto Sans SC';

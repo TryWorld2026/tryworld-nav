@@ -36,6 +36,7 @@ import {
   buildStackPlainText,
   countStale,
   stackFileName,
+  stackVerdictFacts,
   toStackTool,
   type StackTool,
 } from '@/lib/stack-export';
@@ -136,18 +137,7 @@ export function FavoritesList() {
               categoryName: it.category?.name ?? '',
               updated: '',
             },
-        verdict: v
-          ? {
-              bestFor: v.bestFor,
-              notFor: v.notFor,
-              diff: v.diff,
-              freeQuota: v.verdictPrice?.free,
-              fromPrice:
-                v.verdictPrice?.from && v.verdictPrice.currency && v.verdictPrice.period
-                  ? `${v.verdictPrice.currency === 'USD' ? '$' : '¥'}${v.verdictPrice.from} / ${v.verdictPrice.period}`
-                  : undefined,
-            }
-          : null,
+        verdict: stackVerdictFacts(v),
         url: `${SITE.url}/tools/${it.slug}`,
         stale,
       });

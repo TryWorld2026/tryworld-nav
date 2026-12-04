@@ -24,8 +24,3 @@ export function NavMark({ className, title }: { className?: string; title?: stri
     />
   );
 }
-
-/** 兼容旧调用；与 NavMark 使用同一张位图。 */
-export function NavMarkBold({ className, title }: { className?: string; title?: string }) {
-  return <NavMark className={className} title={title} />;
-}

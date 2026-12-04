@@ -140,7 +140,6 @@ export const sections = (rawSections as {
   tools: s.tools.map((t) => ({ ...t, icon: asset(t.icon), image: asset(t.image) })),
 }));
 
-export const hotCategories = categories.filter((c) => c.hot);
 export const allCategories = categories;
 
 /**

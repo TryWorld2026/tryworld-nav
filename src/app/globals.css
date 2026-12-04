@@ -98,7 +98,7 @@
   h6 {
     font-weight: 700;
   }
-  /* 可选字重：Noto Sans SC 是 100–900 的可变字体（见 public/fonts/fonts.css）。
+  /* 可选字重：Noto Sans SC 是 100–900 的可变字体（见 src/app/fonts.css）。
      深色底下 650 会显得发灰（亮字压在暗底上视觉重量衰减），所以 h1/h2 提到
      750 —— 比 700 更实，但仍是可变字重、不是假的 bold。 */
   h1,
@@ -316,7 +316,7 @@
   /* prose-headings:* — font family, colour and margin-top, all four levels. */
   :is(.tool-details, .article-content) :is(h1, h2, h3, h4, h5, h6, th) {
     color: hsl(var(--foreground));
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     margin-top: 1rem;
   }
 
@@ -778,9 +778,9 @@
   }
 }
 .text-gongke-muted { color: #6b6b70; }
+.text-gongke-paper { color: #0b0b0c; }
 .text-gongke-accent { color: #b8401c; }
 .text-gongke-earth { color: #a83a1a; }
-.text-gongke-paper { color: #0b0b0c; }
 .text-gongke-orange { color: #b8401c; }
 .sticker { box-shadow: none; border-color: #e6e6e2; background: #fff; }
 :is(.tool-details, .article-content) { color: #4c4c50; }
