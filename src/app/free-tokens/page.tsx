@@ -16,5 +16,11 @@ export const metadata: Metadata = withOg(
 );
 
 export default function FreeTokensPage() {
-  return <FreeTokensView initial={FREE_TOKENS} />;
+  return (
+    <div data-font="free-tokens">
+      <font-ignore>
+        <FreeTokensView initial={FREE_TOKENS} />
+      </font-ignore>
+    </div>
+  );
 }

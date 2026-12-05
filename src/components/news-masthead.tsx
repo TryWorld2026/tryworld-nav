@@ -64,11 +64,13 @@ export function NewsMasthead({
                   <Newspaper className="mt-1 h-4 w-4 shrink-0 text-gongke-accent" aria-hidden="true" />
                   <span className="min-w-0">
                     <span className="block text-[12px] uppercase tracking-[0.08em] text-muted-foreground">
-                      最新日报 · {formatDateFull(daily.date)} {weekdayZh(daily.date)}
+                      最新日报 · <font-ignore>{formatDateFull(daily.date)} {weekdayZh(daily.date)}</font-ignore>
                     </span>
-                    <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-foreground/80">
-                      {daily.lead?.title ?? '今日无大事发生'}
-                    </span>
+                    <font-ignore>
+                      <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-foreground/80">
+                        {daily.lead?.title ?? '今日无大事发生'}
+                      </span>
+                    </font-ignore>
                   </span>
                 </Link>
               )}
@@ -83,7 +85,9 @@ export function NewsMasthead({
                     <span className="block text-[12px] uppercase tracking-[0.08em] text-muted-foreground">
                       此刻最热 · {hotCount} 条
                     </span>
-                    <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-foreground/80">{hot.title}</span>
+                    <font-ignore>
+                      <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-foreground/80">{hot.title}</span>
+                    </font-ignore>
                   </span>
                 </Link>
               )}

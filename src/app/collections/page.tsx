@@ -37,7 +37,7 @@ export const metadata: Metadata = withOg(
  */
 export default function CollectionsPage() {
   return (
-    <div className="content-container pt-14 pb-10 md:pt-24">
+    <div className="content-container pt-14 pb-10 md:pt-24" data-font="collections-index">
       <PageHeader
         size="compact"
         className="mb-8 md:mb-10"

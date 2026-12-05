@@ -76,7 +76,7 @@ export default async function CollectionDetailPage({
     .filter((c): c is (typeof collections)[number] => Boolean(c));
 
   return (
-    <>
+    <div data-font="collections-detail">
       <div className="border-b border-foreground/10 bg-background py-9 md:py-11">
         <div className="content-container">
           {/* 分类详情页头之下就有一条「返回所有分类」。合集详情原先只有
@@ -142,6 +142,8 @@ export default async function CollectionDetailPage({
               数据而不是渲染函数（客户端组件不能收函数 prop）。`cardFromTool()`
               仍必须在服务端先过一遍，否则裸 `Tool` 没有价格/平台/更新时间，
               卡片底部那条「可比较的事实」会整块不渲染。 */}
+          {/* 成员卡片是 h3；h1 与它们之间需要一个 h2 来承接标题层级。 */}
+          <h2 className="sr-only">集合内的工具</h2>
           <CategoryGrid
             cards={members.map(({ tool }) => cardFromTool(tool))}
             chipsBySlug={
@@ -208,6 +210,6 @@ export default async function CollectionDetailPage({
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

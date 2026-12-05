@@ -33,8 +33,9 @@ function TextLink({ href, children }: { href: string; children: ReactNode }) {
 
 export default function AboutPage() {
   return (
-    <ProsePage
-      title="关于我们"
+    <div data-font="about">
+      <ProsePage
+        title="关于我们"
       intro={`试界 TryWorld 是一个不按热度排的 AI 工具导航：${tools.length} 个工具，${VERDICT_COUNT} 条编辑判断，写清适合谁、不适合谁、和谁二选一。`}
     >
       <div className="grid grid-cols-3 gap-2 border-y border-border py-5">
@@ -152,5 +153,6 @@ export default function AboutPage() {
         分发链接，与收录顺序无关；如你在意，可自行搜索产品名进入官网。
       </p>
     </ProsePage>
+    </div>
   );
 }

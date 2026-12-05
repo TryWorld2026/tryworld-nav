@@ -2,6 +2,15 @@
   "name": "tryworld-portal",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.34"
+    }
+  },
   "description": "试界 TryWorld — AI 工具导航站",
   "scripts": {
     "dev": "next dev",
@@ -18,6 +27,10 @@
     "gen:og": "node scripts/gen-og.mjs",
     "verdicts:check": "node scripts/check-verdicts.mjs",
     "guides:check": "node scripts/check-guides.mjs",
+    "headings:check": "node scripts/check-headings.mjs",
+    "fonts:generate": "node scripts/generate-font-groups.mjs",
+    "fonts:check": "node scripts/check-fonts.mjs",
+    "build:fonts": "next build && node scripts/generate-font-groups.mjs && next build",
     "extras:check": "node scripts/check-extras.mjs",
     "verdicts:draft": "node scripts/draft-verdicts.mjs --limit 200",
     "assets:check": "node scripts/sync-assets.mjs --check",
@@ -37,6 +50,7 @@
     "test:unit": "node --test \"tests/news.test.mjs\" \"tests/news-period.test.mjs\" \"tests/fetch-aihot.test.mjs\" \"tests/search.test.mjs\" \"tests/favorites.test.mjs\" \"tests/filter-url.test.mjs\"",
     "test:interaction": "node --test \"tests/interaction.test.mjs\"",
     "test:layout": "node --test \"tests/layout.test.mjs\"",
+    "test:a11y": "node --test \"tests/a11y.test.mjs\"",
     "link:check": "node scripts/check-links.mjs",
     "link:apply": "node scripts/apply-link-health.mjs",
     "upstream:check": "node scripts/check-upstream.mjs",
@@ -49,19 +63,20 @@
     "clsx": "^2.1.1",
     "cmdk": "^1.0.4",
     "lucide-react": "^0.469.0",
-    "next": "^15.5.4",
+    "next": "^15.5.29",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "tailwind-merge": "^2.6.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/eslintrc": "^3.3.7",
     "@types/node": "^22.10.5",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.17.0",
-    "eslint-config-next": "^15.5.4",
+    "eslint-config-next": "^15.5.29",
     "playwright": "^1.49.1",
     "postcss": "^8.4.49",
     "serve": "^14.2.6",

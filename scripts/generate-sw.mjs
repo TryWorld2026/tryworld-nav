@@ -15,7 +15,7 @@
  * 静态导出的页面 HTML 里写死了 buildId 与 `_next/static/*` 的清单，部署一次
  * 就换一批 chunk 文件名；缓存下来的旧 HTML 在下次上线后会引用已经不存在的
  * JS，表现成「白屏 / 点了没反应」，比离线页难排查得多。可缓存的只有内容哈希
- * 命名的 `_next/static`、字体切片与缩略图。
+ * 命名的 `_next/static`、字体子集与缩略图。
  *
  * 为什么版本要注入而不是写死：CACHE 名一变，activate 才会清掉上一版的缓存，
  * 否则旧 chunk 永远留着，缓存只增不减。
@@ -84,10 +84,10 @@ const CACHE = PREFIX + VERSION;
 const OFFLINE_URL = '${OFFLINE_URL}';
 
 /**
- * 可以 cache-first 的路径：内容哈希命名或按内容切片，URL 变了内容才会变。
+ * 可以 cache-first 的路径：内容哈希命名，URL 变了内容才会变。
  *
  *   /_next/static/  —— Next 的 chunk / CSS / 字体，文件名里带内容哈希
- *   /fonts/         —— Noto Sans SC 的 unicode-range 切片，静态不变
+ *   /fonts/         —— 按页面字体组生成的 Noto Sans SC 子集，文件名带内容哈希
  *   /assets/thumbs/ —— 缩略图（scripts/gen-thumbs.mjs 生成），按 slug 命名
  *
  * 其余一律不拦截：工具图标与截图（/assets/icons|shots）是 4000+ 张，逐个

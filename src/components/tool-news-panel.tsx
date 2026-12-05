@@ -11,7 +11,7 @@ import { formatDateShort } from '@/lib/news';
  * 读资讯的人回不到工具页，找工具的人看不到站内有资讯。这个面板补上反方向：
  * 某个工具被资讯提到过，就在它的详情页列出来。
  *
- * 数据在构建期算（`newsForTool` 扫 124 条标题/摘要），没有匹配就整块不渲染 ——
+ * 数据在构建期算（`newsForTool` 扫构建快照里的资讯标题/摘要），没有匹配就整块不渲染 ——
  * 大多数长尾工具不会有资讯，空盒子比没有更糟。
  */
 export function ToolNewsPanel({ slug, name }: { slug: string; name: string }) {

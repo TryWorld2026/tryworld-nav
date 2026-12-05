@@ -31,7 +31,7 @@ export const metadata: Metadata = withOg(
  */
 export default function HomePage() {
   return (
-    <>
+    <div data-font="home">
       <HomeHero />
       <HomePicks />
       <HomeStatement />
@@ -40,6 +40,6 @@ export default function HomePage() {
       <HomeNews />
       <HomeCloser />
       <HomeFriendLinks />
-    </>
+    </div>
   );
 }

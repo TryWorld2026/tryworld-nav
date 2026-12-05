@@ -7,7 +7,7 @@ import { withOg } from '@/lib/og';
 export const metadata: Metadata = withOg(
   {
     ...canonical('/community'),
-    title: '试界 TryWorld 社区',
+    title: 'AI 共创社区',
     description:
       '尝试，即世界。试界 TryWorld 是一个宁夏青年 AI 共创社区，从高校黑客松、项目组队与活动共创开始，让想法变成作品。',
   },
@@ -37,7 +37,7 @@ const PILLARS = [
 
 export default function CommunityPage() {
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="community">
       <section className="border-b border-border" aria-labelledby="community-heading">
         <div className="content-container py-16 md:py-24">
           <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">

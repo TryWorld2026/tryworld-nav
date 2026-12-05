@@ -412,3 +412,148 @@ test('场景指南 /guides 与四篇工作流子页均已生成', (t) => {
     assert.match(html, /场景指南/);
   }
 });
+
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * 2026-12-04 结构收口：
+ *   - 根布局是全站唯一的 <main>，页面组件再写一个会产生两个「主内容」地标；
+ *   - 页面标题只写自己的部分，站点名由 layout 的 title.template 追加一次；
+ *   - 首页 canonical 与 sitemap 必须使用同一地址形式（无尾斜杠）。
+ * ────────────────────────────────────────────────────────────────────────── */
+
+test('源码里只有根布局可以写 <main>', () => {
+  const offenders = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const p = join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(p);
+      } else if (/\.tsx?$/.test(entry.name)) {
+        const rel = p.slice(process.cwd().length + 1).replace(/\\/g, '/');
+        if (rel === 'src/app/layout.tsx') continue;
+        if (/<main[\s>]/.test(readFileSync(p, 'utf8'))) offenders.push(rel);
+      }
+    }
+  };
+  walk(join(process.cwd(), 'src'));
+  assert.deepEqual(offenders, [], `页面组件又渲染了 <main>：${offenders.join(', ')}`);
+});
+
+test('关键页面只有一个 <main> 地标', (t) => {
+  if (skipIfNoBuild(t)) return;
+  for (const rel of [
+    'index.html',
+    'tools.html',
+    'categories.html',
+    'decide.html',
+    'free-tokens.html',
+    'tools/lovart-ai.html',
+    'categories/ai-writing.html',
+    'guides.html',
+    'community.html',
+  ]) {
+    const html = page(rel);
+    assert.ok(html, `${rel} 应存在`);
+    const count = (html.match(/<main[\s>]/g) ?? []).length;
+    assert.equal(count, 1, `${rel} 应有且只有一个 <main>，实际 ${count}`);
+  }
+});
+
+test('页面标题只包含一次站点名', (t) => {
+  if (skipIfNoBuild(t)) return;
+  for (const rel of [
+    'community.html',
+    'guides.html',
+    'guides/short-drama.html',
+    'guides/paper.html',
+    'guides/ecommerce.html',
+    'guides/solo.html',
+  ]) {
+    const html = page(rel);
+    assert.ok(html, `${rel} 应存在`);
+    const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+    const brandCount = (title.match(/试界 TryWorld/g) ?? []).length;
+    assert.ok(brandCount <= 1, `${rel} 的 title 重复品牌：${title}`);
+  }
+});
+
+test('首页 canonical 与 sitemap 使用同一无尾斜杠地址', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const html = page('index.html');
+  assert.ok(html);
+  const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  assert.equal(canonical, 'https://nav.tryworld.com.cn');
+  const sitemap = readFileSync(join(OUT, 'sitemap.xml'), 'utf8');
+  assert.match(sitemap, /<loc>https:\/\/nav\.tryworld\.com\.cn<\/loc>/);
+  assert.ok(
+    !sitemap.includes('<loc>https://nav.tryworld.com.cn/</loc>'),
+    'sitemap 首页不应带尾斜杠（会与 canonical 形成两个地址）',
+  );
+});
+
+test('/tools 的标题层级为 h1 → h2 → 行标题 h3', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const html = page('tools.html');
+  assert.ok(html);
+  assert.match(html, /<h2[^>]*>工具列表<\/h2>/, '缺少工具列表的 h2');
+  const h1 = html.indexOf('<h1');
+  const h2 = html.indexOf('<h2');
+  const h3 = html.indexOf('<h3');
+  assert.ok(h1 >= 0 && h2 > h1 && h3 > h2, `标题顺序异常：h1=${h1} h2=${h2} h3=${h3}`);
+});
+
+
+test('工具页输出可解析的 BreadcrumbList 结构化数据', (t) => {
+  if (skipIfNoBuild(t)) return;
+  const html = page('tools/lovart-ai.html');
+  assert.ok(html);
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.ok(blocks.length >= 1, '缺少 JSON-LD');
+  const data = JSON.parse(blocks[0][1]);
+  assert.equal(data['@context'], 'https://schema.org');
+  assert.equal(data['@type'], 'BreadcrumbList');
+  assert.ok(Array.isArray(data.itemListElement) && data.itemListElement.length >= 2);
+  assert.equal(data.itemListElement[0].name, '工具');
+  assert.ok(
+    data.itemListElement.every((item) => typeof item.position === 'number' && item.name && item.item),
+    '每个面包屑项都应有 position / name / item',
+  );
+});
+
+test('关键模板的标题层级不跳级', (t) => {
+  if (skipIfNoBuild(t)) return;
+  // 全量扫描在 npm run headings:check（CI 构建后跑）；这里只抽查每类模板，
+  // 避免 Windows 冷缓存下读 3174 个 HTML 把默认测试拖到二十分钟。
+  const pages = [
+    'index.html',
+    'tools.html',
+    'categories.html',
+    'categories/ai-writing.html',
+    'collections.html',
+    'collections/editors-picks.html',
+    'tools/lovart-ai.html',
+    'tools/dora.html',
+    'tools/figjam.html',
+    'tools/mural-ai.html',
+    'guides.html',
+    'guides/paper.html',
+    'decide.html',
+    'free-tokens.html',
+  ];
+  const offenders = [];
+  for (const rel of pages) {
+    const html = page(rel);
+    if (!html) {
+      offenders.push(rel + ' 缺失');
+      continue;
+    }
+    const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+    for (let i = 1; i < levels.length; i++) {
+      if (levels[i] - levels[i - 1] > 1) {
+        offenders.push(rel + ' ' + levels[i - 1] + '->' + levels[i]);
+        break;
+      }
+    }
+  }
+  assert.deepEqual(offenders, [], '标题层级跳级：' + offenders.join(', '));
+});

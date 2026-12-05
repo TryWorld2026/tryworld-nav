@@ -56,7 +56,9 @@ function safeDate(iso: string | null | undefined): Date {
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...STATIC_ROUTES.map((route) => ({
-      url: `${SITE.url}${route}`,
+      // 与 `canonical('/')` 保持同一形式：首页不带尾斜杠。两处写法不一致时，
+      // 搜索引擎会看到两个「同一内容的首选地址」。
+      url: route === '/' ? SITE.url : `${SITE.url}${route}`,
       lastModified: CATALOG_UPDATED,
       changeFrequency: 'daily' as const,
       priority: route === '/' ? 1 : 0.8,

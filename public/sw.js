@@ -2,11 +2,11 @@
  * 试界 TryWorld Service Worker。
  *
  * 由 scripts/generate-sw.mjs 生成 —— 不要直接编辑这个文件，改脚本再重跑。
- * 版本：936735e6
+ * 版本：f543d3ad
  */
 'use strict';
 
-const VERSION = '936735e6';
+const VERSION = 'f543d3ad';
 const PREFIX = 'tw-';
 const CACHE = PREFIX + VERSION;
 
@@ -14,10 +14,10 @@ const CACHE = PREFIX + VERSION;
 const OFFLINE_URL = '/offline';
 
 /**
- * 可以 cache-first 的路径：内容哈希命名或按内容切片，URL 变了内容才会变。
+ * 可以 cache-first 的路径：内容哈希命名，URL 变了内容才会变。
  *
  *   /_next/static/  —— Next 的 chunk / CSS / 字体，文件名里带内容哈希
- *   /fonts/         —— Noto Sans SC 的 unicode-range 切片，静态不变
+ *   /fonts/         —— 按页面字体组生成的 Noto Sans SC 子集，文件名带内容哈希
  *   /assets/thumbs/ —— 缩略图（scripts/gen-thumbs.mjs 生成），按 slug 命名
  *
  * 其余一律不拦截：工具图标与截图（/assets/icons|shots）是 4000+ 张，逐个

@@ -30,7 +30,7 @@ export const metadata: Metadata = withOg(
 
 export default function SharedStackPage() {
   return (
-    <div className="content-container pt-14 pb-10 md:pt-24">
+    <div className="content-container pt-14 pb-10 md:pt-24" data-font="stack">
       <PageHeader
         size="compact"
         eyebrow="分享 · 只读"

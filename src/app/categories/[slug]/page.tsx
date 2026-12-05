@@ -53,7 +53,7 @@ export default async function CategoryDetailPage({
   const shown = list.slice(0, PREVIEW);
 
   return (
-    <main className="content-container">
+    <div className="content-container" data-font={`cat-${slug}`}>
       <nav aria-label="面包屑" className="flex items-center gap-2 pt-7 text-[12.5px] text-muted-foreground">
         <Link prefetch={false} href="/tools" className="transition-colors hover:text-foreground">
           工具
@@ -68,7 +68,6 @@ export default async function CategoryDetailPage({
 
       <header className="pt-7">
         <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-          <span className="mr-2.5 tabular-nums text-[#c2c2c4]">02</span>
           Scene · 场景
         </span>
         <h1 className="mt-3 text-[clamp(40px,5vw,64px)] font-semibold leading-[1.06] tracking-[-0.04em]">
@@ -92,6 +91,9 @@ export default async function CategoryDetailPage({
       </header>
 
       <div className="mt-10 border-t border-border">
+        {/* h1 是场景名，下面是每行工具的 h3；中间补一个不占位的 h2，
+            避免标题层级从 1 直接跳到 3。 */}
+        <h2 className="sr-only">工具列表</h2>
         <ToolRowHead />
         {shown.map((t) => (
           <ToolRow key={t.slug} tool={cardFromTool(t)} />
@@ -128,6 +130,6 @@ export default async function CategoryDetailPage({
             ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

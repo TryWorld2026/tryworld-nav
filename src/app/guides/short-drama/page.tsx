@@ -6,7 +6,7 @@ import { GuideArticle, type GuideData } from '@/components/guide-article';
 export const metadata: Metadata = withOg(
   {
     ...canonical('/guides/short-drama'),
-    title: '短剧从剧本到成片：一条能跑通的 AI 工具链 | 试界 TryWorld',
+    title: '短剧从剧本到成片：一条能跑通的 AI 工具链',
     description:
       '面向 1–3 人小团队的竖屏短剧流程：剧本、角色、分镜、镜头生成、配音口型、剪辑出海。每一步做什么、用什么、哪里最容易翻车。',
   },
@@ -142,5 +142,9 @@ const GUIDE = {
 } as const satisfies GuideData;
 
 export default function ShortDramaGuidePage() {
-  return <GuideArticle data={GUIDE} />;
+  return (
+    <div data-font="guides-short-drama">
+      <GuideArticle data={GUIDE} />
+    </div>
+  );
 }

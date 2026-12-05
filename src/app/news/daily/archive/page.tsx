@@ -26,14 +26,15 @@ export default function DailyArchivePage() {
   const groups = archiveGroups(dailyArchive);
 
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="news-daily">
       {/* `width="content"` 跟着下面这本 1760 的三列月份矩阵走：默认的
           `reading`（1088）在 2560 下比它右移 328px，是频道里错位最大的一页。 */}
       <NewsTabs active="daily" width="content" />
 
-      <div className="content-container">
-        <Link prefetch={false}
-          href="/news/daily"
+      <font-ignore>
+        <div className="content-container">
+          <Link prefetch={false}
+            href="/news/daily"
           className="mb-4 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
         >
           <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -100,7 +101,8 @@ export default function DailyArchivePage() {
         <p className="mt-10 text-xs text-muted-foreground">
           归档来自 AIHOT 公开接口，按北京时间切分日期。
         </p>
-      </div>
+        </div>
+      </font-ignore>
     </div>
   );
 }

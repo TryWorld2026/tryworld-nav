@@ -15,8 +15,9 @@ export const metadata: Metadata = withOg(
 
 export default function PrivacyPage() {
   return (
-    <ProsePage
-      title="隐私政策"
+    <div data-font="privacy">
+      <ProsePage
+        title="隐私政策"
       intro="我们尽量少地收集数据。当前版本不设账号系统，因此不存在账号相关的个人信息处理。"
     >
       <h2>一、我们不收集什么</h2>
@@ -68,5 +69,6 @@ export default function PrivacyPage() {
         前更新本政策并显著提示。
       </p>
     </ProsePage>
+    </div>
   );
 }

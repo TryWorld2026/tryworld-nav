@@ -48,7 +48,7 @@ export default async function WeeklyIssuePage({
   const next = weeklyReports[idx - 1] ?? null;
 
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="news-weekly">
       <NewsTabs active="weekly" width="period" />
       <div className="period-container mb-4">
         <Link prefetch={false}
@@ -59,12 +59,14 @@ export default async function WeeklyIssuePage({
           AI 周报 · 全部期次
         </Link>
       </div>
-      <NewsPeriodPage
-        report={report}
-        kind="weekly"
-        prev={prev ? { href: `/news/weekly/${prev.week}`, label: formatWeek(prev.week) } : null}
-        next={next ? { href: `/news/weekly/${next.week}`, label: formatWeek(next.week) } : null}
-      />
+      <font-ignore>
+        <NewsPeriodPage
+          report={report}
+          kind="weekly"
+          prev={prev ? { href: `/news/weekly/${prev.week}`, label: formatWeek(prev.week) } : null}
+          next={next ? { href: `/news/weekly/${next.week}`, label: formatWeek(next.week) } : null}
+        />
+      </font-ignore>
     </div>
   );
 }

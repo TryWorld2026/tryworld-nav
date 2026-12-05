@@ -26,7 +26,7 @@ export const metadata: Metadata = withOg(
  */
 export default function ToolsPage() {
   return (
-    <main className="content-container">
+    <div className="content-container" data-font="tools-index">
       <PageHeader
         className="pt-14 md:pt-24"
         eyebrow="Index · 工具索引"
@@ -37,6 +37,6 @@ export default function ToolsPage() {
       <div className="mt-11 pb-10">
         <ToolsExplorer categories={allCategories} tags={tags} />
       </div>
-    </main>
+    </div>
   );
 }

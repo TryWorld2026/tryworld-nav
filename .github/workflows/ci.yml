@@ -15,6 +15,7 @@
 #   lint          eslint . (next/core-web-vitals)
 #   tsc           full type check, no emit
 #   build         next build — catches prerender errors that lint/tsc miss
+#   fonts:check   every page's text is covered by its font group (no tofu)
 #
 # `deploy.yml` is separate: it restores a media snapshot from a GitHub Release
 # (`actions/cache` + `assets.tar.gz`) before building, so Workers Static Assets
@@ -131,6 +132,7 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
       - name: Typecheck
         run: npx tsc --noEmit
 
@@ -143,6 +145,14 @@ jobs:
         # 见文件顶部的说明。跑一次约 5 分钟，比"推到线上才发现构建挂了"便宜得多。
         run: npm run build
 
+      - name: Font coverage (reads out/)
+        # 字体是按「页面模板 + 主分类」分组的子集（scripts/generate-font-groups.mjs）。
+        # 每个页面只下载自己那组；本步骤用 data/font-unicode-ranges.json 的精确
+        # unicode-range 逐页核对可见文字，组字体没有时允许回退 core。少一个字就
+        # 失败，而不是线上出现豆腐块。数据更新引入新字后，按 README 的两遍流程
+        # 重新生成字体。
+        run: npm run fonts:check
+
       # ⚠️ 顺序很重要：产物断言（app-shell）与交互回归（interaction）都读 `out/`，
       # 而 2026-10-19 之前它们排在 Build **之前** —— 干净检出上 `out/` 不存在，
       # 于是 19 条产物断言 + 7 条交互断言在 CI 里 **100% skip**。其中"客户端
@@ -150,6 +160,11 @@ jobs:
       # 现在 build 先行，这些断言才真的执行。
       - name: Product assertions (reads out/)
         run: node --test tests/app-shell.test.mjs
+
+      - name: Heading structure (reads out/)
+        # 3174 页的冷读在 Windows 上很慢，所以不放进 npm test；CI 在 Linux
+        # 上跑一次全量扫描，拦住「页面模板从 h1 直接跳到 h3」这类读屏回归。
+        run: npm run headings:check
 
       - name: Interaction regression (needs a server)
         # 交互测试在没有服务器时会自动 skip（本地开发友好），但 CI 里必须真的跑：
@@ -170,5 +185,7 @@ jobs:
           # 才看得见。layout.test.mjs 守 320–1440 无横向滚动与 768 的关键列宽。
           npm run test:layout
           LAYOUT_STATUS=$?
+          npm run test:a11y
+          A11Y_STATUS=$?
           kill $SERVER_PID 2>/dev/null || true
-          exit $((STATUS + LAYOUT_STATUS))
+          exit $((STATUS + LAYOUT_STATUS + A11Y_STATUS))

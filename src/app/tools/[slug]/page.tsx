@@ -8,6 +8,7 @@ import { ToolProse } from '@/components/tool-details';
 import { ToolVerdict } from '@/components/tool-verdict';
 import { ToolNewsPanel } from '@/components/tool-news-panel';
 import { ToolRow } from '@/components/tool-row';
+import { JsonLd } from '@/components/json-ld';
 import { ToolRowCard } from '@/components/tool-card';
 
 import {
@@ -101,9 +102,28 @@ export default async function ToolDetailPage({
                 ? '状态待确认'
                 : '';
   const unavailable = status === 'dead' || status === 'acquired' || status === 'shutting-down';
+  // 与页面上面包屑同构：工具 / 主分类 / 当前工具。最后一个 item 也给出 URL，
+  // 让抓取器不必猜测当前页地址。
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '工具', item: `${SITE.url}/tools` },
+      ...(primary
+        ? [{ '@type': 'ListItem', position: 2, name: primary.name, item: `${SITE.url}/categories/${primary.slug}` }]
+        : []),
+      {
+        '@type': 'ListItem',
+        position: primary ? 3 : 2,
+        name: tool.name,
+        item: `${SITE.url}/tools/${slug}`,
+      },
+    ],
+  };
 
   return (
-    <main className="content-container">
+    <div className="content-container" data-font={primary ? `cat-${primary.slug}` : 'tools-index'}>
+      <JsonLd data={breadcrumb} />
       <nav aria-label="面包屑" className="flex min-w-0 items-center gap-2 pt-7 text-[12px] text-muted-foreground">
         <Link prefetch={false} href="/tools" className="shrink-0 transition-colors hover:text-foreground">
           工具
@@ -217,7 +237,9 @@ export default async function ToolDetailPage({
 
         <aside className="min-w-0 space-y-9 lg:sticky lg:top-[92px] lg:self-start">
           <ToolInfoPanel info={extras?.info ?? []} platforms={extras?.platforms ?? []} />
-          <ToolNewsPanel slug={tool.slug} name={tool.name} />
+          <font-ignore>
+            <ToolNewsPanel slug={tool.slug} name={tool.name} />
+          </font-ignore>
 
           <div>
             <h2 className="mb-2 text-[13px] font-medium tracking-[0.04em] text-muted-foreground">类似工具</h2>
@@ -247,6 +269,6 @@ export default async function ToolDetailPage({
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

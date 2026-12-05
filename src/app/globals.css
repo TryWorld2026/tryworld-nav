@@ -1,17 +1,25 @@
-/* 字体声明（101 条 Noto Sans SC 的 @font-face）现在在 `src/app/fonts.css`，
-   由 `layout.tsx` 与这份文件一起 import —— 两份 CSS 进同一条打包链路，产出
-   一个文件、一个 <link>。原先这里写的是 `@import url('/fonts/fonts.css')`，
-   而 CSS 的 @import 是串行的：浏览器要等 74 KB 的 globals.css 下载并解析到
-   这一行，才知道还有一个 106 KB 的字体样式表要拉，字体请求因此晚整整一个
-   RTT，而它偏偏卡在首屏文字上。详见 `src/app/fonts.css` 顶部注释。 */
+/* 字体声明现在在 `src/app/fonts.css`（由 scripts/generate-font-groups.mjs
+   生成：每个页面字体组一条 @font-face + 一条 body:has 映射），由 `layout.tsx`
+   与这份文件一起 import —— 两份 CSS 进同一条打包链路，产出一个文件、一个
+   <link>。原先这里写的是 `@import url('/fonts/fonts.css')`，而 CSS 的 @import
+   是串行的：浏览器要等 globals.css 下载并解析到这一行，才知道还有字体样式表
+   要拉，字体请求因此晚整整一个 RTT，而它偏偏卡在首屏文字上。 */
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* 字体子集生成器的动态内容边界：`display: contents` 不产生任何盒子，
+   子元素仍按原来的父级布局排版。见 src/types/jsx.d.ts 与
+   scripts/generate-font-groups.mjs。 */
+font-ignore {
+  display: contents;
+}
+
 @layer base {
   :root {
-    /* 全站只有一个字体族：Noto Sans SC（100–900 可变字体）。
+    /* 字体族由 `fonts.css` 按页面组切换：默认 core；带 data-font 的页面由
+       body:has 换成该组的独立 family，整页（含页眉页脚）只发一个字体请求。
        回退栈与品牌规范一致：PingFang SC / Microsoft YaHei 兜住中文。
 
        2026-10-27 清理：
@@ -25,7 +33,7 @@
          0 处（Fraunces 的 12 条 @font-face / 6 个 woff2 / 233 KB 早已删除）。
          留着的唯一效果是让浏览器为每一段 serif 文本白做一次族名匹配。
        · 变量名 `--font-inter` 本身也是历史遗留：它从来没有指向 Inter。 */
-    --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    --font-sans: 'Noto Sans SC core', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
 
     /* 浅色极简主题（2026-11-29）。
        画布 #FFFFFF · 正文 #0B0B0C · 次级文字 #6B6B70 · 分隔线 #E6E6E2

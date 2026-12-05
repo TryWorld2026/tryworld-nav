@@ -1,6 +1,6 @@
 # 试界 TryWorld · tryworld-nav
 
-> 2534 个 AI 工具，26 个场景，508 条编辑判断。\
+> 2,500+ 个 AI 工具，26 个场景，500+ 条编辑判断。\
 > 不按热度排，按你要做的事找。
 
 [线上站点](https://nav.tryworld.com.cn) · [怎么选](https://nav.tryworld.com.cn/decide) · [资讯](https://nav.tryworld.com.cn/news) · [Token 羊毛](https://nav.tryworld.com.cn/free-tokens) · [仓库](https://github.com/TryWorld2026/tryworld-nav)
@@ -19,8 +19,8 @@
 
 | | |
 |---|---|
-| 工具 | **2534** 个，26 个分类 |
-| 编辑判断 | **508** 条（20.0%），覆盖 26/26 分类的 rank 1–12 |
+| 工具 | **2,500+** 个，26 个分类 |
+| 编辑判断 | **500+** 条（约 20%），覆盖 26/26 分类的 rank 1–12 |
 | 静态页 | **2600+**（2026-11-30 构建为 2637 个 HTML） |
 | 资讯 | AIHOT 全量流；打开页面后客户端同步最新 100 条 |
 | Token 羊毛 | **60+** 条，打开页面后经同源 Worker 同步（随 AIHOT 更新） |
@@ -32,7 +32,7 @@
 |---|---|---|
 | 工具 | [`/tools`](https://nav.tryworld.com.cn/tools) | 搜索、分类、标签、价格、平台、排序；筛选条件全写进 URL，刷新/分享不丢 |
 | 场景 | [`/categories`](https://nav.tryworld.com.cn/categories) | 26 个场景，从「写代码」到「做视频」 |
-| 怎么选 | [`/decide`](https://nav.tryworld.com.cn/decide) | 16 个任务 × 预算 × 平台 × 偏好 → 3 个候选 + 「我们没选它」的反推荐；候选池只有 508 条有编辑判断的工具 |
+| 怎么选 | [`/decide`](https://nav.tryworld.com.cn/decide) | 16 个任务 × 预算 × 平台 × 偏好 → 3 个候选 + 「我们没选它」的反推荐；候选池只有有编辑判断的工具 |
 | 对比 | [`/compare`](https://nav.tryworld.com.cn/compare) | 由人工 `vs` 字段生成的二选一对比页，先摆事实，再并排判断 |
 | 资讯 | [`/news`](https://nav.tryworld.com.cn/news) | AIHOT 资讯流 + 日报 / 周报 / 月报 / 热点；打开后客户端直连 AIHOT 同步 |
 | Token 羊毛 | [`/free-tokens`](https://nav.tryworld.com.cn/free-tokens) | 每天 / 每周 / 每月可领的免费额度，按官方价折算人民币；打开后经同源 Worker 同步 |
@@ -46,7 +46,7 @@
 - **Next.js 15.5** App Router + **React 19** + **Tailwind CSS 3.4**，`output: 'export'` 纯静态导出。
 - **Cloudflare Workers Static Assets** 部署；`wrangler.toml` 里 `name = "tryworld-nav"`，自定义域名 `nav.tryworld.com.cn`。
 - **唯一的服务端端点**：`worker/index.mjs` 把 `/api/free-tokens.md` 代理到 AIHOT（对方的 `.md` 没有 CORS 头）。`run_worker_first = ["/api/*"]`，其余请求仍由 Static Assets 直接命中。
-- 字体：Noto Sans SC 可变字体；没有新增字体文件。
+- 字体：Noto Sans SC 可变字体（SIL OFL 1.1，许可证见 `public/fonts/OFL.txt`）。按「页面模板 + 主分类」分成 **53 组**（26 个分类组 + 26 个固定模板组 + `core`），每页只下载自己那组（`data-font` + `body:has()`），53 个 woff2 合计约 **13.64 MiB**。资讯流、首页资讯、工具相关资讯、Token 羊毛、日报/周报/月报/热点等动态区域用 `<font-ignore>` 排除，每日抓取的新字不会撑大字体组；这些区域缺字时回退系统 CJK。2026-12-05 实测首访字体传输：首页 129 KiB（原 1060）、`/tools` 144 KiB（原 1075）、资讯首页 88 KiB（原 1234）、Lovart 559 KiB（原 659）；3174 页逐一对比旧切片，没有一页变重。旧的 101 个 Unicode-block 切片已删除；旧的全站 4 档频率实验会让每页都下载 4 档（工具页从 663 KiB 涨到 835 KiB），已废弃。
 - 数据：`data/*.json` 在构建期读入 `src/lib/data.ts`（仅服务端），客户端只拿生成好的 `data/nav.json`、`data/search-index.json`、`data/verdict-index.json`。
 
 ## 设计
@@ -66,7 +66,7 @@
 scripts/fetch-aihot.mjs         → data/news.json          资讯流（ETag 增量）
 scripts/fetch-aihot-daily.mjs   → data/aihot-daily.json   日报 / 周报 / 月报 / 热点
 scripts/fetch-free-tokens.mjs   → data/free-tokens.json   Token 羊毛
-scripts/gen-verdict-index.mjs   → data/verdict-index.json 508 条判断的客户端版本
+scripts/gen-verdict-index.mjs   → data/verdict-index.json 有编辑判断的客户端版本
 ```
 
 - `npm run build` 的第一步就是抓取；断网时保留上一版数据并继续构建。
@@ -81,9 +81,19 @@ npm install
 npm run dev        # http://localhost:3000
 npm run build      # 抓取 + gen:all + Service Worker + 缩略图 + next build（约 8–11 分钟）
 npm test           # node --test；产物断言需先 build
+npm run verify     # 数据一致性 + census + 测试 + lint + 类型（提交前跑这个）
 npm run lint       # eslint .
 npx tsc --noEmit   # 类型检查
+npm run fonts:check # 构建后：逐页核对字体组覆盖（不需要 Python）
 ```
+
+**重新生成分组字体**（只在页面文字或数据变化后需要；普通构建不跑 Python）：
+
+```bash
+npx next build && npm run fonts:generate && npx next build
+```
+
+`fonts:generate` 读第一遍构建的 `out/**/*.html`，按每页的 `data-font` 收集字符并调用 fontTools 生成每组一个 woff2；`<font-ignore>` 包住的动态区域（资讯流、羊毛、日报/周报/月报/热点等）先整块移除再取字，所以每日抓取的新字不会改变字体组。第二遍构建把新字体与 `src/app/fonts.css` 打进去。提交生成物后，其他人 `npm run build` 不需要 Python。
 
 **媒体不在 git**：`public/assets/{icons,shots,tags,news}` 与 `public/assets/thumbs` 被 gitignore。没有它们也能 dev / build / test，只是图片 404；需要真实图片时从备份还原：
 
@@ -127,7 +137,9 @@ CI（`.github/workflows/deploy.yml`）每天定时构建并部署；媒体从 Gi
 ## 质量
 
 - `npm test`：全量 Node 测试，含解析器、Worker 代理、搜索结果、收藏 v1→v2、筛选 URL、卡片排序、产物断言与交互回归。
-- CI 跑：assets:check / news 字段校验 / census / test / lint / tsc / **build**；`deploy.yml` 另跑媒体校验。
+- `npm run verify`：提交前门禁（`gen:check` / census / verdicts / extras / guides / classnames / lint / tsc / test）。
+- axe 可访问性回归（WCAG 2.2 AA，critical / serious）与布局测试在预览服务器在线时运行；`npm audit` 当前为 0。
+- CI 跑：assets:check / news 字段校验 / census / headings:check / test / lint / tsc / **build** / fonts:check；交互步骤另跑 `test:layout` / `test:a11y`，`deploy.yml` 另跑媒体校验。
 - 两份「不许漂移」的实现用测试比对：`sortCards()` 与 `sortRecords()`，以及构建脚本与浏览器端共用同一个 `parseFreeTokens()`。
 - 改数据后跑 `npm run gen:all`；校验用 `npm run gen:check`、`npm run verdicts:check`、`npm run census`。
 
@@ -155,8 +167,8 @@ CI（`.github/workflows/deploy.yml`）每天定时构建并部署；媒体从 Gi
 
 ## 文档
 
-- [AGENTS.md](AGENTS.md)：架构、数据流、组件约定、容易踩的坑
-- [DEPLOY.md](DEPLOY.md)：部署、回滚、媒体快照、OAuth/Token
+- [AGENTS.md](AGENTS.md)：给智能体的根指令（约束与陷阱）
+- [DEPLOY.md](DEPLOY.md)：部署、回滚、媒体快照
 - [MIGRATION.md](MIGRATION.md)：媒体备份与还原
 - [设计稿](docs/superpowers/specs/2026-11-30-light-minimal-redesign.md)：浅色极简改版的完整规格
 

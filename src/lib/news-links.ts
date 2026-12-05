@@ -122,7 +122,7 @@ export function newsToolLinks(items: NewsItem[], limit = 3): Record<string, stri
  * 按资讯对象缓存匹配结果。
  *
  * `newsForTool` 会被每个工具详情页调用一次，而它内部要为每条资讯重扫约 2000
- * 个候选工具名。2081 个页面 × 124 条资讯 × 2000 次 `indexOf` ≈ 5 亿次，
+ * 个候选工具名。2081 个页面 × 全量资讯条数 × 2000 次 `indexOf` ≈ 5 亿次，
  * 全部是同一批数据的重复计算。构建进程里 `newsItems` 的对象身份是稳定的
  * （同一个模块实例），所以用 `WeakMap` 只算一次即可，行为完全不变。
  */

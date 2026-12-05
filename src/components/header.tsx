@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, Search, X } from 'lucide-react';
@@ -8,6 +8,7 @@ import { CommandDialog } from './command-dialog';
 import { NavMark } from './nav-mark';
 import { SITE } from '@/lib/site';
 import { navCounts } from '@/lib/nav';
+import { useBodyScrollLock } from '@/lib/use-body-scroll-lock';
 
 /**
  * 全站页眉（2026-11-29 浅色极简版）。
@@ -33,6 +34,12 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const menuPanelRef = useRef<HTMLDivElement>(null);
+  const menuCloseRef = useRef<HTMLButtonElement>(null);
+
+  // 菜单是全屏模态：打开时锁背景滚动、焦点移入、Tab 不逃出面板。
+  useBodyScrollLock(menuOpen);
 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
@@ -67,6 +74,55 @@ export function Header() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open, openPalette]);
+
+  // 路由变化（含浏览器前进/后退）一律收起菜单，避免它跨页残留。
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  // 视口变宽到 md 时菜单被 CSS 隐藏；如果只靠 CSS，状态与滚动锁都会留下，
+  // 页面会莫名其妙滚不动。这里主动关闭，和筛选抽屉的边界处理保持一致。
+  useEffect(() => {
+    if (!menuOpen) return;
+    const mq = window.matchMedia('(min-width: 768px)');
+    const sync = () => {
+      if (mq.matches) setMenuOpen(false);
+    };
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, [menuOpen]);
+
+  // 焦点：打开时移到关闭按钮，关闭时还给触发按钮。
+  useEffect(() => {
+    if (!menuOpen) return;
+    const prev = document.activeElement as HTMLElement | null;
+    const id = window.setTimeout(() => menuCloseRef.current?.focus(), 0);
+    return () => {
+      window.clearTimeout(id);
+      if (prev && document.contains(prev)) prev.focus();
+    };
+  }, [menuOpen]);
+
+  const trapMenuFocus = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'Tab') return;
+    const panel = menuPanelRef.current;
+    if (!panel) return;
+    const focusable = panel.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])',
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    if (!e.shiftKey && (active === last || !panel.contains(active))) {
+      e.preventDefault();
+      first.focus();
+    } else if (e.shiftKey && (active === first || !panel.contains(active))) {
+      e.preventDefault();
+      last.focus();
+    }
+  };
 
   return (
     <>
@@ -120,9 +176,13 @@ export function Header() {
                 <Search className="h-[17px] w-[17px]" aria-hidden="true" />
               </button>
               <button
+                ref={menuTriggerRef}
                 type="button"
                 onClick={() => setMenuOpen(true)}
                 aria-label="打开导航菜单"
+                aria-haspopup="dialog"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-nav-panel"
                 className="grid h-11 w-11 place-items-center rounded-full md:h-9 md:w-9 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground md:hidden"
               >
                 <Menu className="h-5 w-5" aria-hidden="true" />
@@ -135,13 +195,22 @@ export function Header() {
       <CommandDialog open={open} onOpenChange={openPalette} />
 
       {menuOpen && (
-        <div className="fixed inset-0 z-50 flex flex-col bg-background md:hidden">
+        <div
+          ref={menuPanelRef}
+          id="mobile-nav-panel"
+          role="dialog"
+          aria-modal="true"
+          aria-label="导航菜单"
+          onKeyDown={trapMenuFocus}
+          className="fixed inset-0 z-50 flex flex-col bg-background md:hidden"
+        >
           <div className="content-container flex h-[68px] shrink-0 items-center justify-between">
             <Link prefetch={false} href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2.5 text-[15px] font-semibold">
               <NavMark className="h-[22px] w-[22px]" />
               {SITE.name}
             </Link>
             <button
+              ref={menuCloseRef}
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="关闭导航菜单"

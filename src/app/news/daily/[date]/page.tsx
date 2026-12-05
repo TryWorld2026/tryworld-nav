@@ -64,7 +64,7 @@ export default async function DailyIssuePage({
   if (!report) notFound();
 
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="news-daily">
       <NewsTabs active="daily" width="rail" />
 
       {/* 与下方正文同一个 `.rail-container`。2026-10-18 起这条阶梯与
@@ -82,7 +82,9 @@ export default async function DailyIssuePage({
         </Link>
       </div>
 
-      <NewsDailyPage report={report} archive={dailyArchive} latestDate={latestDailyDate} />
+      <font-ignore>
+        <NewsDailyPage report={report} archive={dailyArchive} latestDate={latestDailyDate} />
+      </font-ignore>
     </div>
   );
 }

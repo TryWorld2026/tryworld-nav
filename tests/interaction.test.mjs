@@ -363,6 +363,21 @@ describe('移动端交互', () => {
       const close = page.locator("button[aria-label='关闭导航菜单']");
       assert.equal(await close.count(), 1, '菜单应出现');
       assert.ok(await close.first().isVisible(), '菜单面板应可见');
+      assert.equal(
+        await page.locator(MENU_BUTTON).first().getAttribute('aria-expanded'),
+        'true',
+        '菜单打开后 aria-expanded 应为 true',
+      );
+      assert.equal(
+        await page.evaluate(() => getComputedStyle(document.body).overflow),
+        'hidden',
+        '菜单打开时应锁住背景滚动',
+      );
+      assert.equal(
+        await page.evaluate(() => document.activeElement?.getAttribute('aria-label')),
+        '关闭导航菜单',
+        '打开菜单后焦点应移到关闭按钮',
+      );
 
       for (const href of ['/tools', '/categories', '/decide', '/news', '/free-tokens', '/community', '/favorites']) {
         assert.ok(
@@ -374,6 +389,16 @@ describe('移动端交互', () => {
       await close.first().click();
       await page.waitForTimeout(300);
       assert.equal(await close.count(), 0, '关闭按钮应关掉菜单');
+      assert.equal(
+        await page.locator(MENU_BUTTON).first().getAttribute('aria-expanded'),
+        'false',
+        '菜单关闭后 aria-expanded 应为 false',
+      );
+      assert.notEqual(
+        await page.evaluate(() => getComputedStyle(document.body).overflow),
+        'hidden',
+        '菜单关闭后应解除背景滚动锁',
+      );
 
       await page.locator(MENU_BUTTON).first().click();
       await page.waitForTimeout(300);

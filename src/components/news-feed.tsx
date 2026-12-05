@@ -93,7 +93,7 @@ export function NewsFeed({
   items: NewsItem[];
   /**
    * `{ [newsId]: toolSlug[] }` —— 构建期算好的「这条资讯里提到的站内工具」。
-   * 客户端不再重复匹配（2081 × 124 次子串扫描会拖慢首次渲染），
+   * 客户端不再重复匹配（2081 × 全量资讯条数的子串扫描会拖慢首次渲染），
    * 由 `lib/news-links.ts` 在 server component 里算一次。
    */
   toolLinks?: Record<string, string[]>;

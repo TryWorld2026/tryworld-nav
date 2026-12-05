@@ -49,7 +49,7 @@ export default function DailyIndexPage() {
   const latestStats = latest ? dailyStats(latest) : null;
 
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="news-daily">
       <NewsTabs active="daily" width="content" />
 
       <NewsMasthead
@@ -65,7 +65,7 @@ export default function DailyIndexPage() {
           </span>
           {latest && (
             <span>
-              最新：{formatDateFull(latest.date)}（{weekdayZh(latest.date)}）
+              最新：<font-ignore>{formatDateFull(latest.date)}（{weekdayZh(latest.date)}）</font-ignore>
             </span>
           )}
           <MastheadLink href="/news/hot">看此刻热点</MastheadLink>
@@ -79,8 +79,9 @@ export default function DailyIndexPage() {
           最新一期大卡本来就是左文右数的两栏结构，铺开后头条与统计各归其位；
           「全部往期」的日期 + 标题单行列表则加一列来消化多出来的宽度，
           而不是把每一行拉长。 */}
-      <div className="content-container">
-        {/* 最新一期：墨色大卡。原先是白卡 —— 在骨白页面上它就是一块更白的
+      <font-ignore>
+        <div className="content-container">
+          {/* 最新一期：墨色大卡。原先是白卡 —— 在骨白页面上它就是一块更白的
             方块，右边 60% 全空，读者第一眼找不到「今天讲什么」。现在用整块
             墨色 + 左文右数的两栏：左栏是头条，右栏是这一期的体量统计。 */}
         {latest && (
@@ -97,11 +98,11 @@ export default function DailyIndexPage() {
                     <span className="rounded-full bg-foreground px-2.5 py-1 font-semibold text-background">
                       最新一期
                     </span>
-                    <span className="inline-flex items-center gap-1 text-foreground/55">
+                    <span className="inline-flex items-center gap-1 text-muted-foreground">
                       <CalendarDays className="h-3 w-3" aria-hidden="true" />
                       {formatDateFull(latest.date)} · {weekdayZh(latest.date)}
                     </span>
-                    <span className="text-foreground/55">
+                    <span className="text-muted-foreground">
                       第 {issueNumber(dailyArchive, latest.date)} 期
                     </span>
                   </div>
@@ -143,7 +144,7 @@ export default function DailyIndexPage() {
                           <dd className="font-display text-2xl leading-none tabular-nums text-foreground">
                             {value}
                           </dd>
-                          <dt className="mt-1.5 text-2xs tracking-wide text-foreground/55">
+                          <dt className="mt-1.5 text-2xs tracking-wide text-muted-foreground">
                             {label}
                           </dt>
                         </div>
@@ -245,7 +246,8 @@ export default function DailyIndexPage() {
           </a>
           （AIHOT 根据公开报道自动整理，每条都附原文）。本站仅作聚合展示，版权归各来源与原作者所有。
         </p>
-      </div>
+        </div>
+      </font-ignore>
     </div>
   );
 }

@@ -81,7 +81,7 @@ export function FreeTokensView({ initial }: { initial: FreeTokensData }) {
         : 'bg-gongke-orange';
 
   return (
-    <main className="content-container">
+    <div className="content-container">
       <PageHeader
         className="pt-14 md:pt-24"
         eyebrow="Perks · 福利"
@@ -105,7 +105,6 @@ export function FreeTokensView({ initial }: { initial: FreeTokensData }) {
             <a
               key={g.key}
               href={`#${g.key}`}
-              aria-label={`跳至${g.label}，共 ${g.items.length} 条`}
               className="inline-flex h-10 items-center gap-2 rounded-full px-3.5 text-[13px] text-foreground/75 ring-1 ring-inset ring-border transition-colors hover:bg-muted hover:text-foreground"
             >
               {g.label}
@@ -187,6 +186,6 @@ export function FreeTokensView({ initial }: { initial: FreeTokensData }) {
           回到工具索引 →
         </Link>
       </p>
-    </main>
+    </div>
   );
 }

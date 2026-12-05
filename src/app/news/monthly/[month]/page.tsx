@@ -47,7 +47,7 @@ export default async function MonthlyIssuePage({
   const next = monthlyReports[idx - 1] ?? null;
 
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="news-monthly">
       <NewsTabs active="monthly" width="period" />
       <div className="period-container mb-4">
         <Link prefetch={false}
@@ -58,12 +58,14 @@ export default async function MonthlyIssuePage({
           AI 月报 · 全部期次
         </Link>
       </div>
-      <NewsPeriodPage
-        report={report}
-        kind="monthly"
-        prev={prev ? { href: `/news/monthly/${prev.month}`, label: formatMonth(prev.month) } : null}
-        next={next ? { href: `/news/monthly/${next.month}`, label: formatMonth(next.month) } : null}
-      />
+      <font-ignore>
+        <NewsPeriodPage
+          report={report}
+          kind="monthly"
+          prev={prev ? { href: `/news/monthly/${prev.month}`, label: formatMonth(prev.month) } : null}
+          next={next ? { href: `/news/monthly/${next.month}`, label: formatMonth(next.month) } : null}
+        />
+      </font-ignore>
     </div>
   );
 }

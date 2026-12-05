@@ -20,7 +20,7 @@ import { SITE } from '@/lib/site';
  *
  * ## 契约
  *
- * - `url` 与 `canonical()` 用**同一套归一化**（首页带斜杠、其余不带），
+ * - `url` 与 `canonical()` 用**同一套归一化**（首页与其余页面都不带尾斜杠），
  *   卡片链接与 canonical 永远指向同一个地址；
  * - `images` 一定有值：页面自带图就用自带图，没有就退回站点 og.png ——
  *   空 `images` 会让部分平台渲染成没有封面的纯文字条；
@@ -60,7 +60,7 @@ export function withOg(
     publishedTime?: string;
   },
 ): Metadata {
-  const normalized = path === '/' ? '/' : path.replace(/\/+$/, '');
+  const normalized = path.replace(/\/+$/, '');
   const url = `${SITE.url}${normalized}`;
   const title = plainTitle(meta.title);
   const description = plainDescription(meta.description);

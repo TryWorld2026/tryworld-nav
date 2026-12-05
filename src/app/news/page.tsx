@@ -55,7 +55,7 @@ export default function NewsIndexPage() {
   const buildTime = new Date().toISOString();
 
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="news-index">
       <NewsTabs active="feed" width="content" />
 
       <NewsMasthead
@@ -85,7 +85,9 @@ export default function NewsIndexPage() {
             暂时没有资讯。数据由构建前的 <code>scripts/fetch-aihot.mjs</code> 抓取。
           </p>
         ) : (
-          <NewsLive initial={newsItems.slice(0, 40)} total={newsItems.length} toolLinks={newsToolLinks(newsItems)} buildTime={buildTime} />
+          <font-ignore>
+            <NewsLive initial={newsItems.slice(0, 40)} total={newsItems.length} toolLinks={newsToolLinks(newsItems)} buildTime={buildTime} />
+          </font-ignore>
         )}
       </div>
     </div>

@@ -15,8 +15,9 @@ export const metadata: Metadata = withOg(
 
 export default function TermsPage() {
   return (
-    <ProsePage
-      title="用户协议"
+    <div data-font="terms">
+      <ProsePage
+        title="用户协议"
       intro="使用本站即表示你已阅读并同意以下条款。如不同意，请停止使用本站。"
     >
       <h2>一、服务说明</h2>
@@ -56,5 +57,6 @@ export default function TermsPage() {
         本站即视为接受修订内容。
       </p>
     </ProsePage>
+    </div>
   );
 }

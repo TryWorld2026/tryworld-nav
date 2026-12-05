@@ -36,7 +36,7 @@ export default function WeeklyIndexPage() {
   const latestStats = latest ? periodStats(latest) : null;
 
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="news-weekly">
       <NewsTabs active="weekly" width="content" />
 
       <NewsMasthead
@@ -55,9 +55,10 @@ export default function WeeklyIndexPage() {
         </MastheadMeta>
       </NewsMasthead>
 
-      <div className="content-container">
-        {!latest ? (
-          <p className="py-20 text-center text-sm text-muted-foreground">暂时没有周报数据。</p>
+      <font-ignore>
+        <div className="content-container">
+          {!latest ? (
+            <p className="py-20 text-center text-sm text-muted-foreground">暂时没有周报数据。</p>
         ) : (
           <>
             <Reveal as="section" className="mt-8">
@@ -74,8 +75,8 @@ export default function WeeklyIndexPage() {
                       <span className="rounded-full bg-foreground px-2.5 py-1 font-semibold text-background">
                         最新一期
                       </span>
-                      <span className="text-foreground/55">{formatWeek(latest.week)}</span>
-                      <span className="text-foreground/55">
+                      <span className="text-muted-foreground">{formatWeek(latest.week)}</span>
+                      <span className="text-muted-foreground">
                         {formatPeriodRange(latest.periodStart, latest.periodEnd)}
                       </span>
                     </div>
@@ -116,7 +117,7 @@ export default function WeeklyIndexPage() {
                             <dd className="font-display text-2xl leading-none tabular-nums text-foreground">
                               {value}
                             </dd>
-                            <dt className="mt-1.5 text-2xs tracking-wide text-foreground/55">
+                            <dt className="mt-1.5 text-2xs tracking-wide text-muted-foreground">
                               {label}
                             </dt>
                           </div>
@@ -183,7 +184,8 @@ export default function WeeklyIndexPage() {
           </a>{' '}
           汇总当周日报生成，本站仅作聚合展示。
         </p>
-      </div>
+        </div>
+      </font-ignore>
     </div>
   );
 }

@@ -207,7 +207,7 @@ export default async function ComparePage({
     .slice(0, 6);
 
   return (
-    <div className="content-container py-8 md:py-10">
+    <div className="content-container py-8 md:py-10" data-font="compare-detail">
       <div className="mb-6">
         <Link prefetch={false}
           href="/compare"

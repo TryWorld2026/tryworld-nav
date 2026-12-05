@@ -26,7 +26,7 @@ export default function CategoriesPage() {
     .sort((a, b) => b.count - a.count);
 
   return (
-    <main className="content-container">
+    <div className="content-container" data-font="categories-index">
       <PageHeader
         className="pt-14 md:pt-24"
         eyebrow="Scenes · 场景"
@@ -64,6 +64,6 @@ export default function CategoriesPage() {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

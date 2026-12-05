@@ -61,7 +61,7 @@ const LINKS = [
 
 export default function OfflinePage() {
   return (
-    <div className="content-container py-14 md:py-20">
+    <div className="content-container py-14 md:py-20" data-font="offline">
       <div className="mx-auto max-w-[42rem]">
         <div className="text-center">
           {/* 圆形底用 `gongke-accent/10` 这类 10 的倍数：Tailwind 的透明度

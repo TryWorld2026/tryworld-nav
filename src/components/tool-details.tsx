@@ -36,6 +36,26 @@
  * project does not install; it is hand-rolled in `@layer components` in
  * globals.css instead, so the class names stay as they are.
  */
+/**
+ * 抓来的正文里，部分工具用 `<h2>` 分节、再用 `<h4>` 写小节（跳过了 h3），
+ * 例如 dora / figjam / mural-ai。直接注入会让标题层级出现 2→4 的跳跃。
+ *
+ * 修数据不可行：`tool-extras.json` 是收割产物，下次抓取会覆盖手改。所以在
+ * 渲染层做一次**只升不降的补偿**：每个标题最多比前一个深一级，且不低于 h2
+ * （正文永远不能出现第二个 h1）。正常的 h2/h3 序列不会被改动。
+ */
+function normalizeHeadingLevels(html: string): string {
+  let previous = 2;
+  return html.replace(
+    /<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/gi,
+    (_match, level: string, attrs: string, inner: string) => {
+      const next = Math.max(2, Math.min(Number(level), previous + 1));
+      previous = next;
+      return `<h${next}${attrs}>${inner}</h${next}>`;
+    },
+  );
+}
+
 export function ToolProse({ prose }: { prose: string }) {
   return (
     <div className="mb-6">
@@ -57,7 +77,7 @@ export function ToolProse({ prose }: { prose: string }) {
             balance 下宽度分毫未动），所以长段落不会被排成两端对齐的样子。 */}
         <div
           className="prose prose-stone max-w-[48rem] text-foreground/80 [text-wrap:balance] prose-headings:mt-4 prose-headings:font-display prose-headings:text-foreground prose-strong:text-foreground prose-code:rounded prose-code:px-1.5 prose-code:py-0.5 before:prose-code:content-[''] after:prose-code:content-[''] tool-details"
-          dangerouslySetInnerHTML={{ __html: stripDeadNewsLinks(prose) }}
+          dangerouslySetInnerHTML={{ __html: normalizeHeadingLevels(stripDeadNewsLinks(prose)) }}
         />
       </div>
     </div>

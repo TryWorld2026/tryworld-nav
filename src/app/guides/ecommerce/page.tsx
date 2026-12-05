@@ -6,7 +6,7 @@ import { GuideArticle, type GuideData } from '@/components/guide-article';
 export const metadata: Metadata = withOg(
   {
     ...canonical('/guides/ecommerce'),
-    title: '电商主图与详情页：从一张实拍到能上架 | 试界 TryWorld',
+    title: '电商主图与详情页：从一张实拍到能上架',
     description:
       '淘宝、京东、独立站都能用的商品视觉流程：抠图、场景图、模特图、详情页排版、主图视频与多平台尺寸。每一步用什么、哪里最容易失真。',
   },
@@ -141,5 +141,9 @@ const GUIDE = {
 } as const satisfies GuideData;
 
 export default function EcommerceGuidePage() {
-  return <GuideArticle data={GUIDE} />;
+  return (
+    <div data-font="guides-ecommerce">
+      <GuideArticle data={GUIDE} />
+    </div>
+  );
 }

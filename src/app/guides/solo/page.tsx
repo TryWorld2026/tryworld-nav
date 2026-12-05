@@ -6,7 +6,7 @@ import { GuideArticle, type GuideData } from '@/components/guide-article';
 export const metadata: Metadata = withOg(
   {
     ...canonical('/guides/solo'),
-    title: '一个人公司的最小工具栈 | 试界 TryWorld',
+    title: '一个人公司的最小工具栈',
     description:
       '一个人做产品的最小配置：验证方向、做 MVP、内容获客、收款与交付、自动化与客服。哪些环节可以先用工具顶住，哪些不能省。',
   },
@@ -139,5 +139,9 @@ const GUIDE = {
 } as const satisfies GuideData;
 
 export default function SoloGuidePage() {
-  return <GuideArticle data={GUIDE} />;
+  return (
+    <div data-font="guides-solo">
+      <GuideArticle data={GUIDE} />
+    </div>
+  );
 }

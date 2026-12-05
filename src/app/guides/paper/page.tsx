@@ -6,7 +6,7 @@ import { GuideArticle, type GuideData } from '@/components/guide-article';
 export const metadata: Metadata = withOg(
   {
     ...canonical('/guides/paper'),
-    title: '论文从选题到投稿：一条能跑通的 AI 工具链 | 试界 TryWorld',
+    title: '论文从选题到投稿：一条能跑通的 AI 工具链',
     description:
       '把 AI 用在论文的正确环节：选题检索、精读管理、写作润色、图表、查重与投稿。每一步的边界、工具与常见坑。',
   },
@@ -144,5 +144,9 @@ const GUIDE = {
 } as const satisfies GuideData;
 
 export default function PaperGuidePage() {
-  return <GuideArticle data={GUIDE} />;
+  return (
+    <div data-font="guides-paper">
+      <GuideArticle data={GUIDE} />
+    </div>
+  );
 }

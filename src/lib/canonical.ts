@@ -12,11 +12,12 @@ import { SITE } from '@/lib/site';
  *
  * `SITE.url` is `https://nav.tryworld.com.cn` and `layout.tsx` sets
  * `metadataBase` to the same value, so the absolute URL here is unambiguous.
- * Trailing slashes are not added: the sitemap and the Worker both use the
- * slash-less form, and a canonical that disagrees with the sitemap is worse
- * than none.
+ * Trailing slashes are not added — including the homepage: the sitemap and the
+ * Worker both use the slash-less form, and a canonical that disagrees with the
+ * sitemap is worse than none. (Next's metadata serializer drops a trailing
+ * slash from the root URL anyway; this keeps the source honest about it.)
  */
 export function canonical(path: string): Pick<Metadata, 'alternates'> {
-  const normalized = path === '/' ? '/' : path.replace(/\/+$/, '');
+  const normalized = path.replace(/\/+$/, '');
   return { alternates: { canonical: `${SITE.url}${normalized}` } };
 }

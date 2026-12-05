@@ -7,7 +7,7 @@ import { withOg } from '@/lib/og';
 export const metadata: Metadata = withOg(
   {
     ...canonical('/guides'),
-    title: '场景指南 | 试界 TryWorld',
+    title: '场景指南',
     description:
       '按一条真实工作流组织的 AI 工具指南：先看每一步做什么，再看这一步该用哪个工具、哪里最容易翻车。',
   },
@@ -47,7 +47,7 @@ const GUIDES = [
 
 export default function GuidesPage() {
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="guides-index">
       <section className="border-b border-border" aria-labelledby="guides-heading">
         <div className="content-container py-16 md:py-24">
           <p className="flex items-center gap-2 text-[13px] text-muted-foreground">

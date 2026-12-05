@@ -158,6 +158,9 @@ export function HomeHero() {
                       sizes="(min-width: 768px) 300px, 220px"
                       alt=""
                       className="aspect-[4/3] w-full object-cover object-top"
+                      // 必须是 eager：跑马灯用 transform 平移，浏览器对
+                      // transform 里的 lazy 图不会提前加载，实测第 5/6 张
+                      // 已完整可见时仍 blank。624 KB 换不出现白块。
                       loading="eager"
                       decoding="async"
                     />
@@ -348,7 +351,11 @@ export function HomeIndex() {
 export function HomeNews() {
   const items = newsItems.slice(0, 3);
   if (items.length === 0) return null;
-  return <HomeNewsLive initial={items} />;
+  return (
+    <font-ignore>
+      <HomeNewsLive initial={items} />
+    </font-ignore>
+  );
 }
 
 export function HomeCloser() {

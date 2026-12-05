@@ -41,7 +41,7 @@ export default function CompareIndexPage() {
   const groups = groupByCategory(rest);
 
   return (
-    <div className="content-container space-y-8 pt-14 pb-10 md:pt-24">
+    <div className="content-container space-y-8 pt-14 pb-10 md:pt-24" data-font="compare-index">
       <PageHeader
         size="compact"
         eyebrow="决策辅助"

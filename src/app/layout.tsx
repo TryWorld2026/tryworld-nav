@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-// 字体声明（101 条 @font-face）作为源码 CSS 引入，而不是留在 public/fonts/
-// 让 globals.css 用 `@import url(...)` 去引。原因只有一个字：串行。
-// CSS 的 @import 必须等引用它的那份样式表解析到那一行才发出请求，于是
-// globals.css(74 KB) → fonts.css(106 KB) → woff2 是三级瀑布，字体比首屏
-// 文字晚两个 RTT 才到。写成 import 之后两份 CSS 由 webpack 合成同一个产物、
-// 同一个 <link>，字体请求与 CSS 同时发出。（用户看到的是 font-display: swap
-// 造成的回退字形闪一下，闪完才换成 Noto Sans SC，观感上像「字突然变了」。）
+// 字体声明由 scripts/generate-font-groups.mjs 生成（每组一条 @font-face 与
+// body:has 映射），作为源码 CSS 引入，而不是留在 public/fonts/ 让 globals.css
+// 用 `@import url(...)` 去引。原因只有一个字：串行。CSS 的 @import 必须等引用
+// 它的那份样式表解析到那一行才发出请求，于是 globals.css → fonts.css → woff2
+// 是三级瀑布，字体比首屏文字晚两个 RTT 才到。写成 import 之后两份 CSS 由
+// webpack 合成同一个产物、同一个 <link>，字体请求与 CSS 同时发出。
 import './globals.css';
 import './fonts.css';
 import { Header } from '@/components/header';
@@ -102,6 +101,8 @@ export default function RootLayout({
           跳到主要内容
         </a>
         <Header />
+        {/* 全站唯一的 `<main>` 地标。页面组件不要再渲染 `<main>`，用 `<div>`：
+            嵌套 `<main>` 是无效 HTML，读屏会读出两个「主内容」地标。 */}
         <main id="main-content" className="min-w-0">
           {children}
         </main>

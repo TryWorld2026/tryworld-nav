@@ -608,6 +608,9 @@ export function ToolsExplorer({ categories, tags }: { categories: Category[]; ta
         <>
           {/* 列表：2081 条用行扫读，不用卡片铺墙。 */}
           <div className="mt-1">
+            {/* h1 是页面标题；每行是 h3。中间必须有 h2，否则标题层级从 1 跳到 3。
+                它是给屏幕阅读器与文档大纲的锚点，视觉上不占位。 */}
+            <h2 id="tools-list-heading" className="sr-only">工具列表</h2>
             <ToolRowHead />
             {visible.map((r) => (
               <div

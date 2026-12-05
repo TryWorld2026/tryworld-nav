@@ -23,7 +23,7 @@ export const metadata: Metadata = withOg(
 
 export default function DecidePage() {
   return (
-    <main className="content-container">
+    <div className="content-container" data-font="decide">
       <PageHeader
         className="pt-14 md:pt-24"
         eyebrow="Decide · 帮我选"
@@ -34,6 +34,6 @@ export default function DecidePage() {
       <div className="mt-11 pb-10">
         <DecideFlow />
       </div>
-    </main>
+    </div>
   );
 }

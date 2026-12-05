@@ -46,7 +46,7 @@ export default function HotTopicsPage() {
   const updateDate = dayKey(dailyFetchedAt);
 
   return (
-    <div className="pb-16">
+    <div className="pb-16" data-font="news-hot">
       <NewsTabs active="hot" width="content" />
 
       <NewsMasthead
@@ -73,9 +73,10 @@ export default function HotTopicsPage() {
           时间被推到右端并成一行，十行读下来数字是齐的，才像一块榜。
           2026-10-18 之前这一栏停在 1088 —— 与频道其它分区不同宽，切标签时
           版心会突然缩进去一截；而 1088 下标题与「N 家来源」本来就隔着一屏。 */}
-      <div className="content-container">
-        {hotTopics.length === 0 ? (
-          <p className="py-20 text-center text-sm text-muted-foreground">暂时没有热点数据。</p>
+      <font-ignore>
+        <div className="content-container">
+          {hotTopics.length === 0 ? (
+            <p className="py-20 text-center text-sm text-muted-foreground">暂时没有热点数据。</p>
         ) : (
           <ol className="mt-8 space-y-2.5">
             {hotTopics.map((t, i) => {
@@ -220,7 +221,8 @@ export default function HotTopicsPage() {
           </a>{' '}
           统计，本站仅作展示；排名不代表本站立场。榜单在每次构建时刷新。
         </p>
-      </div>
+        </div>
+      </font-ignore>
     </div>
   );
 }
