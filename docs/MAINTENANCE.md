@@ -20,9 +20,9 @@
 
 ## 2. 每周（30–60 分钟）
 
-> 2026-12-01 20:17 的首次基线：2,223 个工具 / 2,215 个唯一 URL，
-> ok 1,826、cross-host 149、network 114、blocked 105、server-error 17、
-> rate-limited 7、http-error 5、dead/parked **0**（27 条已知死链已隐藏入口，
+> 2026-12-01 20:17 的首次基线：2,215 个唯一 URL，
+> 其中 ok、cross-host、network、blocked、server-error、rate-limited、http-error
+> 各有多少，见巡检 artifact；dead/parked 为 0（27 条已知死链已隐藏入口，
 > 不再进入待检查集合）。
 
 1. **看两个 issue**：
@@ -52,31 +52,10 @@
    没有就留空，页面不显示价格胶囊；
 4. **不自动判停运**：状态只写 `active`，死链交给外链巡检的人工流程。
 
-一批 16–18 个的流程（2026-12-02 已跑完四批：49 个试点 + 194 个批量）：
-
-> 搜索索引的 br 预算 2026-12-03 调到 80 KB：2,534 条时 71.4 KB，其中描述
-> 占 29 KB、关键词占 9.2 KB，都是搜索排序要用的文本。再要省体积只能把描述
-> 拆成懒加载的第二个文件（会改搜索首屏交互），所以先按目录规模留余量。
-> `generate-search-index.mjs` 写入与 `--check` 都会断言预算。
-
-```bash
-# 1. 从已解析的审核结果里排除已入库的，得到候选
-node -e "..."            # 见 work/ai-bot-remaining.json 的生成方式
-# 2. 写 work/candidates.json（slug/name/sourceUrl/officialUrl/categorySlug/short/description/updated）
-# 3. 抓官网截图与文本（断点续跑）
-node scripts/import-ai-bot/harvest.mjs work/candidates.json work/harvest
-# 4. dry-run 审阅：分类分布、跳过原因、价格与平台
-node scripts/import-ai-bot/insert.mjs \
-  --candidates=work/candidates.json \
-  --capture=work/harvest/capture.json \
-  --pricing=work/harvest/pricing.json \
-  --date=2026-12-02
-# 5. 确认后入库并重算生成物
-node scripts/import-ai-bot/insert.mjs ... --apply
-npm run gen:all; npm run gen:thumbs; npm run media:check
-```
-
-细节与输入字段见 `scripts/import-ai-bot/README.md`。
+一批 16–18 个的流程（2026-12-02 已跑完四批，具体命令与输入字段见
+`scripts/import-ai-bot/README.md`）：harvest 官网截图与文本 → insert 先 dry-run
+审阅分类/价格/平台 → `--apply` 写入并备份到 `work/backup-pre-import-*` →
+`npm run gen:all`、`npm run gen:thumbs`、`npm run media:check`。
 
 坑：
 
@@ -107,6 +86,17 @@ npm run gen:all && npm run build
 - 纯 SPA 空壳（静态 HTML 文本 < 150 字）不提供证据，直接跳过，不猜。
 - 改完必须 `gen:all`：平台会进搜索索引的 `pl` bitmask，不同步会让筛选器失真。
 
+### 2.3 产品不变量（人工判断，不能自动化）
+
+这些规则描述的是产品伦理，不是代码风格；自动化只能守住其中一部分：
+
+- `data/verdicts.json` 手写。不要生成或推断 `bestFor` / `notFor` / `diff` / `vs` / `price`；
+  `scripts/draft-verdicts.mjs` 只把候选写到 `work/`。
+- `/compare` 只为编辑亲手写了 `vs` 的组合生成；共享分类标签不是充分条件。
+- `/favorites` 只在本机。v1 存储必须继续可读；保存分享的 `/stack?ids=` 清单只能加，不能删已有收藏。
+- AIHOT 的 `source` / `aihotUrl` / `originalUrl` 必须原样保留，不能删也不能伪造。
+- 对比表只摆事实与判断原文：不排序、不写「谁更好」，缺数据写 `—` / 「未写判断」。
+
 ## 3. 每月（半天）
 
 - 头部 100 个工具的新鲜度轮换：用 `work/stale-tools-queue.md` 或搜索日志排序；
@@ -135,7 +125,7 @@ npm run gen:all && npm run build
 新鲜度 SLA（建议）：
 
 - 头部 100 工具：180 天内至少核对一次；
-- 有判断的 508 条：365 天内至少核对一次；
+- 有判断的条目：365 天内至少核对一次；
 - 长尾：只保证链接检查；超过一年在页面上明说“收录快照已超过一年”。
 
 ## 5. 媒体与 R2（当前阻塞）
@@ -186,11 +176,8 @@ npm run gen:all && npm run build
 部署前门禁：
 
 ```bash
-npm run lint
-npx tsc --noEmit
-npm test
-npm run gen:check
-npm run media:check
+npm run verify       # gen:check / census / verdicts / extras / guides / lint / tsc / test
+npm run media:check  # 有媒体快照时再跑（干净检出会跳过）
 ```
 
 部署后 smoke（`deploy.yml` 已自动跑）：`/`、`/tools`、`/compare`、`/news`、
@@ -219,7 +206,7 @@ npm run media:check
 ## 9. 指标（每月看一次）
 
 - 新鲜度：头部 100 中 180 天内核对过的比例；
-- 内容：有判断的工具数 / 全部（当前 508 / 2,534）；
+- 内容：有判断的工具数 / 全部（以 `npm run census` 的 `verdicts` 与 `tools` 为准）；
 - 链接：dead + parked 数量、连续两周失败数；
 - 质量：破图数（应为 0）、布局测试红/绿、build 时间、部署成功率；
 - 用户：搜索零结果率、搜索结果点击率、出站点击、回访；
@@ -227,15 +214,4 @@ npm run media:check
 
 ## 10. 常用命令
 
-```bash
-npm run dev                 # 本地开发（跑 build 前先停）
-npm run build               # 抓 AIHOT → gen → thumbs → next build
-npm run gen:check           # 生成物是否与数据源一致
-npm run media:check         # 每个 /assets 引用是否存在
-npm test                    # 全量测试
-npm run test:layout         # 只跑排版断点（需 npx serve out -l 3100）
-npm run link:check          # 全量外链巡检（只读）
-npm run link:apply          # 默认 dry-run；--apply 才写 data
-npm run upstream:check      # gongke sitemap 差异（只读）
-npm run media:r2            # 上传 public/assets 到 R2（需先启用 R2）
-```
+以 `package.json` 的 scripts 与 `README.md` 为准；本文只记不在脚本里的判断。

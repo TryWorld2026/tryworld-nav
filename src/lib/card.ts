@@ -45,9 +45,9 @@ export type CardTool = {
    * 价格档位。服务端从 `tool-extras.json` 的 `pricing` 映射（见 `card-server.ts`），
    * 客户端从索引的 `p` 字段。缺失 / 未采集是 `unrated`，卡片不挂胶囊。
    */
-  price?: PriceCode;
+  price: PriceCode;
   /** 更新时间，Unix **日序**。缺失时卡片不显示新鲜度标记。 */
-  updated?: number;
+  updated: number | undefined;
   /**
    * 平台名（`Web` / `iOS` / `微信小程序`…）。
    *
@@ -56,7 +56,7 @@ export type CardTool = {
    * 客户端从索引的 `pl` 取（wire 里是 bitmask，已水化成名字数组）。
    * 没采到就是空数组 —— 卡片整行不渲染，不写「未知」。
    */
-  platforms?: string[];
+  platforms: string[];
 };
 
 const navCategoryBySlug = new Map(navCategories.map((c) => [c.slug, c]));

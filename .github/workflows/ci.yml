@@ -13,6 +13,7 @@
 #   verdicts      schema check for the hand-written 「怎么选」 data
 #   test          node --test (timezone, AIHOT mapping, search, favorites, filter URL)
 #   lint          eslint . (next/core-web-vitals)
+#   lint:classes  rejects Tailwind opacity modifiers outside the 5-point scale
 #   tsc           full type check, no emit
 #   build         next build — catches prerender errors that lint/tsc miss
 #   fonts:check   every page's text is covered by its font group (no tofu)
@@ -133,6 +134,10 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Class name lint
+        # Tailwind silently drops opacity modifiers that are not on the 5-point
+        # scale; tsc/eslint/build all pass and the border simply disappears.
+        run: npm run lint:classes
       - name: Typecheck
         run: npx tsc --noEmit
 
