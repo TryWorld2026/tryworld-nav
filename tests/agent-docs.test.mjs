@@ -81,6 +81,7 @@ function repoPaths(text) {
     if (!looksLikePath) continue;
     if (/^(\.next|out)\//.test(token)) continue;
     if (/^public\/assets\/(icons|shots|tags|news|thumbs)(\/|$)/.test(token)) continue; // media is not in git
+    if (token === 'llms-full.txt' || token === 'public/llms-full.txt') continue; // 8 MB, generated, gitignored
     token = token.replace(/:.*$/, '');
     paths.add(token);
   }
