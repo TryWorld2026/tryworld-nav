@@ -130,7 +130,6 @@ export function Header() {
         <div className="content-container">
           <div className="flex h-[68px] items-center gap-10">
             <Link
-              prefetch={false}
               href="/"
               className="flex shrink-0 items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
             >
@@ -142,7 +141,6 @@ export function Header() {
               {NAV.map((item) => (
                 <Link
                   key={item.href}
-                  prefetch={false}
                   href={item.href}
                   data-testid={item.testId}
                   aria-current={isActive(item.href) ? 'page' : undefined}
@@ -159,7 +157,6 @@ export function Header() {
 
             <div className="ml-auto flex items-center gap-1">
               <Link
-                prefetch={false}
                 href="/favorites"
                 aria-label="我的收藏"
                 className="hidden h-9 items-center rounded-full px-3 text-sm text-foreground/70 transition-colors hover:bg-muted hover:text-foreground md:inline-flex"

@@ -146,21 +146,28 @@ if (-not $bid) {
   Write-Warn2 '检查 next.config.mjs 的 contentBuildId() 是否混入了每次都变的输入'
 }
 
-# --- 4. prune（保留媒体，裁掉 RSC 载荷） ---
+# --- 4. prune（保留媒体与 RSC 载荷） ---
 #
-# `--lean` 裁掉每个页面旁边的 `.txt`（RSC flight payload），实测 2339 个文件
-# / 335 MB —— 占部署体量的三分之一。代价是站内导航退化成整页加载（链接仍然
-# 可用、没有控制台错误），换来上传时间与 Cloudflare 文件数配额的双重余量。
+# 2026-12-06 起**不再**裁 `.txt`（RSC flight payload）。站内切页的体感速度几乎
+# 全由它决定：
 #
-# 为什么必须裁：Workers Static Assets 单 Worker 上限 20,000 个文件，而
-# 2026-10-19 实测 out/ 已经是 15,375 个（77%）。gen-thumbs 的注释里还写着
-# 「补一档 1600w 要给部署再加 2081 个文件」——那一步会推到 19,456，离上限
-# 只剩 544 个。`--lean` 先腾出 2,339 个文件的余量，把这个天花板推远。
+#   有 payload → 客户端导航，只取一份十几 KB 的 flight 数据，实测 150–250 ms；
+#                页眉这类已在视口内预取过的链接 <100 ms。
+#   没 payload → Next 只能整页重载，实测点一次导航 1.0–1.4 s，还要重下 17 万
+#                字节的 HTML 与全套 JS。
 #
-# `--lean` 的白名单保留 llms.txt 与 llms-full.txt（robots.txt 声明了它们，
-# 删了就是 404），见 scripts/prune-out.mjs 的 KEEP_TXT。
-Write-Step 'prune（保留媒体，裁掉 RSC 载荷）'
-node scripts/prune-out.mjs --lean
+# 代价是体量：每个页面旁边多一个 `.txt`，实测 3,177 个 / 242 MB。文件数
+# 16,640（Cloudflare 上限 20,000，守卫阈值 18,500），仍在余量内；上传按内容
+# 哈希增量传，只有内容变了的页面才重传。10 月那版 `--lean` 是拿「每次点链接
+# 都整页重载」换这份余量的，不划算，已移除。
+#
+# 若哪天文件数逼近 18,500（例如给缩略图补宽度档），优先按 DEPLOY.md 把媒体迁
+# 到 R2，而不是回头再裁 payload。
+#
+# `prune-out.mjs` 不裁剪时仍会保留 llms.txt / llms-full.txt / robots.txt
+# 白名单（见其 KEEP_TXT），这几个本来就不是 RSC 载荷。
+Write-Step 'prune（保留媒体与 RSC 载荷）'
+node scripts/prune-out.mjs
 if ($LASTEXITCODE -ne 0) { Write-Err 'prune 失败'; exit 1 }
 
 # --- 4b. 部署体量硬闸 ---
@@ -172,7 +179,7 @@ $deployFiles = (Get-ChildItem "$ROOT\out" -Recurse -File | Measure-Object).Count
 $FILE_LIMIT = 18500
 if ($deployFiles -gt $FILE_LIMIT) {
   Write-Err "out/ 有 $deployFiles 个文件，超过守卫阈值 $FILE_LIMIT（Cloudflare 上限 20000）"
-  Write-Err '先裁体量：node scripts/prune-out.mjs --lean，或把媒体迁到 R2（见 DEPLOY.md）'
+  Write-Err '先把媒体迁到 R2（见 DEPLOY.md）；别回头裁 RSC payload —— 那会让站内导航退化成整页重载'
   exit 1
 }
 Write-Ok "部署体量 $deployFiles 个文件（上限 20000，守卫阈值 $FILE_LIMIT）"

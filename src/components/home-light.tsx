@@ -17,6 +17,7 @@ import { DATA_EPOCH } from '@/lib/catalog-index';
 import { priceShortLabel } from '@/lib/pricing';
 import { HeroSearch } from './hero-search';
 import { HomeNewsLive } from './home-news-live';
+import { WallLoader } from './wall-loader';
 import { shotSrcSet } from './tool-card';
 
 /**
@@ -30,8 +31,16 @@ import { shotSrcSet } from './tool-card';
  */
 
 const PICKS = ['cursor', 'jimeng-ai', 'gamma'];
-/** 首页工具墙播放的数量。两个副本 → 无缝循环；28 张在 110s 内走完。 */
-const WALL_SIZE = 28;
+/**
+ * 首页工具墙播放的数量。两个副本 → 无缝循环；12 张在 47s 内走完（速度与原来
+ * 28 张 / 110s 一致：每张都占 3.9s）。
+ *
+ * 为什么从 28 降到 12：每张 800w webp 平均 22.8 KB，28 张就是 640 KB —— 手机
+ * 上首屏之外最大的一笔流量，而且它会在读者点下一篇文章时跟 RSC payload 抢带宽。
+ * 12 张约 274 KB。工具墙是装饰性的（aria-hidden），少几张不影响「真实界面」这个
+ * 信息量，循环周期 47s 也远长于一次浏览的停留视线。
+ */
+const WALL_SIZE = 12;
 
 function wallTools() {
   const seen = new Set<string>();
@@ -113,7 +122,6 @@ export function HomeHero() {
 
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link
-          prefetch={false}
           href="/tools"
           data-testid="hero-tools-cta"
           className="inline-flex h-[52px] items-center gap-2 rounded-full bg-foreground px-7 text-[15px] font-medium text-background transition-all hover:-translate-y-px hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
@@ -121,7 +129,6 @@ export function HomeHero() {
           开始尝试 <span aria-hidden="true">→</span>
         </Link>
         <Link
-          prefetch={false}
           href="/decide"
           data-testid="hero-decide-cta"
           className="inline-flex h-[52px] items-center gap-2 rounded-full px-7 text-[15px] font-medium text-foreground ring-1 ring-inset ring-border transition-all hover:-translate-y-px hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4"
@@ -132,10 +139,11 @@ export function HomeHero() {
 
       <p className="mt-5 text-[13px] text-muted-foreground">
         或从{' '}
-        <Link prefetch={false} href="/categories" className="border-b border-border pb-px transition-colors hover:border-foreground hover:text-foreground">
+        <Link href="/categories" className="border-b border-border pb-px transition-colors hover:border-foreground hover:text-foreground">
           26 个场景
         </Link>开始 ↓
       </p>
+      <WallLoader />
       <input type="checkbox" id="wall-pause" className="wall-toggle sr-only" aria-label="暂停工具墙滚动" />
       <div className="wall-frame mt-14 rounded-3xl bg-muted p-3 ring-1 ring-inset ring-foreground/[0.03]">
         <div className="wall-viewport" aria-hidden="true">
@@ -158,10 +166,16 @@ export function HomeHero() {
                       sizes="(min-width: 768px) 300px, 220px"
                       alt=""
                       className="aspect-[4/3] w-full object-cover object-top"
-                      // 必须是 eager：跑马灯用 transform 平移，浏览器对
-                      // transform 里的 lazy 图不会提前加载，实测第 5/6 张
-                      // 已完整可见时仍 blank。624 KB 换不出现白块。
-                      loading="eager"
+                      // 延迟到 load 之后由 WallLoader 翻成 eager（见 components/wall-loader.tsx）。
+                      // 不能用纯 lazy：跑马灯靠 transform 平移，浏览器不会为
+                      // transform 进场中的图触发懒加载，实测第 5/6 张已完整
+                      // 可见时仍 blank。也不能让 28 张图 eager——那会生成 28 个
+                      // <link rel=preload>（约 600 KB），跟首屏字体抢带宽，把
+                      // LCP 推到 3 s。折中：HTML 里是 lazy，load 事件后立刻翻
+                      // 回 eager，首屏关键资源先走，跑马灯也不会留白。
+                      loading="lazy"
+                      fetchPriority="low"
+                      data-wall-img=""
                       decoding="async"
                     />
                   </figure>

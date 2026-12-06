@@ -163,31 +163,23 @@ function contentBuildId() {
  *     to read `searchParams` server-side; it now reads the URL on the client
  *     (see components/tools-explorer.tsx), which is also what the origin does.
  *
- * ## 为什么全站每个 `<Link>` 都写着 `prefetch={false}`
+ * ## 站内导航：保留 RSC payload，主导航预取
  *
- * **这不是遗留物，不要删。** 2026-10-22 线上实测（`work/prefetch-cost.mjs`）：
+ * 2026-12-06 起策略与 10 月相反，原因写在 `scripts/deploy.ps1` 的第 4 步，这里
+ * 只记结论：
  *
- *   首页加载 → 24 个 `404`；点一次导航 → 再加 22 个，全部是
- *   `/xxx.txt?_rsc=…` 的 RSC 预取请求。
+ *   - `next build` 会在每个页面旁边产出 `.txt`（RSC flight payload），
+ *     `scripts/prune-out.mjs` **默认保留**；10 月那版 `--lean` 已从部署流程移除。
+ *   - 有 payload 才能在点链接时做客户端导航：只取一份十几 KB 的 flight 数据，
+ *     实测 150–250 ms；整页重载实测 1.0–1.4 s（还要重下 17 万字节 HTML 和全套 JS）。
+ *   - `<Link>` 的默认 `prefetch={null}` 只在**视口内**预取，所以页眉的 logo 与
+ *     6 条主导航不写 `prefetch={false}`：它们每个页面都在视口里，预取一次之后
+ *     切换 <100 ms。首屏 CTA 同样不写。
+ *   - 卡片、列表、页脚这类**一屏几十上百条**的链接仍逐个写 `prefetch={false}`：
+ *     视口里 20 张卡就是 20 份 payload，几百 KB 的预取比省下的几百毫秒贵。
+ *     它们照样是客户端导航，payload 在点击时才取，代价是一次 150–250 ms 往返。
  *
- * 根因是**构建产出 `.txt`，而部署流程把它们删掉了**：
- *   - `output: 'export'` 会在每个页面旁边产出一份 RSC flight payload
- *     （`.txt`），实测 2631 个 / 386 MB；
- *   - `scripts/prune-out.mjs --lean` 有意删除它们（省 386 MB / 2631 个文件，
- *     给 Cloudflare 20,000 文件上限留余量）；
- *   - 但 App Router 的 `<Link>` 仍按「旁边有 `.txt`」去预取 —— 于是每次导航
- *     都白跑一批必然 404 的请求：**浪费带宽、污染控制台，且没有任何预取
- *     收益**（payload 已被 prune 删掉）。
- *
- * 导航本身不受影响：整页加载照旧（实测点分类链接能正确到达，`h1` 正确）。
- * Next 没有全局关闭预取的配置项（`prefetch` 默认 `null`，只能逐 `<Link>` 传
- * `false`），所以只能每个标签都写。新增 `<Link>` 时**必须**跟着写。
- *
- * 另一条路是**不跑 `--lean`**（保留 2631 个 `.txt`）：那样预取恢复有效、
- * 点链接变快，但部署体量从 13337 涨到 15968，离 18500 守卫阈值只剩 2532 个
- * 文件余量。当前选择是「省体量 + 关预取」—— 站内导航本来就在同一份
- * 13337 文件里，整页加载的开销主要来自 HTML 与字体（都已缓存），可以接受。
- * 若哪天启用 R2 把媒体移出部署包，这 386 MB 的取舍就该反过来。
+ * 新增 `<Link>` 时按位置选：常驻导航/首屏 CTA → 不写；成片的卡片与页脚 → 写。
  */
 const nextConfig = {
   reactStrictMode: true,

@@ -215,3 +215,64 @@ test('the generated symbol map is consumed through the decoder, not as raw JSON'
   }
   assert.deepEqual(offenders, [], `请通过 decodeSearchIndex() 读取搜索索引：${offenders.join(', ')}`);
 });
+
+test('deploy keeps RSC payloads so in-site navigation stays client-side', () => {
+  const deploy = readFileSync(join(ROOT, 'scripts', 'deploy.ps1'), 'utf8');
+  assert.ok(
+    !/prune-out\.mjs\s+--lean/.test(deploy),
+    '部署不能裁掉 RSC payload：没有 .txt 时点链接只能整页重载（线上实测 1.0–1.4 s）',
+  );
+});
+
+test('only persistent navigation prefetches; card grids stay opt-out', () => {
+  const header = codeOnly(readFileSync(join(SRC, 'components', 'header.tsx'), 'utf8'));
+  const desktopStart = header.indexOf('aria-label="主导航"');
+  const desktopEnd = header.indexOf('</nav>', desktopStart);
+  assert.ok(desktopStart > 0 && desktopEnd > desktopStart, '找不到页眉导航块');
+  const desktopNav = header.slice(desktopStart, desktopEnd);
+  assert.ok(
+    !desktopNav.includes('prefetch={false}'),
+    '页眉主导航在每页视口内，应保留默认预取（切换 <100 ms）',
+  );
+
+  for (const file of ['tool-card.tsx', 'site-footer.tsx']) {
+    const text = readFileSync(join(SRC, 'components', file), 'utf8');
+    assert.ok(
+      /prefetch={false}/.test(text),
+      `${file} 一屏几十上百条链接，必须写 prefetch={false}，否则会成片预取 payload`,
+    );
+  }
+});
+
+test('the home marquee loads its screenshots after load, not before first paint', () => {
+  const home = codeOnly(readFileSync(join(SRC, 'components', 'home-light.tsx'), 'utf8'));
+  assert.ok(
+    /data-wall-img=""/.test(home) && /loading="lazy"/.test(home),
+    '跑马灯截图必须是 lazy + data-wall-img：eager 会生成 28 条 <link rel=preload>（约 600 KB）抢首屏带宽',
+  );
+  assert.ok(/<WallLoader \/>/.test(home), '缺少 WallLoader，lazy 截图永远不会被翻回 eager');
+  assert.ok(
+    existsSync(join(SRC, 'components', 'wall-loader.tsx')),
+    '缺少 components/wall-loader.tsx',
+  );
+});
+
+test('home marquee stays within its image budget and keeps a constant scroll speed', () => {
+  const home = readFileSync(join(SRC, 'components', 'home-light.tsx'), 'utf8');
+  const size = Number(home.match(/const WALL_SIZE = (\d+);/)?.[1]);
+  assert.ok(size > 0, '找不到 WALL_SIZE');
+
+  const css = readFileSync(join(APP, 'globals.css'), 'utf8');
+  const seconds = Number(css.match(/wall-marquee (\d+)s linear/)?.[1]);
+  assert.ok(seconds > 0, '找不到 wall-marquee 时长');
+
+  // 每张 800w webp 平均 22.8 KB：28 张是 640 KB，手机首屏外最贵的一笔。
+  assert.ok(size <= 16, `工具墙最多 16 张（当前 ${size}）：每张约 22.8 KB，会跟 RSC payload 抢带宽`);
+
+  // 47s / 12 张 = 3.9s/张。改张数不改时长，滚动速度就会跟着变。
+  const perImage = seconds / size;
+  assert.ok(
+    Math.abs(perImage - 3.9) < 0.2,
+    `滚动速度变了：${seconds}s / ${size} 张 = ${perImage.toFixed(2)}s 每张，应为 3.9s`,
+  );
+});

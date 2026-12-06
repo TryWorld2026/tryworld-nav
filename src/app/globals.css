@@ -822,7 +822,9 @@ font-ignore {
 }
 
 .wall-track {
-  animation: wall-marquee 110s linear infinite;
+  /* 47s：与 WALL_SIZE 同步。12 张 × 3.9s/张 —— 改张数时按比例改这里，否则
+     滚动速度会跟着变（张数少→距离短→同样的时长会变慢）。 */
+  animation: wall-marquee 47s linear infinite;
   will-change: transform;
 }
 
